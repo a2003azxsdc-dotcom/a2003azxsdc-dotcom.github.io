@@ -237,6 +237,123 @@ export function addressCatalog() {
   };
 }
 
+function zhInt(token) {
+  if (/^\d+$/.test(token)) return token;
+  const map = { 零: 0, 〇: 0, 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+  if (token === '十') return '10';
+  const ten = token.indexOf('十');
+  if (ten >= 0) {
+    const left = ten === 0 ? 1 : (map[token[ten - 1]] ?? 0);
+    const right = token[ten + 1] ? (map[token[ten + 1]] ?? 0) : 0;
+    return String(left * 10 + right);
+  }
+  if (token.length === 1 && map[token] != null) return String(map[token]);
+  return token;
+}
+
+function pinyinWord(han) {
+  let out = '';
+  let warn = false;
+  for (const ch of han) {
+    if (pinyinMap[ch]) out += pinyinMap[ch];
+    else if (/[\u3400-\u9fff]/.test(ch)) {
+      warn = true;
+      out += ch;
+    } else out += ch;
+  }
+  if (!out) return { text: '', warn };
+  return { text: out.charAt(0).toUpperCase() + out.slice(1), warn };
+}
+
+export function parseTaiwanAddress(raw) {
+  let text = String(raw || '').replace(/\s+/g, '');
+  const warnings = [];
+  let postal = '';
+  const lead = text.match(/^(\d{3,6})/);
+  if (lead) {
+    postal = lead[1].slice(0, 3);
+    text = text.slice(lead[1].length);
+  }
+  text = text.replace(/^(台灣|臺灣|台湾)/, '');
+  let city = null;
+  for (const row of TW_CITIES) {
+    const forms = [row[0], row[0].replace(/臺/g, '台'), row[0].replace(/台/g, '臺')];
+    const hit = forms.find((form) => text.startsWith(form));
+    if (hit) {
+      city = row;
+      text = text.slice(hit.length);
+      break;
+    }
+  }
+  if (!city) warnings.push('city');
+  let districtEn = '';
+  if (city) {
+    const rows = (TW_DISTRICTS[city[0]] || []).map((row) => {
+      const zh = row.split(' ')[0];
+      return { zh, en: row.slice(zh.length).trim() };
+    }).sort((a, b) => b.zh.length - a.zh.length);
+    const found = rows.find((row) => text.startsWith(row.zh));
+    if (found) {
+      districtEn = found.en;
+      text = text.slice(found.zh.length);
+      if (!/[區区鄉鎮镇市]$/.test(found.zh)) text = text.replace(/^[區区鄉鎮镇市]/, '');
+    } else {
+      const loose = text.match(/^(.{1,5})[區区鄉鎮镇市]/);
+      if (loose) {
+        const name = pinyinWord(loose[1]);
+        districtEn = name.text;
+        if (name.warn) warnings.push('cjk');
+        text = text.slice(loose[0].length);
+      }
+      warnings.push('district');
+    }
+  }
+  let floor = '';
+  let no = '';
+  let alley = '';
+  let lane = '';
+  let section = '';
+  const take = (re) => {
+    const match = text.match(re);
+    if (!match) return '';
+    text = text.slice(0, match.index);
+    return zhInt(match[1]);
+  };
+  floor = take(/(\d+|[〇零一二三四五六七八九十]+)[樓楼]$/);
+  const noMatch = text.match(/(\d+|[〇零一二三四五六七八九十]+)(?:之(\d+))?[號号]$/);
+  if (noMatch) {
+    no = zhInt(noMatch[1]) + (noMatch[2] ? `-${noMatch[2]}` : '');
+    text = text.slice(0, noMatch.index);
+  }
+  alley = take(/(\d+|[〇零一二三四五六七八九十]+)弄$/);
+  lane = take(/(\d+|[〇零一二三四五六七八九十]+)巷$/);
+  section = take(/(\d+|[〇零一二三四五六七八九十]+)段$/);
+  let suffix = 'Rd.';
+  if (text.endsWith('大道')) {
+    suffix = 'Blvd.';
+    text = text.slice(0, -2);
+  } else if (text.endsWith('路')) text = text.slice(0, -1);
+  else if (text.endsWith('街')) {
+    suffix = 'St.';
+    text = text.slice(0, -1);
+  }
+  const road = pinyinWord(text);
+  if (road.warn) warnings.push('cjk');
+  const parts = [];
+  if (floor) parts.push(`Fl. ${floor}`);
+  if (no) parts.push(`No. ${no}`);
+  if (alley) parts.push(`Aly. ${alley}`);
+  if (lane) parts.push(`Ln. ${lane}`);
+  if (section) parts.push(`Sec. ${section}`);
+  if (road.text) parts.push(`${road.text} ${suffix}`);
+  if (districtEn) parts.push(`${districtEn} Dist.`);
+  if (city) parts.push(city[1]);
+  let english = parts.join(', ');
+  if (postal) english = `${english} ${postal}`.trim();
+  if (english) english += ', Taiwan';
+  return { english: english.replace(/\s+,/g, ', ').replace(/ {2,}/g, ' ').trim(), warnings, postal };
+}
+
 export function convertAddress(lang, fields) {
   const f = fields || {};
   const warnings = [];
