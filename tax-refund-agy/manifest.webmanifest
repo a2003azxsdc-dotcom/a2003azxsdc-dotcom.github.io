@@ -1,0 +1,19 @@
+{
+  "name": "日本退稅管理總管 — Antigravity",
+  "short_name": "日本退稅總管",
+  "description": "日本新制消費稅退稅導覽與本機加密管理工具（Antigravity 版）",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F5F0",
+  "theme_color": "#1B365D",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
