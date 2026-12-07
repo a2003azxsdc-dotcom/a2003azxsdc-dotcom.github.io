@@ -1,0 +1,126 @@
+{
+  "lastChecked": "2026-12-07",
+  "vjwSource": "https://www.nta.go.jp/publication/pamph/shohi/menzei/201805/format/002/onlinetetsuzuki/guidejpn.htm",
+  "customsSource": "https://www.customs.go.jp/kaigairyoko/taxrefund/vjw_jpn.html",
+  "airports": [
+    {
+      "id": "NRT",
+      "vjw": true,
+      "name": { "zh-TW": "成田國際機場", "zh-CN": "成田国际机场", "en": "Narita", "ja": "成田国際空港", "ko": "나리타 국제공항" },
+      "placeStatus": "verified",
+      "placeSource": "https://www.narita-airport.jp/ja/service/exchange/taxrefund/"
+    },
+    {
+      "id": "HND",
+      "vjw": true,
+      "name": { "zh-TW": "東京羽田機場", "zh-CN": "东京羽田机场", "en": "Haneda", "ja": "東京国際空港（羽田）", "ko": "하네다 공항" },
+      "placeStatus": "verified",
+      "placeSource": "https://www.tokyo-haneda.com/service/facilities/tax_refund.html"
+    },
+    {
+      "id": "KIX",
+      "vjw": true,
+      "name": { "zh-TW": "關西國際機場", "zh-CN": "关西国际机场", "en": "Kansai", "ja": "関西国際空港", "ko": "간사이 국제공항" },
+      "placeStatus": "unverified",
+      "placeSource": ""
+    },
+    {
+      "id": "NGO",
+      "vjw": true,
+      "name": { "zh-TW": "中部國際機場", "zh-CN": "中部国际机场", "en": "Chubu Centrair", "ja": "中部国際空港", "ko": "주부 국제공항" },
+      "placeStatus": "unverified",
+      "placeSource": ""
+    },
+    {
+      "id": "CTS",
+      "vjw": true,
+      "name": { "zh-TW": "新千歲機場", "zh-CN": "新千岁机场", "en": "New Chitose", "ja": "新千歳空港", "ko": "신치토세 공항" },
+      "placeStatus": "unverified",
+      "placeSource": ""
+    },
+    {
+      "id": "FUK",
+      "vjw": true,
+      "name": { "zh-TW": "福岡機場", "zh-CN": "福冈机场", "en": "Fukuoka", "ja": "福岡空港", "ko": "후쿠오카 공항" },
+      "placeStatus": "unverified",
+      "placeSource": ""
+    },
+    {
+      "id": "OKA",
+      "vjw": true,
+      "name": { "zh-TW": "那霸機場", "zh-CN": "那霸机场", "en": "Naha", "ja": "那覇空港", "ko": "나하 공항" },
+      "placeStatus": "unverified",
+      "placeSource": ""
+    },
+    {
+      "id": "SDJ",
+      "vjw": false,
+      "name": { "zh-TW": "仙台機場", "zh-CN": "仙台机场", "en": "Sendai", "ja": "仙台空港", "ko": "센다이 공항" },
+      "placeStatus": "unverified",
+      "placeSource": ""
+    },
+    {
+      "id": "KIJ",
+      "vjw": false,
+      "name": { "zh-TW": "新潟機場", "zh-CN": "新潟机场", "en": "Niigata", "ja": "新潟空港", "ko": "니가타 공항" },
+      "placeStatus": "unverified",
+      "placeSource": ""
+    },
+    {
+      "id": "KMQ",
+      "vjw": false,
+      "name": { "zh-TW": "小松機場", "zh-CN": "小松机场", "en": "Komatsu", "ja": "小松空港", "ko": "고마쓰 공항" },
+      "placeStatus": "unverified",
+      "placeSource": ""
+    },
+    {
+      "id": "HIJ",
+      "vjw": false,
+      "name": { "zh-TW": "廣島機場", "zh-CN": "广岛机场", "en": "Hiroshima", "ja": "広島空港", "ko": "히로시마 공항" },
+      "placeStatus": "unverified",
+      "placeSource": ""
+    },
+    {
+      "id": "TAK",
+      "vjw": false,
+      "name": { "zh-TW": "高松機場", "zh-CN": "高松机场", "en": "Takamatsu", "ja": "高松空港", "ko": "다카마쓰 공항" },
+      "placeStatus": "unverified",
+      "placeSource": ""
+    },
+    {
+      "id": "KOJ",
+      "vjw": false,
+      "name": { "zh-TW": "鹿兒島機場", "zh-CN": "鹿儿岛机场", "en": "Kagoshima", "ja": "鹿児島空港", "ko": "가고시마 공항" },
+      "placeStatus": "unverified",
+      "placeSource": ""
+    },
+    {
+      "id": "KMJ",
+      "vjw": false,
+      "name": { "zh-TW": "熊本機場", "zh-CN": "熊本机场", "en": "Kumamoto", "ja": "熊本空港", "ko": "구마모토 공항" },
+      "placeStatus": "unverified",
+      "placeSource": ""
+    },
+    {
+      "id": "NGS",
+      "vjw": false,
+      "name": { "zh-TW": "長崎機場", "zh-CN": "长崎机场", "en": "Nagasaki", "ja": "長崎空港", "ko": "나가사키 공항" },
+      "placeStatus": "unverified",
+      "placeSource": ""
+    },
+    {
+      "id": "ISG",
+      "vjw": false,
+      "name": { "zh-TW": "石垣機場", "zh-CN": "石垣机场", "en": "Ishigaki", "ja": "新石垣空港", "ko": "이시가키 공항" },
+      "placeStatus": "unverified",
+      "placeSource": ""
+    },
+    {
+      "id": "OTHER",
+      "vjw": false,
+      "name": { "zh-TW": "其他空海港", "zh-CN": "其他空海港", "en": "Another airport or seaport", "ja": "その他の空港・港", "ko": "다른 공항·항구" },
+      "placeStatus": "unverified",
+      "placeSource": ""
+    }
+  ]
+}

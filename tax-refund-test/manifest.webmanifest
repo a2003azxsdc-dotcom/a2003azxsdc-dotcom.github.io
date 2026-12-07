@@ -1,0 +1,15 @@
+{
+  "name": "日本退稅管理總管 TEST",
+  "short_name": "退稅 TEST",
+  "description": "On-device helper for Japan's consumption-tax refund. Nothing is uploaded.",
+  "start_url": "/tax-refund-test/",
+  "scope": "/tax-refund-test/",
+  "display": "standalone",
+  "background_color": "#f3efe4",
+  "theme_color": "#1e4636",
+  "lang": "zh-Hant",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tax-Free Copilot">
+  <rect width="64" height="64" rx="16" fill="#1e4636"/>
+  <rect x="16" y="14" width="32" height="40" rx="4" fill="#f4f0e6"/>
+  <rect x="16" y="14" width="32" height="8" rx="4" fill="#8f2d2a"/>
+  <rect x="16" y="18" width="32" height="4" fill="#8f2d2a"/>
+  <circle cx="32" cy="36" r="8" fill="none" stroke="#1e4636" stroke-width="2"/>
+  <path d="M28.2 36.1l2.4 2.4 5.2-5.4" fill="none" stroke="#1e4636" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 48h20" stroke="#c8b99a" stroke-width="2" stroke-linecap="round"/>
+</svg>

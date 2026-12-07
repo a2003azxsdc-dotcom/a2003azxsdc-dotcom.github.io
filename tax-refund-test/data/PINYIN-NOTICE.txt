@@ -1,0 +1,5 @@
+pinyin.json is a tone-stripped subset (U+4E00–U+9FFF, first reading only) of
+mozillazg/pinyin-data pinyin.txt, used offline for simplified-Chinese address hints.
+Source: https://github.com/mozillazg/pinyin-data
+License: MIT. Copyright of the source data remains with its contributors.
+The conversion is a hint. The English line stays editable.
