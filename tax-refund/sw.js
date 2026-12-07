@@ -1,4 +1,4 @@
-const VERSION = "tfc-2026-12-07-7";
+const VERSION = "tfc-2026-12-07-8";
 const FILES = [
   "./css/app.css",
   "./data/PINYIN-NOTICE.txt",

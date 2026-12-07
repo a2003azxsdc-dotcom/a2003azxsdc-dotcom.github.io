@@ -2,7 +2,7 @@ import { activeBanners, STATUS_TABS, estimateYen, hasRealReceipt, receiptStatus,
 import { icons } from './icons.js';
 import { getLang, t } from './i18n.js';
 import { state } from './state.js';
-import { getVault } from './store.js';
+import { getStoreError, getVault, hasLegacyVault } from './store.js';
 import { daysBetween, esc, formatDate, formatYen, todayISO } from './util.js';
 
 function tx(key, vars) {
@@ -309,8 +309,26 @@ function sourcesPage() {
   return `<section class="card"><h2>${tx('sources.title')}</h2><p>${tx('sources.intro')}</p></section>${rows.map(([key, status]) => `<article class="card"><h3>${tx(`${key}.title`)}</h3><span class="badge ${status === 'verified' ? 'ok' : 'warn'}">${tx(`badge.${status}`)}</span><p class="prose">${tx(`${key}.body`)}</p></article>`).join('')}`;
 }
 
+function storeBanner() {
+  const err = getStoreError();
+  if (err) {
+    return `<section class="card callout bad"><h2>${tx('store.errTitle')}</h2><p>${tx(err === 'decrypt' ? 'store.errDecrypt' : 'store.errKey')}</p></section>`;
+  }
+  if (hasLegacyVault() && !vault()?.profile?.saved) {
+    return `<section class="card callout"><h2>${tx('store.legacyTitle')}</h2><p>${tx('store.legacyBody')}</p></section>`;
+  }
+  return '';
+}
+
 export function pageHtml() {
+  const blocked = storeBanner();
+  if (getStoreError()) return blocked;
   const { page, arg } = state.route;
+  const body = pageBody(page, arg);
+  return `${blocked}${body}`;
+}
+
+function pageBody(page, arg) {
   if (page === 'profile') return profilePage();
   if (page === 'accounts') return accountsPage();
   if (page === 'scan') return scanPage();
