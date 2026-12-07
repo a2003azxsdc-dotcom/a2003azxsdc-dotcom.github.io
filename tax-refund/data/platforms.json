@@ -1,0 +1,69 @@
+{
+  "lastChecked": "2026-12-07",
+  "platforms": [
+    {
+      "id": "j-taxrefund",
+      "officialUrl": "https://j-taxrefund.com/welcome",
+      "urlStatus": "verified",
+      "urlChecked": "2026-12-07",
+      "sources": ["https://j-taxrefund.com/welcome"],
+      "appStore": null,
+      "playStore": null,
+      "appStatus": "no-app-page",
+      "kind": "web",
+      "merchants": [
+        { "name": "Don Quijote", "color": "#e10600" },
+        { "name": "BIC CAMERA", "color": "#111111" }
+      ],
+      "sandboxSteps": ["intro", "terms", "email", "code", "loginid", "passport", "method", "sms", "recaptcha", "submit", "done"]
+    },
+    {
+      "id": "jprefund",
+      "officialUrl": "https://jprefund.com/",
+      "urlStatus": "verified",
+      "urlChecked": "2026-12-07",
+      "sources": ["https://jprefund.com/"],
+      "appStore": null,
+      "playStore": null,
+      "appStatus": "no-app-page",
+      "kind": "web",
+      "merchants": [
+        { "name": "Matsumoto Kiyoshi", "color": "#f5c400" },
+        { "name": "department store", "color": "#1e4636" }
+      ],
+      "sandboxSteps": ["intro", "terms", "email", "passport", "address", "method", "recaptcha", "submit", "done"]
+    },
+    {
+      "id": "global-blue",
+      "officialUrl": "https://www.globalblue.com/en/shoppers",
+      "urlStatus": "verified",
+      "urlChecked": "2026-12-07",
+      "sources": ["https://www.globalblue.com/en/shoppers"],
+      "appStore": "https://apps.apple.com/search?term=Global%20Blue%20Shop%20Tax%20Free",
+      "playStore": "https://play.google.com/store/search?q=Global%20Blue%20Shop%20Tax%20Free&c=apps",
+      "appStatus": "search-unverified",
+      "kind": "counter",
+      "merchants": [
+        { "name": "Mitsui Outlet", "color": "#0b3a82" },
+        { "name": "department store", "color": "#6b3fa0" }
+      ],
+      "sandboxSteps": ["intro", "app", "terms", "email", "passport", "method", "ekyc", "recaptcha", "submit", "done"]
+    },
+    {
+      "id": "pie-vat",
+      "officialUrl": "https://pievat.com/tourists/japan/individual",
+      "urlStatus": "verified",
+      "urlChecked": "2026-12-07",
+      "sources": ["https://pievat.com/tourists/japan/individual"],
+      "appStore": "https://apps.apple.com/us/app/id1438421140",
+      "playStore": "https://play.google.com/store/apps/details?id=io.piesystems.pie",
+      "appStatus": "verified",
+      "kind": "app",
+      "merchants": [
+        { "name": "AEON", "color": "#d0006f" },
+        { "name": "shopping mall", "color": "#c45c26" }
+      ],
+      "sandboxSteps": ["intro", "app", "terms", "profile", "code", "method", "ekyc", "submit", "done"]
+    }
+  ]
+}
