@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "lastReviewedNote": "來源：系統規格書（spec_tax_plan.txt），實際現場以日本海關公告與機場立牌為準",
+  "customsWifi": {
+    "ssid": "Customs_WiFi_For_TaxRefund",
+    "password": "jcustoms",
+    "noteKey": "airport.wifi_disclaimer"
+  },
+  "taxThresholdJpy": 5000,
+  "newSystemEffectiveDate": "2026-11-01",
+  "airports": [
+    { "id": "NRT", "code": "NRT", "vjwSupported": true },
+    { "id": "HND", "code": "HND", "vjwSupported": true },
+    { "id": "KIX", "code": "KIX", "vjwSupported": true },
+    { "id": "NGO", "code": "NGO", "vjwSupported": true },
+    { "id": "FUK", "code": "FUK", "vjwSupported": true },
+    { "id": "CTS", "code": "CTS", "vjwSupported": true },
+    { "id": "OKA", "code": "OKA", "vjwSupported": true },
+    { "id": "OTHER", "code": "OTHER", "vjwSupported": false }
+  ],
+  "platforms": [
+    {
+      "id": "j-taxrefund",
+      "name": "J-TaxRefund",
+      "type": "web",
+      "badgeColor": "#1B365D",
+      "merchantsSpec": ["唐吉訶德", "BIC CAMERA", "AEON", "三井 Outlet"],
+      "officialUrl": null,
+      "urlVerified": false,
+      "specialNoteKey": "platforms.note_jtax"
+    },
+    {
+      "id": "jprefund",
+      "name": "JPrefund",
+      "type": "web",
+      "badgeColor": "#0F766E",
+      "merchantsSpec": ["各大百貨（依店家現場公告）"],
+      "officialUrl": null,
+      "urlVerified": false,
+      "specialNoteKey": "platforms.note_jprefund"
+    },
+    {
+      "id": "global-blue",
+      "name": "Global Blue",
+      "type": "web-or-counter",
+      "badgeColor": "#1D4ED8",
+      "merchantsSpec": ["各大百貨（依店家現場公告）"],
+      "officialUrl": null,
+      "urlVerified": false,
+      "specialNoteKey": "platforms.note_globalblue"
+    },
+    {
+      "id": "pie-vat",
+      "name": "PIE VAT",
+      "type": "app",
+      "badgeColor": "#9333EA",
+      "merchantsSpec": ["合作免稅商店（依店家現場公告）"],
+      "officialUrl": null,
+      "urlVerified": false,
+      "specialNoteKey": "platforms.note_pievat"
+    }
+  ]
+}
