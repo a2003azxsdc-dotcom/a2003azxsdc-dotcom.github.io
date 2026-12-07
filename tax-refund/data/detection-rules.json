@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "lastChecked": "2026-12-07",
+  "note": "Host rules match sites that answered on 2026-12-07. A shop QR can still use a different host; unknown codes stay manual. The 6-digit pattern is an unverified hint from PIE VAT's own wording that a claim can be a 6-digit code.",
+  "rules": [
+    {
+      "platformId": "j-taxrefund",
+      "priority": 30,
+      "verified": true,
+      "hosts": ["j-taxrefund.com"],
+      "includes": ["j-taxrefund", "jtaxrefund"]
+    },
+    {
+      "platformId": "jprefund",
+      "priority": 30,
+      "verified": true,
+      "hosts": ["jprefund.com", "jprefund.jp"],
+      "includes": ["jprefund"]
+    },
+    {
+      "platformId": "global-blue",
+      "priority": 30,
+      "verified": true,
+      "hosts": ["globalblue.com"],
+      "includes": ["globalblue", "global-blue"]
+    },
+    {
+      "platformId": "pie-vat",
+      "priority": 30,
+      "verified": true,
+      "hosts": ["pievat.com", "piesystems.io"],
+      "includes": ["pievat", "pie-vat"]
+    },
+    {
+      "platformId": "pie-vat",
+      "priority": 1,
+      "verified": false,
+      "pattern": "^\\d{6}$",
+      "patternScore": 30
+    }
+  ]
+}
