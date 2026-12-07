@@ -1,23 +1,11 @@
-import { bind, hideOverlay, hydrate, stopCamera, toast } from './actions.js';
+import { bind, hideOverlay, hydrate, stopCamera } from './actions.js';
+import { setPinyinMap } from './address.js';
 import { setRedraw } from './bus.js';
 import { initialLang, setLang, t } from './i18n.js';
-import { state, parseHash } from './state.js';
-import { hasVault, initStore, isUnlocked, lockVault } from './store.js';
+import { parseHash, state } from './state.js';
+import { initStore } from './store.js';
 import { loadJson } from './util.js';
-import { setPinyinMap } from './address.js';
 import { headerHtml, pageHtml, tabHtml } from './view.js';
-
-let idleTimer = 0;
-
-function bumpIdle() {
-  clearTimeout(idleTimer);
-  idleTimer = setTimeout(() => {
-    if (!isUnlocked()) return;
-    lockVault();
-    toast(t('vault.autolock'));
-    redraw();
-  }, 8 * 60 * 1000);
-}
 
 async function redraw() {
   const previous = `${state.route.page}/${state.route.arg || ''}`;
@@ -34,9 +22,6 @@ async function redraw() {
     field?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     field?.querySelector('input, select, textarea')?.focus();
     state.ui.scrollInvalid = false;
-  } else if (state.ui.focus) {
-    document.getElementById(state.ui.focus)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    state.ui.focus = '';
   } else if (previous !== next) {
     window.scrollTo(0, 0);
   }
@@ -73,13 +58,7 @@ async function boot() {
   window.addEventListener('hashchange', () => redraw());
   window.addEventListener('online', () => { state.online = true; redraw(); });
   window.addEventListener('offline', () => { state.online = false; redraw(); });
-  document.addEventListener('pointerdown', bumpIdle);
-  document.addEventListener('keydown', bumpIdle);
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
 boot();
-
-export { hasVault };

@@ -1,4 +1,4 @@
-const VERSION = "tfc-2026-12-07-5";
+const VERSION = "tfc-2026-12-07-7";
 const FILES = [
   "./css/app.css",
   "./data/PINYIN-NOTICE.txt",
@@ -22,6 +22,7 @@ const FILES = [
   "./js/icons.js",
   "./js/ics.js",
   "./js/mrz.js",
+  "./js/ocr.js",
   "./js/state.js",
   "./js/store.js",
   "./js/util.js",
@@ -59,10 +60,25 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
+const OCR_HOSTS = new Set(['cdn.jsdelivr.net']);
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  if (OCR_HOSTS.has(url.hostname)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(VERSION);
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      const response = await fetch(request);
+      if (response && (response.ok || response.type === 'opaque')) {
+        await cache.put(request, response.clone());
+      }
+      return response;
+    })());
+    return;
+  }
   if (url.origin !== self.location.origin) return;
   event.respondWith((async () => {
     const cache = await caches.open(VERSION);

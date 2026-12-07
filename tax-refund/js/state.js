@@ -32,7 +32,7 @@ export function parseHash(hash = location.hash) {
   const match = (hash || '#/home').match(/^#\/([a-z-]+)(?:\/([A-Za-z0-9-]+))?\/?$/);
   if (!match) return { page: 'home', arg: null };
   const page = match[1];
-  const known = ['home', 'vault', 'sandbox', 'scan', 'guide', 'receipts', 'receipt', 'airport', 'sources', 'manual'];
+  const known = ['home', 'profile', 'accounts', 'scan', 'guide', 'receipts', 'receipt', 'depart', 'airport', 'learn', 'sources'];
   if (!known.includes(page)) return { page: 'home', arg: null };
   return { page, arg: match[2] || null };
 }
