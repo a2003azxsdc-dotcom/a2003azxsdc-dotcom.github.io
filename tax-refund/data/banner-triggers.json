@@ -1,0 +1,15 @@
+{
+  "lastChecked": "2026-12-07",
+  "note": "Matches the screen spec trigger table: 3 days before departure, arrival-day landing sticker, same-day unbound receipt, more than one receipt awaiting customs, departure-day or 4-hour warning, and day 14 after return. Offline and locked states stay so the vault can still be opened.",
+  "triggers": [
+    { "id": "offline", "severity": "info", "dismiss": "never", "href": "" },
+    { "id": "vault-missing", "severity": "warn", "dismiss": "never", "href": "#/vault" },
+    { "id": "vault-locked", "severity": "warn", "dismiss": "never", "href": "#/vault" },
+    { "id": "pretrip-3d", "severity": "warn", "dismiss": "day", "href": "#/home" },
+    { "id": "arrival-sticker", "severity": "info", "dismiss": "day", "href": "#/airport" },
+    { "id": "shop-unbound", "severity": "warn", "dismiss": "day", "href": "#/guide" },
+    { "id": "pack-many", "severity": "warn", "dismiss": "day", "href": "#/receipts" },
+    { "id": "depart-urgent", "severity": "danger", "dismiss": "never", "href": "#/airport" },
+    { "id": "post-return-14", "severity": "info", "dismiss": "day", "href": "#/receipts" }
+  ]
+}
