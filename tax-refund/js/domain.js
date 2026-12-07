@@ -2,8 +2,9 @@ import { addDays, datePart, daysBetween, looksLikeCardNumber, parseLocalDateTime
 
 export function emptyVault() {
   return {
-    v: 1,
+    v: 2,
     profile: {
+      saved: false,
       passportNo: '',
       surname: '',
       givenNames: '',
@@ -12,13 +13,13 @@ export function emptyVault() {
       sex: '',
       expiry: '',
       email: '',
-      refundMethod: '',
-      sitePassword: '',
-      vjwAccount: false,
-      vjwSticker: false,
-      address: { lang: 'zh-TW', original: '', english: '', fields: {} },
-      platformNotes: {}
+      addressZh: '',
+      addressEn: ''
     },
+    accounts: {},
+    refundMethod: '',
+    vjwAccount: false,
+    vjwSticker: false,
     reported: [],
     trip: {
       outboundDate: '',
@@ -29,11 +30,33 @@ export function emptyVault() {
       flightNo: ''
     },
     bound: {},
-    sandboxDone: {},
     receipts: [],
     dismiss: {},
     icsExportedAt: ''
   };
+}
+
+export function profileReady(vault) {
+  const profile = vault?.profile || {};
+  return Boolean(profile.saved && profile.passportNo && profile.email && profile.addressEn);
+}
+
+export function hasRealReceipt(vault) {
+  return (vault?.receipts || []).some((receipt) => !receipt.voided);
+}
+
+export function stageOf(vault, now = new Date()) {
+  const profileOk = profileReady(vault);
+  const receiptOk = hasRealReceipt(vault);
+  const departDay = datePart(vault?.trip?.departJapanAt);
+  const today = todayISO(now);
+  const departAt = parseLocalDateTime(vault?.trip?.departJapanAt || '');
+  const soon = departDay === today || (departAt && departAt.getTime() - now.getTime() <= 24 * 3600 * 1000 && departAt.getTime() >= now.getTime() - 6 * 3600 * 1000);
+  let stage = 1;
+  if (profileOk && receiptOk && soon) stage = 3;
+  else if (profileOk && receiptOk) stage = 2;
+  else if (profileOk) stage = 1;
+  return { stage, profileOk, receiptOk, platformsUnlocked: receiptOk, departing: Boolean(soon) };
 }
 
 export function englishName(profile) {
@@ -45,30 +68,18 @@ export function receiptStatus(receipt, vault, now = new Date()) {
   if (receipt.refundReceivedAt) return 'refund_received';
   if (receipt.customs === 'not_completed') return 'not_completed';
   if (receipt.customs === 'completed') return 'completed';
-  const named = (receipt.items || []).some((item) => String(item.name || '').trim());
-  const bound = Boolean(receipt.platformId && vault?.bound?.[receipt.platformId]);
-  if (!bound || !receipt.merchant || !receipt.purchasedOn || !named) return 'needs_setup';
+  if (!receipt.merchant || !receipt.purchasedOn) return 'needs_setup';
+  if (!receipt.platformId) return 'needs_setup';
   const deadline = addDays(receipt.purchasedOn, 90);
   if (deadline && deadline < todayISO(now)) return 'expired';
   return 'awaiting_customs';
 }
 
-function nameOk(value) {
-  return /^[A-Z]+(?:[ -][A-Z]+)*$/.test(String(value || '').trim());
-}
-
 export function coreChecks(vault) {
-  const profile = vault?.profile || {};
-  const address = String(profile.address?.english || '');
-  const persona = /^[A-Z0-9]{6,9}$/.test(profile.passportNo || '')
-    && nameOk(profile.surname) && nameOk(profile.givenNames)
-    && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email || '')
-    && Boolean(address.trim()) && !/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(address)
-    && Boolean(String(profile.sitePassword || '').length >= 12);
   return [
-    { id: 'persona', ok: persona, href: '#/vault' },
-    { id: 'vjw', ok: Boolean(profile.vjwAccount), href: '#/vault' },
-    { id: 'rehearsal', ok: Object.keys(vault?.sandboxDone || {}).length > 0, href: '#/sandbox' }
+    { id: 'persona', ok: profileReady(vault), href: '#/profile' },
+    { id: 'vjw', ok: Boolean(vault?.vjwAccount), href: '#/accounts' },
+    { id: 'rehearsal', ok: hasRealReceipt(vault), href: '#/scan' }
   ];
 }
 
@@ -87,13 +98,13 @@ export function validateProfile(profile) {
   const given = String(profile.givenNames || '').trim();
   const email = String(profile.email || '').trim();
   const nationality = String(profile.nationality || '').trim().toUpperCase();
-  const english = String(profile.address?.english || '').trim();
+  const english = String(profile.addressEn || profile.address?.english || '').trim();
   if (!/^[A-Z0-9]{6,9}$/.test(passport)) errors.passportNo = 'passport';
   if (!/^[A-Z]+(?:[ -][A-Z]+)*$/.test(surname)) errors.surname = 'name';
   if (!/^[A-Z]+(?:[ -][A-Z]+)*$/.test(given)) errors.givenNames = 'name';
   if (!/^[A-Z]{3}$/.test(nationality)) errors.nationality = 'nationality';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'email';
-  if (!english || /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(english)) errors.english = 'address';
+  if (!english || /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(english)) errors.addressEn = 'address';
   if (profile.dob && !/^\d{4}-\d{2}-\d{2}$/.test(profile.dob)) errors.dob = 'date';
   if (profile.expiry && !/^\d{4}-\d{2}-\d{2}$/.test(profile.expiry)) errors.expiry = 'date';
   for (const [id, note] of Object.entries(profile.platformNotes || {})) {
@@ -137,7 +148,7 @@ export function activeBanners({ vault, hasVault, unlocked, online, now = new Dat
   if (untilOut != null && untilOut >= 0 && untilOut <= 3 && checks.some((item) => !item.ok)) {
     push('pretrip-3d');
   }
-  if (trip.arrivalDate === today && !vault.profile?.vjwSticker) push('arrival-sticker');
+  if (trip.arrivalDate === today && !vault.vjwSticker) push('arrival-sticker');
   const fresh = (vault.receipts || []).filter((receipt) => {
     const status = receiptStatus(receipt, vault, now);
     const day = (receipt.purchasedOn || receipt.createdAt || '').slice(0, 10);
@@ -182,8 +193,9 @@ export function newReceipt(partial = {}) {
     confidence: partial.confidence || '',
     merchant: partial.merchant || '',
     purchasedOn: partial.purchasedOn || todayISO(),
-    totalIncl: '',
-    totalExcl: '',
+    category: partial.category || 'goods',
+    totalIncl: partial.totalIncl || '',
+    totalExcl: partial.totalExcl || '',
     items: [{ id: uid('i'), name: '', qty: '1', priceIncl: '', packed: true }],
     receiptPhotoId: partial.receiptPhotoId || '',
     productPhotoId: '',
