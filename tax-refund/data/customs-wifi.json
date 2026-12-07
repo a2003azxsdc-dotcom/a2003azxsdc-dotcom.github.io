@@ -1,0 +1,11 @@
+{
+  "status": "verified",
+  "lastChecked": "2026-12-07",
+  "ssid": "Customs_WiFi_For_TaxRefund",
+  "password": "jcustoms",
+  "sources": [
+    "https://www.customs.go.jp/kaigairyoko/taxrefund/vjw_jpn.html",
+    "https://www.narita-airport.jp/ja/service/exchange/taxrefund/"
+  ],
+  "airportIds": ["NRT", "HND", "KIX", "NGO", "CTS", "FUK", "OKA"]
+}
