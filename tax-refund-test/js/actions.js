@@ -1,14 +1,14 @@
-import { parseTaiwanAddress } from './address.js';
-import { redraw } from './bus.js';
-import { detectPlatform } from './detect.js';
-import { hasRealReceipt, newReceipt, profileGaps, receiptStatus, validateProfile, validateTrip } from './domain.js';
-import { t } from './i18n.js';
-import { parseMrz } from './mrz.js';
-import { readPassportImage } from './ocr.js';
-import { state } from './state.js';
-import { deleteFile, getFileUrl, getStoreError, getVault, mutateVault, putFile, saveVault } from './store.js';
-import { copyText, looksLikeCardNumber, openExternal, todayISO, uid } from './util.js';
-import { gapBox, gapNames, pasteSheet } from './view.js';
+import { parseTaiwanAddress } from './address.js?v=tfc-test-2026-12-08-3';
+import { redraw } from './bus.js?v=tfc-test-2026-12-08-3';
+import { detectPlatform } from './detect.js?v=tfc-test-2026-12-08-3';
+import { hasRealReceipt, newReceipt, profileGaps, receiptStatus, validateProfile, validateTrip } from './domain.js?v=tfc-test-2026-12-08-3';
+import { t } from './i18n.js?v=tfc-test-2026-12-08-3';
+import { parseMrz } from './mrz.js?v=tfc-test-2026-12-08-3';
+import { readPassportImage } from './ocr.js?v=tfc-test-2026-12-08-3';
+import { state } from './state.js?v=tfc-test-2026-12-08-3';
+import { deleteFile, getFileUrl, getStoreError, getVault, mutateVault, putFile, saveVault } from './store.js?v=tfc-test-2026-12-08-3';
+import { copyText, looksLikeCardNumber, openExternal, todayISO, uid } from './util.js?v=tfc-test-2026-12-08-3';
+import { gapBox, gapNames, pasteSheet } from './view.js?v=tfc-test-2026-12-08-3';
 
 let stream = null;
 let scanTimer = 0;
@@ -364,7 +364,7 @@ async function run(action, el) {
   }
   if (action === 'set-lang') {
     state.ui.profileDraft = document.getElementById('profile-form') ? readProfileForm() : state.ui.profileDraft;
-    const { setLang } = await import('./i18n.js');
+    const { setLang } = await import('./i18n.js?v=tfc-test-2026-12-08-3');
     state.lang = await setLang(el.dataset.lang);
     state.ui.langOpen = false;
     await mutateVault((vault) => {

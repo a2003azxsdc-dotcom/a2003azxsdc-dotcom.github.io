@@ -1,5 +1,6 @@
-const VERSION = "tfc-test-2026-12-08-2";
+const VERSION = "tfc-test-2026-12-08-3";
 const CACHE_PREFIX = "tfc-test-";
+const RUNTIME = "tfc-test-ocr";
 const FILES = [
   "./css/app.css",
   "./data/PINYIN-NOTICE.txt",
@@ -42,39 +43,52 @@ const FILES = [
   "./samples/qr-j-taxrefund.svg",
   "./samples/qr-jprefund.svg",
   "./samples/qr-pie-vat.svg",
-  "./samples/qr-unknown.svg",
-  "./sw.js"
+  "./samples/qr-unknown.svg"
 ];
 
-self.addEventListener('install', (event) => {
+function versioned(path) {
+  const url = new URL(path, self.location);
+  url.searchParams.set("v", VERSION);
+  return url.href;
+}
+
+self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(VERSION);
-    await cache.addAll(FILES.map((path) => new URL(path, self.location).href));
+    await Promise.all(FILES.map(async (path) => {
+      const href = versioned(path);
+      const response = await fetch(new Request(href, { cache: "reload" }));
+      if (!response.ok) throw new Error(path);
+      await cache.put(href, response);
+    }));
     await self.skipWaiting();
   })());
 });
 
-self.addEventListener('activate', (event) => {
+self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== VERSION).map((key) => caches.delete(key)));
+    await Promise.all(keys
+      .filter((key) => key.startsWith(CACHE_PREFIX) && key !== VERSION && key !== RUNTIME)
+      .map((key) => caches.delete(key)));
     await self.clients.claim();
   })());
 });
 
-const OCR_HOSTS = new Set(['cdn.jsdelivr.net']);
+const OCR_HOSTS = new Set(["cdn.jsdelivr.net"]);
 
-self.addEventListener('fetch', (event) => {
+self.addEventListener("fetch", (event) => {
   const request = event.request;
-  if (request.method !== 'GET') return;
+  if (request.method !== "GET") return;
   const url = new URL(request.url);
+  if (url.origin === self.location.origin && url.pathname.endsWith("/sw.js")) return;
   if (OCR_HOSTS.has(url.hostname)) {
     event.respondWith((async () => {
-      const cache = await caches.open(VERSION);
+      const cache = await caches.open(RUNTIME);
       const cached = await cache.match(request);
       if (cached) return cached;
       const response = await fetch(request);
-      if (response && (response.ok || response.type === 'opaque')) {
+      if (response && (response.ok || response.type === "opaque")) {
         await cache.put(request, response.clone());
       }
       return response;
@@ -84,18 +98,17 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   event.respondWith((async () => {
     const cache = await caches.open(VERSION);
-    const cached = await cache.match(request, { ignoreSearch: true });
-    if (cached) return cached;
-    try {
-      const response = await fetch(request);
-      if (response.ok) cache.put(request, response.clone());
-      return response;
-    } catch (error) {
-      if (request.mode === 'navigate') {
-        const shell = await cache.match(new URL('./index.html', self.location).href);
+    if (request.mode === "navigate") {
+      try {
+        return await fetch(request);
+      } catch {
+        const shell = await cache.match(versioned("./index.html"));
         if (shell) return shell;
+        throw new Error("offline");
       }
-      throw error;
     }
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    return fetch(request);
   })());
 });

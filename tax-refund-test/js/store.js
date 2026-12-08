@@ -1,5 +1,5 @@
-import { decryptBytes, decryptJson, encryptBytes, encryptJson } from './crypto.js';
-import { emptyVault } from './domain.js';
+import { decryptBytes, decryptJson, encryptBytes, encryptJson } from './crypto.js?v=tfc-test-2026-12-08-3';
+import { emptyVault } from './domain.js?v=tfc-test-2026-12-08-3';
 
 // Stable for every future test revision. Do not put a version, date, or URL path in this name.
 // IndexedDB is per origin, so a new name looks like a blank phone even though the old database is still there.
@@ -36,6 +36,12 @@ function enqueue(task) {
 function openDb() {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(TEST_DB, DB_VERSION);
+    let settled = false;
+    const finish = (fn, value) => {
+      if (settled) return;
+      settled = true;
+      fn(value);
+    };
     request.onupgradeneeded = () => {
       const db = request.result;
       // Create anything new. Never deleteObjectStore: old passport data stays readable.
@@ -43,8 +49,17 @@ function openDb() {
       if (!db.objectStoreNames.contains(RECORD_STORE)) db.createObjectStore(RECORD_STORE);
       if (!db.objectStoreNames.contains(FILE_STORE)) db.createObjectStore(FILE_STORE);
     };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      db.onversionchange = () => db.close();
+      finish(resolve, db);
+    };
+    request.onerror = () => finish(reject, request.error || new Error('idb'));
+    request.onblocked = () => {
+      const error = new Error('blocked');
+      error.code = 'blocked';
+      finish(reject, error);
+    };
   });
 }
 
@@ -106,9 +121,15 @@ function readPair() {
   return Promise.all([requestDone(keyReq), requestDone(vaultReq), txDone(tx)]).then(([deviceKey, vault]) => ({ deviceKey, vault }));
 }
 
-async function requestPersistent() {
+function requestPersistent() {
   try {
-    if (navigator.storage && navigator.storage.persist) await navigator.storage.persist();
+    const pending = navigator.storage && navigator.storage.persist && navigator.storage.persist();
+    if (pending && typeof pending.then === 'function') {
+      Promise.race([
+        pending,
+        new Promise((resolve) => setTimeout(resolve, 1000))
+      ]).catch(() => {});
+    }
   } catch {
     /* a denied persist request must not block the vault */
   }
@@ -335,7 +356,7 @@ async function migrateFromPrevious() {
 
 export async function initStore() {
   storeError = '';
-  await requestPersistent();
+  requestPersistent();
   memory.db = await openDb();
   memory.legacy = false;
   let found = await readPair();

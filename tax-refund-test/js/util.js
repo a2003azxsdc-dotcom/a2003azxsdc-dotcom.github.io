@@ -157,8 +157,15 @@ export function openExternal(url) {
   return true;
 }
 
+export function assetUrl(path) {
+  const version = globalThis.__TFC_ASSET;
+  if (!version) return path;
+  const join = path.includes('?') ? '&' : '?';
+  return `${path}${join}v=${encodeURIComponent(version)}`;
+}
+
 export async function loadJson(path) {
-  const res = await fetch(path, { cache: 'no-cache' });
+  const res = await fetch(assetUrl(path), { cache: 'reload' });
   if (!res.ok) throw new Error(`fetch ${path} ${res.status}`);
   return res.json();
 }

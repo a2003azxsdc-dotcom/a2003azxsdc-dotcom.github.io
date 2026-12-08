@@ -1,10 +1,10 @@
-import { STATUS_TABS, estimateYen, hasRealReceipt, profileGaps, receiptStatus, tabOf } from './domain.js';
-import { icons } from './icons.js';
-import { mascotSvg } from './mascot.js';
-import { getLang, t } from './i18n.js';
-import { state } from './state.js';
-import { getStoreError, getVault, hasLegacyVault } from './store.js';
-import { esc, formatDate, formatYen, todayISO } from './util.js';
+import { STATUS_TABS, estimateYen, hasRealReceipt, profileGaps, receiptStatus, tabOf } from './domain.js?v=tfc-test-2026-12-08-3';
+import { icons } from './icons.js?v=tfc-test-2026-12-08-3';
+import { mascotSvg } from './mascot.js?v=tfc-test-2026-12-08-3';
+import { getLang, t } from './i18n.js?v=tfc-test-2026-12-08-3';
+import { state } from './state.js?v=tfc-test-2026-12-08-3';
+import { getStoreError, getVault, hasLegacyVault } from './store.js?v=tfc-test-2026-12-08-3';
+import { esc, formatDate, formatYen, todayISO } from './util.js?v=tfc-test-2026-12-08-3';
 
 function tx(key, vars) {
   const safe = {};
@@ -30,6 +30,11 @@ export function gapBox(profile) {
   return `<div class="gap-card"><p>${tx('home.gapLead')}</p><ul class="gap-list">${gaps.map((id) => `<li>${tx(`gap.${id}`)}</li>`).join('')}</ul></div>`;
 }
 
+export function mountPetals() {
+  if (document.getElementById('petals')) return;
+  document.body.insertAdjacentHTML('beforeend', petals());
+}
+
 function petals() {
   const bits = Array.from({ length: 12 }, (_, index) => {
     const left = (index * 8.3 + 3).toFixed(1);
@@ -38,7 +43,7 @@ function petals() {
     const size = 10 + (index % 3) * 3;
     return `<i class="petal" style="left:${left}%;animation-delay:${delay}s;animation-duration:${duration}s;width:${size}px;height:${size + 3}px"></i>`;
   }).join('');
-  return `<div class="petals" aria-hidden="true">${bits}</div>`;
+  return `<div class="petals" id="petals" aria-hidden="true">${bits}</div>`;
 }
 
 function englishName(profile) {
@@ -118,7 +123,7 @@ function homePage() {
       ${mascotSvg()}
       <div class="vn-box"><p class="vn-text">${profileGaps(shownProfile()).length ? tx('home.gapInvite') : tx('home.gapDone')}</p></div>
     </div>`;
-  return `${petals()}${script}
+  return `${script}
     <div id="home-gaps" ${showScript ? 'hidden' : ''}>${gapBox(shownProfile())}</div>
     <p class="home-links"><button type="button" class="text-link" data-action="talk-replay">${tx('home.replay')}</button>
       <a href="#/sources">${tx('home.sources')}</a></p>`;

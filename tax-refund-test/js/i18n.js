@@ -1,3 +1,5 @@
+import { assetUrl } from './util.js?v=tfc-test-2026-12-08-3';
+
 const bundles = new Map();
 let current = 'zh-TW';
 let dict = {};
@@ -13,7 +15,7 @@ export const LANGS = [
 
 async function load(lang) {
   if (bundles.has(lang)) return bundles.get(lang);
-  const response = await fetch(`locales/${lang}.json`);
+  const response = await fetch(assetUrl(`locales/${lang}.json`), { cache: 'reload' });
   if (!response.ok) throw new Error(`locale ${lang}`);
   const json = await response.json();
   bundles.set(lang, json);

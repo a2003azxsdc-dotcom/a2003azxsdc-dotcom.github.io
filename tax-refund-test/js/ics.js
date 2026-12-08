@@ -1,4 +1,4 @@
-import { addDays, datePart, formatStamp, formatUtcStamp, parseLocalDateTime, uid } from './util.js';
+import { addDays, datePart, formatStamp, formatUtcStamp, parseLocalDateTime, uid } from './util.js?v=tfc-test-2026-12-08-3';
 
 function escapeText(value) {
   return String(value ?? '')
