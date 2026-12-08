@@ -1,19 +1,18 @@
-import { parseTaiwanAddress } from './address.js?v=tfc-test-2026-12-08-3';
-import { redraw } from './bus.js?v=tfc-test-2026-12-08-3';
-import { detectPlatform } from './detect.js?v=tfc-test-2026-12-08-3';
-import { hasRealReceipt, newReceipt, profileGaps, receiptStatus, validateProfile, validateTrip } from './domain.js?v=tfc-test-2026-12-08-3';
-import { t } from './i18n.js?v=tfc-test-2026-12-08-3';
-import { parseMrz } from './mrz.js?v=tfc-test-2026-12-08-3';
-import { readPassportImage } from './ocr.js?v=tfc-test-2026-12-08-3';
-import { state } from './state.js?v=tfc-test-2026-12-08-3';
-import { deleteFile, getFileUrl, getStoreError, getVault, mutateVault, putFile, saveVault } from './store.js?v=tfc-test-2026-12-08-3';
-import { copyText, looksLikeCardNumber, openExternal, todayISO, uid } from './util.js?v=tfc-test-2026-12-08-3';
-import { gapBox, gapNames, pasteSheet } from './view.js?v=tfc-test-2026-12-08-3';
+import { parseTaiwanAddress } from './address.js?v=tfc-test-2026-12-08-4';
+import { redraw } from './bus.js?v=tfc-test-2026-12-08-4';
+import { detectPlatform } from './detect.js?v=tfc-test-2026-12-08-4';
+import { hasRealReceipt, newReceipt, profileGaps, receiptStatus, validateProfile, validateTrip } from './domain.js?v=tfc-test-2026-12-08-4';
+import { t } from './i18n.js?v=tfc-test-2026-12-08-4';
+import { parseMrz } from './mrz.js?v=tfc-test-2026-12-08-4';
+import { readPassportImage } from './ocr.js?v=tfc-test-2026-12-08-4';
+import { state } from './state.js?v=tfc-test-2026-12-08-4';
+import { deleteFile, getFileUrl, getStoreError, getVault, mutateVault, putFile, saveVault } from './store.js?v=tfc-test-2026-12-08-4';
+import { copyText, looksLikeCardNumber, openExternal, todayISO, uid } from './util.js?v=tfc-test-2026-12-08-4';
+import { gapBox, pasteSheet } from './view.js?v=tfc-test-2026-12-08-4';
 
 let stream = null;
 let scanTimer = 0;
 let toastTimer = 0;
-let talkTimer = 0;
 let touchX = 0;
 
 const SPECIMEN = 'L898902C3';
@@ -364,7 +363,7 @@ async function run(action, el) {
   }
   if (action === 'set-lang') {
     state.ui.profileDraft = document.getElementById('profile-form') ? readProfileForm() : state.ui.profileDraft;
-    const { setLang } = await import('./i18n.js?v=tfc-test-2026-12-08-3');
+    const { setLang } = await import('./i18n.js?v=tfc-test-2026-12-08-4');
     state.lang = await setLang(el.dataset.lang);
     state.ui.langOpen = false;
     await mutateVault((vault) => {
@@ -408,56 +407,6 @@ async function run(action, el) {
     }
     state.ui.slide = { id, index: index + 1 };
     await redraw();
-    return;
-  }
-  if (action === 'talk-skip') {
-    const node = document.querySelector('[data-talk]');
-    if (!node) return;
-    const full = node.dataset.full || '';
-    if (Number(node.dataset.shown || 0) >= full.length) return;
-    clearInterval(talkTimer);
-    node.textContent = full;
-    node.dataset.shown = String(full.length);
-    state.ui.talk = { index: state.ui.talk?.index || 0, shown: full.length };
-    const button = document.querySelector('[data-action="talk-next"]');
-    if (button) button.hidden = false;
-    return;
-  }
-  if (action === 'talk-next') {
-    const node = document.querySelector('[data-talk]');
-    const full = node?.dataset.full || '';
-    if (node && Number(node.dataset.shown || 0) < full.length) {
-      clearInterval(talkTimer);
-      node.textContent = full;
-      node.dataset.shown = String(full.length);
-      state.ui.talk = { index: state.ui.talk?.index || 0, shown: full.length };
-      el.hidden = false;
-      return;
-    }
-    const current = state.ui.talk?.index || 0;
-    if (current >= 4) {
-      state.ui.talk = null;
-      if (!getVault()?.settings?.introSeen && !getStoreError()) {
-        await mutateVault((vault) => {
-          vault.settings = { ...(vault.settings || {}), introSeen: true };
-          return vault;
-        });
-      }
-      await redraw();
-      return;
-    }
-    state.ui.talk = { index: current + 1, shown: 0 };
-    await redraw();
-    return;
-  }
-  if (action === 'talk-replay') {
-    state.ui.talk = { index: 0, shown: 0 };
-    await redraw();
-    return;
-  }
-  if (action === 'soon') {
-    const names = gapNames();
-    toast(names.length ? t('home.need', { list: names.join('、') }) : t('home.soon'));
     return;
   }
   if (action === 'export-backup') {
@@ -758,32 +707,6 @@ async function onBackupFile(input) {
   } catch {
     toast(t('backup.bad'));
   }
-}
-
-export function syncHomeTalk() {
-  clearInterval(talkTimer);
-  const node = document.querySelector('[data-talk]');
-  if (!node) return;
-  const full = node.dataset.full || '';
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const paint = (count) => {
-    node.textContent = full.slice(0, count);
-    node.dataset.shown = String(count);
-    const index = state.ui.talk?.index || 0;
-    state.ui.talk = { index, shown: count };
-    const button = document.querySelector('[data-action="talk-next"]');
-    if (button) button.hidden = count < full.length;
-  };
-  let count = Number(node.dataset.shown || 0);
-  if (reduced || count >= full.length) {
-    paint(full.length);
-    return;
-  }
-  talkTimer = setInterval(() => {
-    count += 1;
-    paint(count);
-    if (count >= full.length) clearInterval(talkTimer);
-  }, 38);
 }
 
 function restoreAccountFields() {

@@ -1,4 +1,4 @@
-import { assetUrl } from './util.js?v=tfc-test-2026-12-08-3';
+import { assetUrl } from './util.js?v=tfc-test-2026-12-08-4';
 
 const bundles = new Map();
 let current = 'zh-TW';

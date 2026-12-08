@@ -1,11 +1,11 @@
-import { bind, hideOverlay, hydrate, stopCamera, syncHomeTalk } from './actions.js?v=tfc-test-2026-12-08-3';
-import { setPinyinMap } from './address.js?v=tfc-test-2026-12-08-3';
-import { setRedraw } from './bus.js?v=tfc-test-2026-12-08-3';
-import { initialLang, setLang, t } from './i18n.js?v=tfc-test-2026-12-08-3';
-import { parseHash, state } from './state.js?v=tfc-test-2026-12-08-3';
-import { getStoreError, getVault, initStore, mutateVault } from './store.js?v=tfc-test-2026-12-08-3';
-import { loadJson } from './util.js?v=tfc-test-2026-12-08-3';
-import { headerHtml, mountPetals, pageHtml, tabHtml } from './view.js?v=tfc-test-2026-12-08-3';
+import { bind, hideOverlay, hydrate, stopCamera } from './actions.js?v=tfc-test-2026-12-08-4';
+import { setPinyinMap } from './address.js?v=tfc-test-2026-12-08-4';
+import { setRedraw } from './bus.js?v=tfc-test-2026-12-08-4';
+import { initialLang, setLang, t } from './i18n.js?v=tfc-test-2026-12-08-4';
+import { parseHash, state } from './state.js?v=tfc-test-2026-12-08-4';
+import { getStoreError, getVault, initStore, mutateVault } from './store.js?v=tfc-test-2026-12-08-4';
+import { loadJson } from './util.js?v=tfc-test-2026-12-08-4';
+import { headerHtml, pageHtml, tabHtml } from './view.js?v=tfc-test-2026-12-08-4';
 
 async function redraw() {
   const previous = `${state.route.page}/${state.route.arg || ''}`;
@@ -16,7 +16,6 @@ async function redraw() {
   document.getElementById('header').innerHTML = headerHtml();
   document.getElementById('tabbar').innerHTML = tabHtml();
   document.getElementById('view').innerHTML = pageHtml();
-  if (state.route.page === 'home') mountPetals();
   document.title = `${t('app.name')} · ${t('app.short')}`;
   if (state.ui.scrollInvalid) {
     const field = document.querySelector('.field.invalid');
@@ -27,7 +26,6 @@ async function redraw() {
     window.scrollTo(0, 0);
   }
   await hydrate();
-  syncHomeTalk();
   setTimeout(() => hydrate(), 300);
 }
 

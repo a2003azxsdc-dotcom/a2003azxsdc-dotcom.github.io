@@ -1,10 +1,9 @@
-import { STATUS_TABS, estimateYen, hasRealReceipt, profileGaps, receiptStatus, tabOf } from './domain.js?v=tfc-test-2026-12-08-3';
-import { icons } from './icons.js?v=tfc-test-2026-12-08-3';
-import { mascotSvg } from './mascot.js?v=tfc-test-2026-12-08-3';
-import { getLang, t } from './i18n.js?v=tfc-test-2026-12-08-3';
-import { state } from './state.js?v=tfc-test-2026-12-08-3';
-import { getStoreError, getVault, hasLegacyVault } from './store.js?v=tfc-test-2026-12-08-3';
-import { esc, formatDate, formatYen, todayISO } from './util.js?v=tfc-test-2026-12-08-3';
+import { STATUS_TABS, activeBanners, estimateYen, hasRealReceipt, profileGaps, receiptStatus, stageOf, tabOf } from './domain.js?v=tfc-test-2026-12-08-4';
+import { icons } from './icons.js?v=tfc-test-2026-12-08-4';
+import { getLang, t } from './i18n.js?v=tfc-test-2026-12-08-4';
+import { state } from './state.js?v=tfc-test-2026-12-08-4';
+import { getStoreError, getVault, hasLegacyVault } from './store.js?v=tfc-test-2026-12-08-4';
+import { daysBetween, esc, formatDate, formatYen, todayISO } from './util.js?v=tfc-test-2026-12-08-4';
 
 function tx(key, vars) {
   const safe = {};
@@ -20,30 +19,10 @@ export function shownProfile() {
   return state.ui.profileDraft || vault()?.profile || {};
 }
 
-export function gapNames(profile = shownProfile()) {
-  return profileGaps(profile).map((id) => t(`gap.${id}`));
-}
-
 export function gapBox(profile) {
   const gaps = profileGaps(profile);
   if (!gaps.length) return `<p class="gap-done">${tx('home.gapDone')}</p>`;
   return `<div class="gap-card"><p>${tx('home.gapLead')}</p><ul class="gap-list">${gaps.map((id) => `<li>${tx(`gap.${id}`)}</li>`).join('')}</ul></div>`;
-}
-
-export function mountPetals() {
-  if (document.getElementById('petals')) return;
-  document.body.insertAdjacentHTML('beforeend', petals());
-}
-
-function petals() {
-  const bits = Array.from({ length: 12 }, (_, index) => {
-    const left = (index * 8.3 + 3).toFixed(1);
-    const delay = (index * 0.28).toFixed(2);
-    const duration = (6.2 + (index % 4) * 0.6).toFixed(1);
-    const size = 10 + (index % 3) * 3;
-    return `<i class="petal" style="left:${left}%;animation-delay:${delay}s;animation-duration:${duration}s;width:${size}px;height:${size + 3}px"></i>`;
-  }).join('');
-  return `<div class="petals" id="petals" aria-hidden="true">${bits}</div>`;
 }
 
 function englishName(profile) {
@@ -93,40 +72,44 @@ export function headerHtml() {
     const label = { 'zh-TW': '繁體中文', 'zh-CN': '简体中文', en: 'English', ja: '日本語', ko: '한국어' }[id];
     return `<button type="button" data-action="set-lang" data-lang="${id}" ${id === lang ? 'aria-current="true"' : ''}>${label}</button>`;
   }).join('')}</div>` : '';
-  return `<a class="brand" href="#/home"><span class="logo-mark" aria-hidden="true">退</span><span><strong>${tx('app.brand')}</strong></span></a>
+  return `<a class="brand" href="#/home"><img src="icons/icon.svg" alt=""><span><strong>${tx('app.name')}</strong><small>${tx('app.short')}</small></span></a>
     <div class="head-actions"><span class="test-badge">TEST</span><button type="button" class="lang-btn" data-action="toggle-lang">${icons.globe}<span>${esc(lang)}</span></button>${menu}</div>`;
 }
 
 export function tabHtml() {
-  const introDone = Boolean(vault()?.settings?.introSeen) && !state.ui.talk;
-  const pulse = introDone && profileGaps(shownProfile()).length ? ' tab-pulse' : '';
-  return `<a class="tab-link${pulse}" href="#/profile" aria-current="${state.route.page === 'profile' ? 'page' : 'false'}">${icons.vault}<span>${tx('nav.passport')}</span></a>
-    <button type="button" class="scan-tab" data-action="soon"><span class="scan-orb">${icons.scan}</span><span>${tx('nav.scanTrip')}</span></button>
-    <button type="button" class="tab-link" data-action="soon">${icons.plane}<span>${tx('nav.departReg')}</span></button>`;
+  const page = state.route.page;
+  const stage = page === 'profile' || page === 'accounts' || page === 'learn' && state.route.arg === 'passport' ? 1
+    : page === 'scan' || page === 'receipts' || page === 'receipt' ? 2
+      : page === 'depart' || page === 'airport' ? 3 : 0;
+  const tab = (n, href, icon, label, raised) => `<a href="${href}" class="${raised ? 'scan-tab' : ''}" ${stage === n ? 'aria-current="page"' : ''}>${icon}<span>${tx(label)}</span></a>`;
+  return `${tab(1, '#/profile', icons.vault, 'nav.profile')}${tab(2, '#/scan', icons.scan, 'nav.scan', true)}${tab(3, '#/depart', icons.plane, 'nav.depart')}`;
 }
 
 function homePage() {
-  const data = vault() || {};
-  const introSeen = Boolean(data.settings?.introSeen);
-  const talk = state.ui.talk;
-  const showScript = Boolean(talk) || !introSeen;
-  const index = talk?.index || 0;
-  const full = t(`home.talk.${index}`);
-  const shown = talk?.shown || 0;
-  const script = showScript ? `<div class="vn-wrap">
-      ${mascotSvg()}
-      <div class="vn-box" data-action="talk-skip">
-        <p class="vn-text" data-talk data-full="${esc(full)}" data-shown="${shown}">${esc(full.slice(0, shown))}</p>
-        <button type="button" class="btn" data-action="talk-next" ${shown < full.length ? 'hidden' : ''}>${tx('home.talkNext')}</button>
-      </div>
-    </div>` : `<div class="vn-wrap remind">
-      ${mascotSvg()}
-      <div class="vn-box"><p class="vn-text">${profileGaps(shownProfile()).length ? tx('home.gapInvite') : tx('home.gapDone')}</p></div>
-    </div>`;
-  return `${script}
-    <div id="home-gaps" ${showScript ? 'hidden' : ''}>${gapBox(shownProfile())}</div>
-    <p class="home-links"><button type="button" class="text-link" data-action="talk-replay">${tx('home.replay')}</button>
-      <a href="#/sources">${tx('home.sources')}</a></p>`;
+  const data = vault();
+  const info = stageOf(data);
+  const trip = data?.trip || {};
+  const until = trip.outboundDate ? daysBetween(todayISO(), trip.outboundDate) : null;
+  const notes = activeBanners({ vault: data, hasVault: true, unlocked: true, online: state.online, triggers: state.data.triggers });
+  const banner = notes.map((item) => `<a class="callout ${item.severity === 'danger' ? 'bad' : ''}" href="${esc(item.href || '#/home')}"><strong>${tx(`banner.${item.id}.title`, item.vars)}</strong><span>${tx(`banner.${item.id}.body`, item.vars)}</span></a>`).join('');
+  return `${banner}${stageBar(info.stage)}
+    <section class="card ${info.stage === 3 ? 'ready-card' : ''}">
+      <p class="eyebrow">${tx('home.youAre')}</p>
+      <h2>${tx(`stage.long.${info.stage}`)}</h2>
+      <p class="prose">${tx(`stage.blurb.${info.stage}`)}</p>
+      <div class="progress"><span style="width:${info.profileOk ? (info.receiptOk ? (info.departing ? 100 : 66) : 33) : 8}%"></span></div>
+      <a class="btn" href="${['#/profile', '#/scan', '#/depart'][info.stage - 1]}">${tx('home.continue')}</a>
+    </section>
+    <section class="card"><h2>${tx('home.steps')}</h2>
+      <ol class="steps">
+        <li class="${info.profileOk ? 'ok' : ''}">${tx('stage.1')}</li>
+        <li class="${info.receiptOk ? 'ok' : ''}">${tx('stage.2')}</li>
+        <li class="${info.departing ? 'ok' : ''}">${tx('stage.3')}</li>
+      </ol>
+      ${until != null && until >= 0 ? `<p>${tx('home.countdown', { n: until })}</p>` : `<p class="muted">${tx('home.noDate')}</p>`}
+    </section>
+    <section class="card"><h2>${tx('home.tipsTitle')}</h2><p>${tx('home.tipRoaming')}</p><p>${tx('home.tipEsim')}</p></section>
+    <p class="muted"><a href="#/sources">${tx('home.sources')}</a></p>`;
 }
 
 function profilePage() {

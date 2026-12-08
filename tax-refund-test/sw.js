@@ -1,4 +1,4 @@
-const VERSION = "tfc-test-2026-12-08-3";
+const VERSION = "tfc-test-2026-12-08-4";
 const CACHE_PREFIX = "tfc-test-";
 const RUNTIME = "tfc-test-ocr";
 const FILES = [
@@ -23,7 +23,6 @@ const FILES = [
   "./js/i18n.js",
   "./js/icons.js",
   "./js/ics.js",
-  "./js/mascot.js",
   "./js/mrz.js",
   "./js/ocr.js",
   "./js/state.js",
