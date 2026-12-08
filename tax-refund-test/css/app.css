@@ -55,6 +55,11 @@ header.top {
 }
 .brand { display: flex; gap: 10px; align-items: center; text-decoration: none; color: inherit; min-width: 0; flex: 1; }
 .brand img { width: 36px; height: 36px; flex: none; }
+.logo-mark {
+  width: 40px; height: 40px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; background: var(--pine); color: #f7f3ea;
+  font-family: var(--serif); font-size: 22px; font-weight: 700;
+}
 .brand span { min-width: 0; }
 .brand strong { display: block; font-family: var(--serif); font-size: 16px; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand small { color: var(--muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -192,16 +197,22 @@ main :is(button, a, .field, input, select, textarea) { scroll-margin: 88px; }
   background: rgba(255, 253, 248, 0.96); border-top: 1px solid var(--line);
   padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); z-index: 25;
 }
-.tabbar a {
-  text-decoration: none; color: var(--muted); display: grid; justify-items: center; gap: 2px; font-size: 11px; min-height: 48px;
+.tabbar a, .tabbar button.tab-link, .tabbar button.scan-tab {
+  text-decoration: none; color: var(--muted); display: grid; justify-items: center; gap: 2px;
+  font-size: 10px; line-height: 1.25; min-height: 48px; background: transparent; border: 0; padding: 0;
 }
+.tabbar span { max-width: 7.2em; white-space: normal; text-align: center; }
 .tabbar a[aria-current="page"] { color: var(--pine); font-weight: 700; }
 .scan-tab {
+  width: auto; height: auto; margin: 0; border-radius: 0; background: transparent;
+  color: var(--muted) !important; box-shadow: none;
+}
+.scan-orb {
   width: 64px; height: 64px; margin: -26px auto 0; border-radius: 50%;
   display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #c4524a, #8f2d2a 68%);
-  color: white !important; box-shadow: 0 10px 18px rgba(143, 45, 42, 0.35);
+  color: white; box-shadow: 0 10px 18px rgba(143, 45, 42, 0.35);
 }
-.scan-tab svg { width: 28px; height: 28px; }
+.scan-orb svg, .scan-tab svg { width: 28px; height: 28px; }
 #toast[hidden], #overlay[hidden], .lang-pop[hidden] { display: none !important; }
 #toast {
   position: fixed; left: 50%; top: calc(72px + env(safe-area-inset-top)); transform: translateX(-50%);
@@ -263,4 +274,36 @@ button.copy-row { width: 100%; text-align: left; cursor: pointer; display: grid;
 details summary { cursor: pointer; margin: 8px 0; font-weight: 700; }
 .text-link { display: inline-block; margin: 6px 0 10px; }
 .callout[hidden] { display: none; }
+.petals { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+.petal {
+  position: absolute; top: -12%; background: #f4b7c8; border-radius: 80% 0 80% 0; opacity: .9;
+  animation: petal-fall linear 1 forwards;
+}
+@keyframes petal-fall {
+  to { transform: translateY(105vh) rotate(220deg); opacity: .15; }
+}
+.vn-wrap { position: relative; margin: 112px 4px 16px; }
+.mascot { position: absolute; left: 4px; top: -118px; width: 104px; height: auto; }
+.vn-box {
+  display: flex; flex-direction: column; align-items: flex-end;
+  background: #fffdf8; border: 3px solid var(--pine); border-radius: 18px;
+  min-height: 132px; padding: 28px 14px 14px 16px; box-shadow: var(--shadow);
+}
+.vn-text { margin: 0 0 12px; min-height: 4.6em; line-height: 1.55; font-size: 17px; align-self: stretch; }
+.gap-card, .gap-done {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin: 8px 0 12px;
+}
+.gap-done { background: var(--ok-bg); color: var(--ok); }
+.gap-list { margin: 8px 0 0; padding-left: 1.2em; }
+.home-links { display: flex; gap: 14px; align-items: center; }
+.home-links .text-link { border: 0; background: transparent; padding: 0; color: var(--pine); }
+.tab-pulse { animation: tab-pulse 1.3s ease-in-out infinite; border-radius: 16px; }
+@keyframes tab-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(143, 45, 42, .55); }
+  70% { box-shadow: 0 0 0 10px rgba(143, 45, 42, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .petals { display: none; }
+  .tab-pulse { animation: none; outline: 2px solid var(--seal); }
+}
 .eyebrow { letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; color: var(--gold); margin: 0 0 4px; }

@@ -1,9 +1,9 @@
-import { bind, hideOverlay, hydrate, stopCamera } from './actions.js';
+import { bind, hideOverlay, hydrate, stopCamera, syncHomeTalk } from './actions.js';
 import { setPinyinMap } from './address.js';
 import { setRedraw } from './bus.js';
 import { initialLang, setLang, t } from './i18n.js';
 import { parseHash, state } from './state.js';
-import { getVault, initStore, mutateVault } from './store.js';
+import { getStoreError, getVault, initStore, mutateVault } from './store.js';
 import { loadJson } from './util.js';
 import { headerHtml, pageHtml, tabHtml } from './view.js';
 
@@ -26,6 +26,7 @@ async function redraw() {
     window.scrollTo(0, 0);
   }
   await hydrate();
+  syncHomeTalk();
   setTimeout(() => hydrate(), 300);
 }
 
@@ -50,7 +51,7 @@ async function boot() {
     await initStore();
     const storedLang = getVault()?.settings?.lang;
     state.lang = await setLang(storedLang || initialLang());
-    if (storedLang !== state.lang) {
+    if (!getStoreError() && storedLang !== state.lang) {
       await mutateVault((vault) => {
         vault.settings = { ...(vault.settings || {}), lang: state.lang };
         return vault;

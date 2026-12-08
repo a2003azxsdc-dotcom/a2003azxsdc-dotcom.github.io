@@ -1,4 +1,4 @@
-const VERSION = "tfc-test-2026-12-08-1";
+const VERSION = "tfc-test-2026-12-08-2";
 const CACHE_PREFIX = "tfc-test-";
 const FILES = [
   "./css/app.css",
@@ -22,6 +22,7 @@ const FILES = [
   "./js/i18n.js",
   "./js/icons.js",
   "./js/ics.js",
+  "./js/mascot.js",
   "./js/mrz.js",
   "./js/ocr.js",
   "./js/state.js",

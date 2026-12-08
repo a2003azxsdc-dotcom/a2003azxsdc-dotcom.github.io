@@ -1,18 +1,19 @@
 import { parseTaiwanAddress } from './address.js';
 import { redraw } from './bus.js';
 import { detectPlatform } from './detect.js';
-import { hasRealReceipt, newReceipt, receiptStatus, validateProfile, validateTrip } from './domain.js';
+import { hasRealReceipt, newReceipt, profileGaps, receiptStatus, validateProfile, validateTrip } from './domain.js';
 import { t } from './i18n.js';
 import { parseMrz } from './mrz.js';
 import { readPassportImage } from './ocr.js';
 import { state } from './state.js';
-import { deleteFile, getFileUrl, getVault, mutateVault, putFile } from './store.js';
+import { deleteFile, getFileUrl, getStoreError, getVault, mutateVault, putFile, saveVault } from './store.js';
 import { copyText, looksLikeCardNumber, openExternal, todayISO, uid } from './util.js';
-import { pasteSheet } from './view.js';
+import { gapBox, gapNames, pasteSheet } from './view.js';
 
 let stream = null;
 let scanTimer = 0;
 let toastTimer = 0;
+let talkTimer = 0;
 let touchX = 0;
 
 const SPECIMEN = 'L898902C3';
@@ -409,6 +410,78 @@ async function run(action, el) {
     await redraw();
     return;
   }
+  if (action === 'talk-skip') {
+    const node = document.querySelector('[data-talk]');
+    if (!node) return;
+    const full = node.dataset.full || '';
+    if (Number(node.dataset.shown || 0) >= full.length) return;
+    clearInterval(talkTimer);
+    node.textContent = full;
+    node.dataset.shown = String(full.length);
+    state.ui.talk = { index: state.ui.talk?.index || 0, shown: full.length };
+    const button = document.querySelector('[data-action="talk-next"]');
+    if (button) button.hidden = false;
+    return;
+  }
+  if (action === 'talk-next') {
+    const node = document.querySelector('[data-talk]');
+    const full = node?.dataset.full || '';
+    if (node && Number(node.dataset.shown || 0) < full.length) {
+      clearInterval(talkTimer);
+      node.textContent = full;
+      node.dataset.shown = String(full.length);
+      state.ui.talk = { index: state.ui.talk?.index || 0, shown: full.length };
+      el.hidden = false;
+      return;
+    }
+    const current = state.ui.talk?.index || 0;
+    if (current >= 4) {
+      state.ui.talk = null;
+      if (!getVault()?.settings?.introSeen && !getStoreError()) {
+        await mutateVault((vault) => {
+          vault.settings = { ...(vault.settings || {}), introSeen: true };
+          return vault;
+        });
+      }
+      await redraw();
+      return;
+    }
+    state.ui.talk = { index: current + 1, shown: 0 };
+    await redraw();
+    return;
+  }
+  if (action === 'talk-replay') {
+    state.ui.talk = { index: 0, shown: 0 };
+    await redraw();
+    return;
+  }
+  if (action === 'soon') {
+    const names = gapNames();
+    toast(names.length ? t('home.need', { list: names.join('、') }) : t('home.soon'));
+    return;
+  }
+  if (action === 'export-backup') {
+    if (getStoreError()) return toast(t('store.errTitle'));
+    const payload = {
+      kind: 'tax-free-copilot-backup',
+      v: 1,
+      exportedAt: new Date().toISOString(),
+      vault: getVault()
+    };
+    const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'tax-refund-backup.json';
+    link.click();
+    URL.revokeObjectURL(url);
+    toast(t('backup.done'));
+    return;
+  }
+  if (action === 'pick-backup') {
+    document.getElementById('backup-file')?.click();
+    return;
+  }
   if (action === 'edit-profile') {
     state.ui.editing = true;
     state.ui.profileDraft = { ...getVault().profile };
@@ -643,11 +716,18 @@ export function bind() {
   });
   document.addEventListener('change', (event) => {
     const target = event.target;
+    if (target.id === 'backup-file') return onBackupFile(target);
     if (target.id === 'passport-file') return onPassportFile(target);
     if (target.id === 'file-album') return onAlbum(target);
     if (target.id === 'shot-product') return onShot(target);
     const el = target.closest('[data-action]');
     if (el) run(el.dataset.action, el).catch(() => toast(t('err.generic')));
+  });
+  document.addEventListener('input', (event) => {
+    if (!event.target.closest('#profile-form')) return;
+    state.ui.profileDraft = readProfileForm();
+    const box = document.getElementById('profile-gaps');
+    if (box) box.innerHTML = gapBox(state.ui.profileDraft);
   });
   document.addEventListener('touchstart', (event) => {
     if (event.target.closest('.carousel')) touchX = event.changedTouches[0].clientX;
@@ -659,6 +739,51 @@ export function bind() {
     if (Math.abs(dx) < 48) return;
     slideBy(box.dataset.carousel, dx < 0 ? 1 : -1);
   }, { passive: true });
+}
+
+async function onBackupFile(input) {
+  const file = input.files?.[0];
+  input.value = '';
+  if (!file) return;
+  if (getStoreError()) return toast(t('store.errTitle'));
+  try {
+    const data = JSON.parse(await file.text());
+    if (data?.kind !== 'tax-free-copilot-backup' || !data.vault?.profile) return toast(t('backup.bad'));
+    if (!window.confirm(t('backup.confirm'))) return;
+    await saveVault(data.vault);
+    state.ui.profileDraft = null;
+    state.ui.editing = false;
+    toast(t('backup.imported'));
+    await redraw();
+  } catch {
+    toast(t('backup.bad'));
+  }
+}
+
+export function syncHomeTalk() {
+  clearInterval(talkTimer);
+  const node = document.querySelector('[data-talk]');
+  if (!node) return;
+  const full = node.dataset.full || '';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const paint = (count) => {
+    node.textContent = full.slice(0, count);
+    node.dataset.shown = String(count);
+    const index = state.ui.talk?.index || 0;
+    state.ui.talk = { index, shown: count };
+    const button = document.querySelector('[data-action="talk-next"]');
+    if (button) button.hidden = count < full.length;
+  };
+  let count = Number(node.dataset.shown || 0);
+  if (reduced || count >= full.length) {
+    paint(full.length);
+    return;
+  }
+  talkTimer = setInterval(() => {
+    count += 1;
+    paint(count);
+    if (count >= full.length) clearInterval(talkTimer);
+  }, 38);
 }
 
 function restoreAccountFields() {

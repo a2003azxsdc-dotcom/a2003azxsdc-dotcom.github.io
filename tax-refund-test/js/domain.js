@@ -42,6 +42,27 @@ export function profileReady(vault) {
   return Boolean(profile.saved && profile.passportNo && profile.email && profile.addressEn);
 }
 
+export const PROFILE_GAPS = ['surname', 'givenNames', 'passportNo', 'nationality', 'expiry', 'email', 'addressEn'];
+
+export function profileGaps(profile) {
+  const source = profile || {};
+  const surname = String(source.surname || '').trim().toUpperCase();
+  const given = String(source.givenNames || '').trim().toUpperCase();
+  const passport = String(source.passportNo || '').trim().toUpperCase();
+  const nationality = String(source.nationality || '').trim().toUpperCase();
+  const email = String(source.email || '').trim();
+  const english = String(source.addressEn || source.address?.english || '').trim();
+  const gaps = [];
+  if (!/^[A-Z]+(?:[ -][A-Z]+)*$/.test(surname)) gaps.push('surname');
+  if (!/^[A-Z]+(?:[ -][A-Z]+)*$/.test(given)) gaps.push('givenNames');
+  if (!/^[A-Z0-9]{6,9}$/.test(passport)) gaps.push('passportNo');
+  if (!/^[A-Z]{3}$/.test(nationality)) gaps.push('nationality');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(source.expiry || '')) gaps.push('expiry');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) gaps.push('email');
+  if (!english || /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(english)) gaps.push('addressEn');
+  return gaps;
+}
+
 export function hasRealReceipt(vault) {
   return (vault?.receipts || []).some((receipt) => !receipt.voided);
 }

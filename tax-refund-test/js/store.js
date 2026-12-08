@@ -1,10 +1,14 @@
 import { decryptBytes, decryptJson, encryptBytes, encryptJson } from './crypto.js';
 import { emptyVault } from './domain.js';
 
+// Stable for every future test revision. Do not put a version, date, or URL path in this name.
+// IndexedDB is per origin, so a new name looks like a blank phone even though the old database is still there.
 export const TEST_DB = 'tax-free-copilot-test';
 export const TEST_KEY_STORE = 'device-key';
 const RECORD_STORE = 'records';
 const FILE_STORE = 'files-test';
+const DB_VERSION = 2;
+const PREVIOUS_KV = ['tax-free-copilot-v2', 'tax-free-copilot'];
 
 const memory = { db: null, dataKey: null, vault: null, legacy: false, rev: 0 };
 const photoUrls = new Map();
@@ -31,9 +35,10 @@ function enqueue(task) {
 
 function openDb() {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(TEST_DB, 1);
+    const request = indexedDB.open(TEST_DB, DB_VERSION);
     request.onupgradeneeded = () => {
       const db = request.result;
+      // Create anything new. Never deleteObjectStore: old passport data stays readable.
       if (!db.objectStoreNames.contains(TEST_KEY_STORE)) db.createObjectStore(TEST_KEY_STORE);
       if (!db.objectStoreNames.contains(RECORD_STORE)) db.createObjectStore(RECORD_STORE);
       if (!db.objectStoreNames.contains(FILE_STORE)) db.createObjectStore(FILE_STORE);
@@ -168,12 +173,176 @@ function adoptFreshKey(fresh) {
   return txDone(tx).then(() => bag);
 }
 
+function openExisting(name) {
+  return new Promise((resolve) => {
+    const request = indexedDB.open(name);
+    let created = false;
+    request.onupgradeneeded = () => {
+      created = true;
+      try { request.transaction.abort(); } catch { /* already closing */ }
+    };
+    request.onsuccess = () => {
+      const db = request.result;
+      if (created) {
+        db.close();
+        resolve(null);
+        return;
+      }
+      resolve(db);
+    };
+    request.onerror = () => resolve(null);
+  });
+}
+
+async function knownDatabases() {
+  try {
+    if (!indexedDB.databases) return null;
+    const list = await indexedDB.databases();
+    return new Set(list.map((item) => item && item.name).filter(Boolean));
+  } catch {
+    return null;
+  }
+}
+
+async function readStore(db, storeName, key) {
+  const tx = db.transaction(storeName, 'readonly');
+  const value = await requestDone(tx.objectStore(storeName).get(key));
+  await txDone(tx);
+  return value;
+}
+
+async function copyKvDatabase(name) {
+  const db = await openExisting(name);
+  if (!db || !db.objectStoreNames.contains('kv')) {
+    db?.close();
+    return false;
+  }
+  try {
+    const key = await readStore(db, 'kv', 'deviceKey');
+    const vault = await readStore(db, 'kv', 'vault');
+    if (!vault || !isKey(key)) return false;
+    const files = [];
+    if (db.objectStoreNames.contains('files')) {
+      const tx = db.transaction('files', 'readonly');
+      const ids = await requestDone(tx.objectStore('files').getAllKeys());
+      await txDone(tx);
+      const tx2 = db.transaction('files', 'readonly');
+      const store = tx2.objectStore('files');
+      const values = await Promise.all(ids.map((id) => requestDone(store.get(id))));
+      await txDone(tx2);
+      ids.forEach((id, index) => {
+        if (values[index] != null) files.push([id, values[index]]);
+      });
+    }
+    await commitWrites(TEST_KEY_STORE, [['deviceKey', key]]);
+    await commitWrites(RECORD_STORE, [['vault', vault]]);
+    if (files.length) await commitWrites(FILE_STORE, files);
+    return true;
+  } finally {
+    db.close();
+  }
+}
+
+function agyToVault(profile, platforms, settings) {
+  const next = emptyVault();
+  const source = profile || {};
+  next.profile = {
+    ...next.profile,
+    surname: source.surname || '',
+    givenNames: source.givenNames || '',
+    passportNo: source.passportNumber || source.passportNo || '',
+    nationality: source.nationality || '',
+    dob: source.birthDate || source.dob || '',
+    sex: source.sex || '',
+    expiry: source.expiryDate || source.expiry || '',
+    email: source.refundEmail || source.email || '',
+    addressZh: source.addressZh || '',
+    addressEn: source.addressEn || '',
+    saved: Boolean(source.passportNumber || source.passportNo)
+  };
+  for (const item of platforms || []) {
+    if (!item || !item.id) continue;
+    next.accounts[item.id] = { loginId: item.loginId || '', note: item.note || '', password: item.password || '' };
+  }
+  if (settings?.lang) next.settings.lang = settings.lang;
+  if (settings?.refundMethod) next.refundMethod = settings.refundMethod === 'card' ? 'card' : settings.refundMethod;
+  return next;
+}
+
+async function importAgy() {
+  const db = await openExisting('tax-free-copilot-agy');
+  if (!db || !db.objectStoreNames.contains('crypto_keys') || !db.objectStoreNames.contains('encrypted_records')) {
+    db?.close();
+    return false;
+  }
+  try {
+    const keyRec = await readStore(db, 'crypto_keys', 'master-aes-gcm-v1');
+    const profileRec = await readStore(db, 'encrypted_records', 'profile:main');
+    if (!keyRec?.key || !profileRec?.ciphertext) return false;
+    const decode = async (record) => {
+      const plain = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: new Uint8Array(record.iv) },
+        keyRec.key,
+        record.ciphertext
+      );
+      return JSON.parse(new TextDecoder().decode(plain));
+    };
+    const profile = await decode(profileRec);
+    const settingsRec = await readStore(db, 'encrypted_records', 'settings:main');
+    const settings = settingsRec?.ciphertext ? await decode(settingsRec) : null;
+    const tx = db.transaction('encrypted_records', 'readonly');
+    const all = await requestDone(tx.objectStore('encrypted_records').getAll());
+    await txDone(tx);
+    const platforms = [];
+    for (const record of all || []) {
+      if (record?.collection !== 'platforms' || !record.ciphertext) continue;
+      try { platforms.push(await decode(record)); } catch { /* leave that record in the agy database */ }
+    }
+    const vault = agyToVault(profile, platforms, settings);
+    if (!vault.profile.passportNo && !vault.profile.email && !vault.profile.surname) return false;
+    const fresh = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    await commitWrites(TEST_KEY_STORE, [['deviceKey', fresh]]);
+    memory.dataKey = fresh;
+    memory.vault = vault;
+    memory.rev = 0;
+    await persistVault();
+    return true;
+  } catch {
+    return false;
+  } finally {
+    db.close();
+  }
+}
+
+async function migrateFromPrevious() {
+  const names = await knownDatabases();
+  const exists = (name) => !names || names.has(name);
+  try {
+    if (exists('tax-free-copilot-agy')) {
+      const brought = await importAgy();
+      if (brought) return true;
+    }
+    for (const name of PREVIOUS_KV) {
+      if (!exists(name)) continue;
+      const brought = await copyKvDatabase(name);
+      if (brought) return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
 export async function initStore() {
   storeError = '';
   await requestPersistent();
   memory.db = await openDb();
   memory.legacy = false;
-  const found = await readPair();
+  let found = await readPair();
+  if (!found.vault) {
+    await migrateFromPrevious();
+    found = await readPair();
+  }
   let key = found.deviceKey;
   let packed = found.vault;
   if (!isKey(key)) {
