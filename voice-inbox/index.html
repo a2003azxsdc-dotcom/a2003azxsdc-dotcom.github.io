@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>語音靈感收集箱</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 隱藏水平捲軸與美化捲動條 */
+    body {
+      overscroll-behavior-y: contain;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 錄音呼吸燈動畫 */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.18); opacity: 0; }
+      100% { transform: scale(1.18); opacity: 0; }
+    }
+    .recording-ring {
+      animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    /* 底部安全區域適配 */
+    .pb-safe {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col select-none">
+
+  <!-- 1. 頂部功能列 (Sticky Header) -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <!-- 標題與累積則數 -->
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+          </div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">語音靈感收集箱</h1>
+          <span id="noteCountBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100 shrink-0">
+            0 則
+          </span>
+        </div>
+
+        <!-- 次要操作按鈕群 -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openBackupModal()" class="p-2 rounded-xl text-slate-600 hover:bg-slate-100 active:bg-slate-200 transition flex items-center gap-1 text-xs font-medium border border-slate-200" title="備份與匯出">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span class="hidden sm:inline">備份匯出</span>
+          </button>
+          <button type="button" onclick="confirmClearAll()" class="p-2 rounded-xl text-rose-600 hover:bg-rose-50 active:bg-rose-100 transition flex items-center gap-1 text-xs font-medium border border-rose-200" title="清空紀錄">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            <span class="hidden sm:inline">清空</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 主行動按鈕：一鍵複製給 Gemini -->
+      <div class="mt-2.5">
+        <button type="button" onclick="copyForGemini()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 active:scale-[0.99] text-white font-semibold text-sm shadow-sm shadow-indigo-200 transition flex items-center justify-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          <span>一鍵複製給 Gemini（含整理指令）</span>
+        </button>
+      </div>
+
+      <!-- 2. 關鍵字搜尋與動態自訂標籤篩選列 -->
+      <div class="mt-2.5 space-y-2">
+        <div class="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" oninput="handleSearchInput()" placeholder="搜尋靈感關鍵字或 #標籤..." class="w-full pl-9 pr-8 py-1.5 bg-slate-100 border border-transparent focus:border-indigo-300 focus:bg-white rounded-xl text-sm text-slate-800 placeholder-slate-400 outline-none transition select-text">
+          <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-300 text-slate-700 hover:bg-slate-400 flex items-center justify-center text-xs font-bold" title="清除搜尋">
+            ×
+          </button>
+        </div>
+
+        <!-- 動態標籤篩選膠囊列 (預設僅「全部」，其餘由使用者新增) -->
+        <div id="filterTagsContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. 中央紀錄清單區 (預留底部控制列高度) -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 pb-64">
+    <!-- 瀏覽器語音支援提示橫幅 (必要時顯示) -->
+    <div id="speechWarningBanner" class="hidden mb-3 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs leading-relaxed flex items-start gap-2.5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+      <div class="flex-1">
+        <p id="speechWarningText" class="font-medium"></p>
+      </div>
+      <button type="button" onclick="document.getElementById('speechWarningBanner').classList.add('hidden')" class="text-amber-600 hover:text-amber-800 font-bold px-1">×</button>
+    </div>
+
+    <!-- 紀錄清單容器 -->
+    <div id="notesList" class="space-y-3">
+      <!-- 由 JS 動態渲染卡片 -->
+    </div>
+
+    <!-- 空狀態畫面 -->
+    <div id="emptyState" class="hidden text-center py-12 px-4">
+      <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-indigo-50 text-indigo-500 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+      </div>
+      <h2 id="emptyStateTitle" class="text-base font-semibold text-slate-700">還沒有任何語音靈感</h2>
+      <p id="emptyStateDesc" class="text-xs text-slate-500 mt-1 max-w-xs mx-auto leading-relaxed">
+        點擊下方巨無霸麥克風按鈕直接說話，或使用鍵盤語音輸入，隨時捕捉腦海中的每個點子！
+      </p>
+    </div>
+  </main>
+
+  <!-- 4. 底部單手操作控制區 (Fixed Bottom Dock) -->
+  <div class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] pb-safe">
+    <div class="max-w-2xl mx-auto px-4 pt-2.5 pb-2 space-y-2.5">
+      
+      <!-- 即時語音辨識浮動預覽區 (錄音時顯示) -->
+      <div id="liveTranscriptBox" class="hidden p-2.5 rounded-xl bg-indigo-50/90 border border-indigo-200 text-xs text-slate-700 max-h-24 overflow-y-auto select-text">
+        <div class="flex items-center gap-1.5 text-indigo-600 font-semibold mb-1">
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+          <span>正在聆聽並轉為文字...</span>
+        </div>
+        <p id="liveTranscriptText" class="text-slate-600 italic leading-relaxed">請開始說話...</p>
+      </div>
+
+      <!-- 自訂標籤輸入與快速套用列 -->
+      <div class="flex items-center gap-1.5">
+        <div class="flex items-center bg-slate-100 rounded-xl px-2.5 py-1 border border-slate-200 focus-within:border-indigo-400 focus-within:bg-white transition shrink-0 w-44 sm:w-52">
+          <span class="text-slate-400 text-xs font-bold mr-1">#</span>
+          <input type="text" id="newTagInput" onkeydown="handleNewTagKeydown(event)" placeholder="自訂標籤後按 +" class="w-full bg-transparent text-xs text-slate-800 placeholder-slate-400 outline-none select-text">
+          <button type="button" onclick="addCustomTagFromInput()" class="ml-1 w-6 h-6 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 active:scale-95 flex items-center justify-center text-sm font-bold shrink-0" title="新增並套用標籤">
+            +
+          </button>
+        </div>
+        <!-- 已建立過的標籤快速選取列 -->
+        <div id="dockTagsContainer" class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <span class="text-[11px] text-slate-400 whitespace-nowrap">新增標籤後可在此點選套用</span>
+        </div>
+      </div>
+
+      <!-- 雙軌輸入機制：軌道 A (文字備援輸入框) -->
+      <div class="flex items-end gap-2">
+        <textarea id="manualTextInput" rows="1" oninput="autoResizeTextarea(this)" onkeydown="handleManualKeydown(event)" placeholder="點此打字，或使用手機鍵盤內建語音輸入..." class="flex-1 px-3 py-2 bg-slate-100 border border-slate-200 focus:border-indigo-400 focus:bg-white rounded-xl text-sm text-slate-800 placeholder-slate-400 outline-none resize-none max-h-24 leading-snug transition select-text"></textarea>
+        <button type="button" onclick="saveManualNote()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 active:scale-95 text-white text-sm font-semibold shrink-0 transition shadow-sm">
+          儲存
+        </button>
+      </div>
+
+      <!-- 雙軌輸入機制：軌道 B (巨無霸單手麥克風按鈕) -->
+      <div class="pt-0.5">
+        <button type="button" id="bigMicBtn" onclick="toggleRecording()" class="relative w-full py-3.5 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-bold text-base shadow-md shadow-indigo-200 transition-all flex items-center justify-center gap-3 overflow-hidden">
+          <span id="micPulseRing" class="hidden absolute inset-0 rounded-2xl bg-rose-500 recording-ring pointer-events-none"></span>
+          <span id="micIconWrap" class="relative z-10 w-7 h-7 rounded-full bg-white/20 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+          </span>
+          <span id="bigMicLabel" class="relative z-10 tracking-wide">點擊開始說話</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 自訂 Toast 提示訊息 -->
+  <div id="toastContainer" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-11/12 max-w-sm"></div>
+
+  <!-- 彈窗 1：備份與匯出 Modal -->
+  <div id="backupModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-100 animate-fade-in">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-base font-bold text-slate-900">備份、還原與離線安裝</h3>
+        <button type="button" onclick="closeModal('backupModal')" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 font-bold">×</button>
+      </div>
+      <div class="py-4 space-y-2.5">
+        <button type="button" onclick="downloadTxtBackup()" class="w-full p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 flex items-center gap-3 text-left transition">
+          <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 font-bold text-xs">TXT</div>
+          <div>
+            <div class="text-sm font-semibold text-slate-800">下載 .txt 純文字備份</div>
+            <div class="text-xs text-slate-500">適合直接閱讀或留存純文字紀錄</div>
+          </div>
+        </button>
+
+        <button type="button" onclick="downloadJsonBackup()" class="w-full p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 flex items-center gap-3 text-left transition">
+          <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 font-bold text-xs">JSON</div>
+          <div>
+            <div class="text-sm font-semibold text-slate-800">下載 .json 完整資料備份</div>
+            <div class="text-xs text-slate-500">完整保留所有時間戳記與自訂標籤</div>
+          </div>
+        </button>
+
+        <label class="w-full p-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 flex items-center gap-3 text-left transition cursor-pointer">
+          <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+          </div>
+          <div>
+            <div class="text-sm font-semibold text-slate-800">匯入 .json 還原資料</div>
+            <div class="text-xs text-slate-500">從先前的備份檔合併還原紀錄</div>
+          </div>
+          <input type="file" id="jsonImportInput" accept=".json,application/json" onchange="importJsonBackup(event)" class="hidden">
+        </label>
+
+        <div class="pt-2 border-t border-slate-100">
+          <button type="button" onclick="downloadStandaloneHtml()" class="w-full p-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 flex items-center gap-3 text-left transition">
+            <div class="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 font-bold text-xs">HTML</div>
+            <div>
+              <div class="text-sm font-semibold text-indigo-900">下載獨立網頁檔 (.html)</div>
+              <div class="text-xs text-indigo-700">存到手機或上傳至 GitHub Pages 取得永久網址</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗 2：備用複製視窗 (當 iframe 阻擋自動寫入剪貼簿時使用) -->
+  <div id="fallbackCopyModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-100">
+      <div class="flex items-center justify-between pb-2">
+        <h3 class="text-base font-bold text-slate-900">請手動複製以下整理內容</h3>
+        <button type="button" onclick="closeModal('fallbackCopyModal')" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 font-bold">×</button>
+      </div>
+      <p class="text-xs text-slate-500 mb-2">目前瀏覽環境限制自動寫入剪貼簿，請點擊下方按鈕或長按全選複製後，貼給 Gemini：</p>
+      <textarea id="fallbackCopyTextarea" rows="7" readonly class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 leading-relaxed outline-none select-all"></textarea>
+      <div class="mt-3 flex justify-end gap-2">
+        <button type="button" onclick="selectAndCopyFallback()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">全選並複製</button>
+        <button type="button" onclick="closeModal('fallbackCopyModal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗 3：為舊紀錄新增自訂標籤 Modal -->
+  <div id="addTagToNoteModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-100">
+      <div class="flex items-center justify-between pb-2">
+        <h3 class="text-base font-bold text-slate-900">為這則靈感加上標籤</h3>
+        <button type="button" onclick="closeModal('addTagToNoteModal')" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 font-bold">×</button>
+      </div>
+      <div class="mt-2 flex items-center gap-2">
+        <input type="text" id="noteModalTagInput" onkeydown="if(event.key==='Enter'){event.preventDefault(); confirmAddTagToNote();}" placeholder="輸入新標籤名稱..." class="flex-1 px-3 py-2 bg-slate-100 border border-slate-200 focus:border-indigo-400 focus:bg-white rounded-xl text-sm outline-none select-text">
+        <button type="button" onclick="confirmAddTagToNote()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">新增</button>
+      </div>
+      <div id="noteModalExistingTags" class="mt-3 flex flex-wrap gap-1.5">
+        <!-- 動態列出已有標籤供快速點擊 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗 4：自訂確認視窗 (取代原生 confirm) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-100">
+      <h3 id="confirmModalTitle" class="text-base font-bold text-slate-900">確認操作</h3>
+      <p id="confirmModalMessage" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button type="button" onclick="closeModal('confirmModal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">取消</button>
+        <button type="button" id="confirmModalActionBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. 擷取乾淨原始 HTML 字串 (供「下載獨立網頁檔 (.html)」使用)
+    // =========================================================================
+    const initialHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+    // =========================================================================
+    // 1. 狀態管理與雙重防遺失儲存 (localStorage + window.name)
+    // =========================================================================
+    const STORAGE_KEY = 'voice_inspiration_inbox_v1';
+    const TAGS_STORAGE_KEY = 'voice_inspiration_tags_v1';
+
+    let notes = [];          // { id, text, createdAt, tags: [] }
+    let savedTags = [];      // 使用者建立過的所有標籤名稱 (不含 #)
+    let activeSelectedTags = new Set(); // 底部控制列目前勾選準備套用到下一則的標籤
+    let currentFilterTag = 'ALL';       // 頂部篩選列目前選中的標籤 ('ALL' 或標籤字串)
+    let searchQuery = '';               // 搜尋關鍵字
+    let editingNoteId = null;           // 正在編輯中的卡片 ID
+    let targetNoteIdForTag = null;      // 正在補加標籤的卡片 ID
+
+    // 載入資料
+    function loadState() {
+      let loadedNotes = null;
+      let loadedTags = null;
+
+      try {
+        const rawNotes = localStorage.getItem(STORAGE_KEY);
+        if (rawNotes) loadedNotes = JSON.parse(rawNotes);
+        const rawTags = localStorage.getItem(TAGS_STORAGE_KEY);
+        if (rawTags) loadedTags = JSON.parse(rawTags);
+      } catch (e) {
+        // 若 localStorage 受限則嘗試從 window.name 讀取
+      }
+
+      if (!loadedNotes && window.name) {
+        try {
+          const parsedWin = JSON.parse(window.name);
+          if (parsedWin && Array.isArray(parsedWin.notes)) {
+            loadedNotes = parsedWin.notes;
+            loadedTags = parsedWin.tags || [];
+          }
+        } catch (e) {}
+      }
+
+      notes = Array.isArray(loadedNotes) ? loadedNotes : [];
+      savedTags = Array.isArray(loadedTags) ? loadedTags : [];
+
+      // 確保所有紀錄中的標籤都同步收錄進 savedTags
+      const tagSet = new Set(savedTags);
+      notes.forEach(n => {
+        if (Array.isArray(n.tags)) {
+          n.tags.forEach(t => tagSet.add(t));
+        }
+      });
+      savedTags = Array.from(tagSet);
+    }
+
+    // 儲存資料至 localStorage 與 window.name
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        localStorage.setItem(TAGS_STORAGE_KEY, JSON.stringify(savedTags));
+      } catch (e) {
+        console.warn('localStorage 寫入受限，改用 window.name 備援');
+      }
+      try {
+        window.name = JSON.stringify({ notes, tags: savedTags });
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 2. 工具函式：時間格式化、Toast 提示、Modal 控制
+    // =========================================================================
+    function formatTimestamp(isoOrMs) {
+      const d = new Date(isoOrMs);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const min = String(d.getMinutes()).padStart(2, '0');
+      return `${yyyy}/${mm}/${dd} ${hh}:${min}`;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success' ? 'bg-emerald-600 text-white' :
+                      type === 'error' ? 'bg-rose-600 text-white' :
+                      'bg-slate-800 text-white';
+      toast.className = `${bgClass} px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium tracking-wide transition-all duration-300 opacity-0 translate-y-[-8px] text-center`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-[-8px]');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-[-8px]');
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function showConfirmDialog(title, message, onConfirm) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      const btn = document.getElementById('confirmModalActionBtn');
+      btn.onclick = () => {
+        closeModal('confirmModal');
+        onConfirm();
+      };
+      openModal('confirmModal');
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // =========================================================================
+    // 3. 自訂標籤管理邏輯 (完全由使用者動態新增)
+    // =========================================================================
+    function normalizeTagName(raw) {
+      return raw.trim().replace(/^#+/, '').replace(/\s+/g, '_');
+    }
+
+    function addCustomTagFromInput() {
+      const input = document.getElementById('newTagInput');
+      const clean = normalizeTagName(input.value);
+      if (!clean) {
+        showToast('請輸入標籤名稱', 'info');
+        return;
+      }
+      if (!savedTags.includes(clean)) {
+        savedTags.push(clean);
+      }
+      activeSelectedTags.add(clean);
+      input.value = '';
+      persistState();
+      renderDockTags();
+      renderFilterTags();
+      showToast(`已新增並選取標籤 #${clean}`, 'success');
+    }
+
+    function handleNewTagKeydown(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addCustomTagFromInput();
+      }
+    }
+
+    function toggleDockTag(tag) {
+      if (activeSelectedTags.has(tag)) {
+        activeSelectedTags.delete(tag);
+      } else {
+        activeSelectedTags.add(tag);
+      }
+      renderDockTags();
+    }
+
+    // 渲染底部控制區的快速套用標籤按鈕
+    function renderDockTags() {
+      const container = document.getElementById('dockTagsContainer');
+      if (savedTags.length === 0) {
+        container.innerHTML = `<span class="text-[11px] text-slate-400 whitespace-nowrap">新增標籤後可在此點選套用</span>`;
+        return;
+      }
+      container.innerHTML = savedTags.map(tag => {
+        const isSelected = activeSelectedTags.has(tag);
+        const cls = isSelected
+          ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+          : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+        return `<button type="button" onclick="toggleDockTag('${escapeHtml(tag)}')" class="px-2.5 py-1 rounded-full text-xs font-medium border whitespace-nowrap transition active:scale-95 ${cls}">#${escapeHtml(tag)}</button>`;
+      }).join('');
+    }
+
+    // 渲染頂部篩選列的標籤按鈕 (預設僅「全部」，其餘來自使用過的標籤)
+    function renderFilterTags() {
+      const container = document.getElementById('filterTagsContainer');
+      // 收集目前紀錄中實際使用到的標籤 (加上 savedTags)
+      const usedTags = Array.from(new Set([
+        ...notes.flatMap(n => n.tags || []),
+        ...savedTags
+      ]));
+
+      if (currentFilterTag !== 'ALL' && !usedTags.includes(currentFilterTag)) {
+        currentFilterTag = 'ALL';
+      }
+
+      const allBtnCls = currentFilterTag === 'ALL'
+        ? 'bg-slate-800 text-white border-slate-800'
+        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100';
+
+      let html = `<button type="button" onclick="setFilterTag('ALL')" class="px-3 py-1 rounded-full text-xs font-semibold border whitespace-nowrap transition ${allBtnCls}">全部 (${notes.length})</button>`;
+
+      usedTags.forEach(tag => {
+        const count = notes.filter(n => (n.tags || []).includes(tag)).length;
+        const isSelected = currentFilterTag === tag;
+        const cls = isSelected
+          ? 'bg-indigo-600 text-white border-indigo-600'
+          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100';
+        html += `<button type="button" onclick="setFilterTag('${escapeHtml(tag)}')" class="px-3 py-1 rounded-full text-xs font-medium border whitespace-nowrap transition ${cls}">#${escapeHtml(tag)} (${count})</button>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function setFilterTag(tag) {
+      currentFilterTag = tag;
+      renderFilterTags();
+      renderNotes();
+    }
+
+    // =========================================================================
+    // 4. 搜尋與紀錄 CRUD 操作
+    // =========================================================================
+    function handleSearchInput() {
+      const input = document.getElementById('searchInput');
+      searchQuery = input.value.trim();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (searchQuery) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderNotes();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      searchQuery = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderNotes();
+    }
+
+    function getFilteredNotes() {
+      return notes
+        .filter(note => {
+          // 標籤過濾
+          if (currentFilterTag !== 'ALL') {
+            if (!Array.isArray(note.tags) || !note.tags.includes(currentFilterTag)) {
+              return false;
+            }
+          }
+          // 關鍵字過濾 (比對內容或標籤)
+          if (searchQuery) {
+            const q = searchQuery.toLowerCase().replace(/^#/, '');
+            const inText = note.text.toLowerCase().includes(q);
+            const inTags = (note.tags || []).some(t => t.toLowerCase().includes(q));
+            return inText || inTags;
+          }
+          return true;
+        })
+        .sort((a, b) => b.createdAt - a.createdAt); // 由新到舊排列
+    }
+
+    function createNote(text) {
+      const cleanText = text.trim();
+      if (!cleanText) return false;
+
+      const newNote = {
+        id: 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        text: cleanText,
+        createdAt: Date.now(),
+        tags: Array.from(activeSelectedTags)
+      };
+
+      notes.unshift(newNote);
+      persistState();
+      renderFilterTags();
+      renderNotes();
+      return true;
+    }
+
+    // 軌道 A：手動/鍵盤語音儲存
+    function saveManualNote() {
+      const textarea = document.getElementById('manualTextInput');
+      if (createNote(textarea.value)) {
+        textarea.value = '';
+        textarea.style.height = 'auto';
+        showToast('已儲存靈感紀錄', 'success');
+      } else {
+        showToast('請先輸入或說出內容再儲存', 'info');
+      }
+    }
+
+    function autoResizeTextarea(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 96) + 'px';
+    }
+
+    function handleManualKeydown(e) {
+      // 電腦版 Ctrl+Enter 或 Cmd+Enter 快速送出
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        saveManualNote();
+      }
+    }
+
+    // 編輯單則紀錄
+    function startEditNote(id) {
+      editingNoteId = id;
+      renderNotes();
+      setTimeout(() => {
+        const ta = document.getElementById(`edit-textarea-${id}`);
+        if (ta) {
+          ta.focus();
+          ta.setSelectionRange(ta.value.length, ta.value.length);
+        }
+      }, 20);
+    }
+
+    function cancelEditNote() {
+      editingNoteId = null;
+      renderNotes();
+    }
+
+    function saveEditNote(id) {
+      const ta = document.getElementById(`edit-textarea-${id}`);
+      if (!ta) return;
+      const newText = ta.value.trim();
+      if (!newText) {
+        showToast('內容不可為空白', 'error');
+        return;
+      }
+      const note = notes.find(n => n.id === id);
+      if (note) {
+        note.text = newText;
+        persistState();
+        showToast('已更新內容', 'success');
+      }
+      editingNoteId = null;
+      renderNotes();
+    }
+
+    // 移除單則紀錄上的某個標籤
+    function removeTagFromNote(noteId, tag) {
+      const note = notes.find(n => n.id === noteId);
+      if (!note) return;
+      note.tags = (note.tags || []).filter(t => t !== tag);
+      persistState();
+      renderFilterTags();
+      renderNotes();
+    }
+
+    // 開啟為舊紀錄補加標籤的彈窗
+    function openAddTagToNoteModal(noteId) {
+      targetNoteIdForTag = noteId;
+      const input = document.getElementById('noteModalTagInput');
+      input.value = '';
+      const container = document.getElementById('noteModalExistingTags');
+      const note = notes.find(n => n.id === noteId);
+      const currentNoteTags = new Set(note ? (note.tags || []) : []);
+
+      const availableTags = savedTags.filter(t => !currentNoteTags.has(t));
+      if (availableTags.length === 0) {
+        container.innerHTML = `<span class="text-xs text-slate-400">輸入名稱即可建立並套用新標籤</span>`;
+      } else {
+        container.innerHTML = availableTags.map(tag => `
+          <button type="button" onclick="applyTagToTargetNote('${escapeHtml(tag)}')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-medium transition">
+            + #${escapeHtml(tag)}
+          </button>
+        `).join('');
+      }
+      openModal('addTagToNoteModal');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function confirmAddTagToNote() {
+      const input = document.getElementById('noteModalTagInput');
+      const clean = normalizeTagName(input.value);
+      if (!clean) return;
+      applyTagToTargetNote(clean);
+    }
+
+    function applyTagToTargetNote(tag) {
+      if (!targetNoteIdForTag) return;
+      const note = notes.find(n => n.id === targetNoteIdForTag);
+      if (note) {
+        if (!Array.isArray(note.tags)) note.tags = [];
+        if (!note.tags.includes(tag)) {
+          note.tags.push(tag);
+        }
+        if (!savedTags.includes(tag)) {
+          savedTags.push(tag);
+        }
+        persistState();
+        renderDockTags();
+        renderFilterTags();
+        renderNotes();
+        showToast(`已加上標籤 #${tag}`, 'success');
+      }
+      closeModal('addTagToNoteModal');
+    }
+
+    // 刪除單則紀錄
+    function confirmDeleteNote(id) {
+      showConfirmDialog('刪除這則靈感？', '刪除後將無法復原，確定要移除這則紀錄嗎？', () => {
+        notes = notes.filter(n => n.id !== id);
+        persistState();
+        renderFilterTags();
+        renderNotes();
+        showToast('已刪除紀錄', 'info');
+      });
+    }
+
+    // 清空所有紀錄
+    function confirmClearAll() {
+      if (notes.length === 0) {
+        showToast('目前沒有可清空的紀錄', 'info');
+        return;
+      }
+      showConfirmDialog('清空全部靈感紀錄？', `確定要刪除目前累積的 ${notes.length} 則紀錄嗎？建議先「一鍵複製給 Gemini」或「備份匯出」後再清空。`, () => {
+        notes = [];
+        persistState();
+        renderFilterTags();
+        renderNotes();
+        showToast('已清空所有紀錄', 'info');
+      });
+    }
+
+    // 渲染中央卡片清單
+    function renderNotes() {
+      const listEl = document.getElementById('notesList');
+      const emptyEl = document.getElementById('emptyState');
+      const badgeEl = document.getElementById('noteCountBadge');
+
+      badgeEl.textContent = `${notes.length} 則`;
+
+      const filtered = getFilteredNotes();
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        if (notes.length > 0) {
+          document.getElementById('emptyStateTitle').textContent = '找不到符合條件的靈感';
+          document.getElementById('emptyStateDesc').textContent = '請嘗試清除搜尋關鍵字，或切換回「全部」標籤查看所有紀錄。';
+        } else {
+          document.getElementById('emptyStateTitle').textContent = '還沒有任何語音靈感';
+          document.getElementById('emptyStateDesc').textContent = '點擊下方巨無霸麥克風按鈕直接說話，或使用鍵盤語音輸入，隨時捕捉腦海中的每個點子！';
+        }
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+
+      listEl.innerHTML = filtered.map(note => {
+        const isEditing = editingNoteId === note.id;
+        const tagsHtml = (note.tags || []).map(tag => `
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-medium">
+            #${escapeHtml(tag)}
+            <button type="button" onclick="removeTagFromNote('${note.id}', '${escapeHtml(tag)}')" class="hover:text-rose-600 font-bold ml-0.5 leading-none" title="移除標籤">×</button>
+          </span>
+        `).join('');
+
+        return `
+          <article class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs hover:border-slate-300 transition">
+            <!-- 卡片頂部：時間戳記與操作按鈕 -->
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <time class="text-xs font-medium text-slate-400 flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                ${formatTimestamp(note.createdAt)}
+              </time>
+              <div class="flex items-center gap-1">
+                ${!isEditing ? `
+                  <button type="button" onclick="startEditNote('${note.id}')" class="px-2 py-1 rounded-lg text-xs font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition">
+                    編輯
+                  </button>
+                ` : ''}
+                <button type="button" onclick="confirmDeleteNote('${note.id}')" class="p-1.5 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition" title="刪除">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- 卡片內容區 -->
+            ${isEditing ? `
+              <div class="space-y-2">
+                <textarea id="edit-textarea-${note.id}" rows="3" class="w-full p-2.5 bg-slate-50 border border-indigo-300 rounded-xl text-sm text-slate-800 leading-relaxed outline-none select-text">${escapeHtml(note.text)}</textarea>
+                <div class="flex justify-end gap-2">
+                  <button type="button" onclick="cancelEditNote()" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold hover:bg-slate-200">取消</button>
+                  <button type="button" onclick="saveEditNote('${note.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">儲存修改</button>
+                </div>
+              </div>
+            ` : `
+              <p class="text-sm sm:text-[15px] text-slate-800 leading-relaxed whitespace-pre-wrap break-words select-text">${escapeHtml(note.text)}</p>
+            `}
+
+            <!-- 卡片底部：標籤膠囊與 + 標籤按鈕 -->
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
+              ${tagsHtml}
+              <button type="button" onclick="openAddTagToNoteModal('${note.id}')" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-medium transition">
+                + 標籤
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. 軌道 B：Web Speech API 即時語音轉文字 (支援 zh-TW 與防呆提示)
+    // =========================================================================
+    let recognition = null;
+    let isRecording = false;
+    let finalTranscriptBuffer = '';
+    let interimTranscriptBuffer = '';
+    let userRequestedStop = false;
+
+    function initSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showSpeechWarning('目前瀏覽器不支援網頁即時語音辨識。請直接點擊下方輸入框，使用「手機鍵盤上的麥克風」語音輸入，或下載獨立網頁檔在 Chrome / Safari 開啟。');
+        return null;
+      }
+
+      const rec = new SpeechRecognition();
+      rec.lang = 'zh-TW';
+      rec.continuous = true;
+      rec.interimResults = true;
+
+      rec.onstart = () => {
+        isRecording = true;
+        updateMicUI(true);
+      };
+
+      rec.onresult = (event) => {
+        let interim = '';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscriptBuffer += transcript;
+          } else {
+            interim += transcript;
+          }
+        }
+        interimTranscriptBuffer = interim;
+        updateLiveTranscriptUI();
+      };
+
+      rec.onerror = (event) => {
+        console.warn('SpeechRecognition error:', event.error);
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          userRequestedStop = true;
+          stopRecordingAndSave(false);
+          showSpeechWarning('麥克風權限被阻擋（若您正在預覽視窗中，請點擊右上角「備份匯出 → 下載獨立網頁檔」在 Chrome 或 Safari 開啟，或直接使用上方鍵盤麥克風）。');
+        } else if (event.error === 'no-speech') {
+          // 忽略短暫無聲，讓 onend 自動重啟
+        } else if (event.error === 'network') {
+          userRequestedStop = true;
+          stopRecordingAndSave(true);
+          showToast('網路連線不穩，已先儲存剛才辨識的文字', 'info');
+        }
+      };
+
+      rec.onend = () => {
+        // 若使用者尚未按停止，且瀏覽器因靜音自動斷開，則自動無縫重啟維持連續錄音
+        if (isRecording && !userRequestedStop) {
+          try {
+            rec.start();
+            return;
+          } catch (e) {}
+        }
+        isRecording = false;
+        updateMicUI(false);
+      };
+
+      return rec;
+    }
+
+    function showSpeechWarning(msg) {
+      const banner = document.getElementById('speechWarningBanner');
+      document.getElementById('speechWarningText').textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function toggleRecording() {
+      if (isRecording) {
+        userRequestedStop = true;
+        stopRecordingAndSave(true);
+      } else {
+        startRecording();
+      }
+    }
+
+    function startRecording() {
+      if (!recognition) {
+        recognition = initSpeechRecognition();
+      }
+      if (!recognition) return;
+
+      finalTranscriptBuffer = '';
+      interimTranscriptBuffer = '';
+      userRequestedStop = false;
+
+      try {
+        recognition.start();
+        updateLiveTranscriptUI();
+      } catch (e) {
+        showSpeechWarning('無法啟動麥克風，請確認瀏覽器權限或改用上方鍵盤語音輸入。');
+      }
+    }
+
+    function stopRecordingAndSave(shouldSave) {
+      isRecording = false;
+      updateMicUI(false);
+      if (recognition) {
+        try {
+          recognition.stop();
+        } catch (e) {}
+      }
+
+      const fullText = (finalTranscriptBuffer + interimTranscriptBuffer).trim();
+      finalTranscriptBuffer = '';
+      interimTranscriptBuffer = '';
+
+      if (shouldSave && fullText) {
+        createNote(fullText);
+        showToast('語音靈感已自動轉文字並儲存！', 'success');
+      } else if (shouldSave) {
+        showToast('未偵測到語音內容', 'info');
+      }
+    }
+
+    function updateMicUI(recording) {
+      const btn = document.getElementById('bigMicBtn');
+      const label = document.getElementById('bigMicLabel');
+      const ring = document.getElementById('micPulseRing');
+      const liveBox = document.getElementById('liveTranscriptBox');
+
+      if (recording) {
+        btn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700', 'shadow-indigo-200');
+        btn.classList.add('bg-rose-600', 'hover:bg-rose-700', 'shadow-rose-200');
+        label.textContent = '錄音中... 點擊停止並儲存';
+        ring.classList.remove('hidden');
+        liveBox.classList.remove('hidden');
+      } else {
+        btn.classList.remove('bg-rose-600', 'hover:bg-rose-700', 'shadow-rose-200');
+        btn.classList.add('bg-indigo-600', 'hover:bg-indigo-700', 'shadow-indigo-200');
+        label.textContent = '點擊開始說話';
+        ring.classList.add('hidden');
+        liveBox.classList.add('hidden');
+      }
+    }
+
+    function updateLiveTranscriptUI() {
+      const el = document.getElementById('liveTranscriptText');
+      const combined = (finalTranscriptBuffer + interimTranscriptBuffer).trim();
+      if (combined) {
+        el.textContent = combined;
+        el.classList.remove('italic', 'text-slate-500');
+        el.classList.add('text-slate-800', 'font-medium');
+      } else {
+        el.textContent = '請開始說話...';
+        el.classList.add('italic', 'text-slate-500');
+        el.classList.remove('text-slate-800', 'font-medium');
+      }
+    }
+
+    // =========================================================================
+    // 6. 一鍵複製給 Gemini 與備份匯出功能
+    // =========================================================================
+    function copyForGemini() {
+      // 取得目前篩選後的紀錄（若無篩選則為全部），並按時間由舊到新排序方便 Gemini 閱讀脈絡
+      const targetNotes = getFilteredNotes().slice().sort((a, b) => a.createdAt - b.createdAt);
+
+      if (targetNotes.length === 0) {
+        showToast('目前沒有可複製的靈感紀錄', 'info');
+        return;
+      }
+
+      const formattedLines = targetNotes.map(n => {
+        const timeStr = `[${formatTimestamp(n.createdAt)}]`;
+        const tagStr = (n.tags && n.tags.length > 0)
+          ? ' ' + n.tags.map(t => `[#${t}]`).join(' ')
+          : '';
+        return `${timeStr}${tagStr} ${n.text}`;
+      }).join('\n');
+
+      const promptText = `請幫我把以下這段期間用語音記錄的零碎想法進行整理：1. 依主題自動分類合併；2. 去除口語贅字並提煉核心重點；3. 針對可執行的項目列出具體的下一步行動清單。以下是我的紀錄：\n\n${formattedLines}`;
+
+      // 優先使用 execCommand('copy') 確保 iframe 相容性，失敗則跳出備用複製視窗
+      const tempTa = document.createElement('textarea');
+      tempTa.value = promptText;
+      tempTa.style.position = 'fixed';
+      tempTa.style.left = '-9999px';
+      document.body.appendChild(tempTa);
+      tempTa.select();
+
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (e) {
+        copied = false;
+      }
+      document.body.removeChild(tempTa);
+
+      if (copied) {
+        showToast(`已複製 ${targetNotes.length} 則靈感與整理指令！請直接貼給 Gemini`, 'success');
+      } else {
+        document.getElementById('fallbackCopyTextarea').value = promptText;
+        openModal('fallbackCopyModal');
+      }
+    }
+
+    function selectAndCopyFallback() {
+      const ta = document.getElementById('fallbackCopyTextarea');
+      ta.focus();
+      ta.select();
+      try {
+        if (document.execCommand('copy')) {
+          showToast('已成功複製到剪貼簿！', 'success');
+          closeModal('fallbackCopyModal');
+        }
+      } catch (e) {}
+    }
+
+    function openBackupModal() {
+      openModal('backupModal');
+    }
+
+    function triggerFileDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function getDateSuffix() {
+      const d = new Date();
+      return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function downloadTxtBackup() {
+      if (notes.length === 0) {
+        showToast('目前沒有可匯出的紀錄', 'info');
+        return;
+      }
+      const sorted = notes.slice().sort((a, b) => a.createdAt - b.createdAt);
+      const txtContent = sorted.map(n => {
+        const tagStr = (n.tags && n.tags.length > 0) ? ' ' + n.tags.map(t => `#${t}`).join(' ') : '';
+        return `[${formatTimestamp(n.createdAt)}]${tagStr}\n${n.text}\n----------------------------------------`;
+      }).join('\n\n');
+
+      triggerFileDownload(`語音靈感備份_${getDateSuffix()}.txt`, txtContent, 'text/plain;charset=utf-8');
+      showToast('已下載 .txt 純文字備份', 'success');
+    }
+
+    function downloadJsonBackup() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        version: 1,
+        tags: savedTags,
+        notes: notes
+      };
+      triggerFileDownload(`語音靈感資料_${getDateSuffix()}.json`, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+      showToast('已下載 .json 完整資料備份', 'success');
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          const importedNotes = Array.isArray(data) ? data : (Array.isArray(data.notes) ? data.notes : null);
+          if (!importedNotes) {
+            showToast('檔案格式不正確，無法匯入', 'error');
+            return;
+          }
+
+          const existingIds = new Set(notes.map(n => n.id));
+          let addedCount = 0;
+
+          importedNotes.forEach(item => {
+            if (item && typeof item.text === 'string') {
+              const id = item.id || ('note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+              if (!existingIds.has(id)) {
+                notes.push({
+                  id,
+                  text: item.text,
+                  createdAt: item.createdAt || Date.now(),
+                  tags: Array.isArray(item.tags) ? item.tags : []
+                });
+                existingIds.add(id);
+                addedCount++;
+              }
+            }
+          });
+
+          if (Array.isArray(data.tags)) {
+            data.tags.forEach(t => {
+              if (!savedTags.includes(t)) savedTags.push(t);
+            });
+          }
+
+          persistState();
+          renderDockTags();
+          renderFilterTags();
+          renderNotes();
+          closeModal('backupModal');
+          showToast(`成功匯入 ${addedCount} 則新靈感！`, 'success');
+        } catch (err) {
+          showToast('讀取備份檔失敗，請確認檔案未損毀', 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadStandaloneHtml() {
+      triggerFileDownload('語音靈感收集箱.html', initialHtml, 'text/html;charset=utf-8');
+      showToast('已下載獨立網頁檔 (.html)', 'success');
+    }
+
+    // =========================================================================
+    // 7. 頁面初始化
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderDockTags();
+      renderFilterTags();
+      renderNotes();
+    });
+  </script>
+</body>
+</html>
