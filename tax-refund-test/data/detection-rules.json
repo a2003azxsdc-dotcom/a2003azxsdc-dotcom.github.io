@@ -7,29 +7,49 @@
       "platformId": "j-taxrefund",
       "priority": 30,
       "verified": true,
-      "hosts": ["j-taxrefund.com"],
-      "includes": ["j-taxrefund", "jtaxrefund"]
+      "hosts": [
+        "j-taxrefund.com"
+      ],
+      "includes": [
+        "j-taxrefund",
+        "jtaxrefund"
+      ]
     },
     {
       "platformId": "jprefund",
       "priority": 30,
       "verified": true,
-      "hosts": ["jprefund.com", "jprefund.jp"],
-      "includes": ["jprefund"]
+      "hosts": [
+        "jprefund.com",
+        "jprefund.jp"
+      ],
+      "includes": [
+        "jprefund"
+      ]
     },
     {
-      "platformId": "global-blue",
+      "platformId": "triplabo",
       "priority": 30,
-      "verified": true,
-      "hosts": ["globalblue.com"],
-      "includes": ["globalblue", "global-blue"]
+      "verified": false,
+      "hosts": [
+        "triplabo.com"
+      ],
+      "includes": [
+        "triplabo"
+      ]
     },
     {
       "platformId": "pie-vat",
       "priority": 30,
       "verified": true,
-      "hosts": ["pievat.com", "piesystems.io"],
-      "includes": ["pievat", "pie-vat"]
+      "hosts": [
+        "pievat.com",
+        "piesystems.io"
+      ],
+      "includes": [
+        "pievat",
+        "pie-vat"
+      ]
     },
     {
       "platformId": "pie-vat",

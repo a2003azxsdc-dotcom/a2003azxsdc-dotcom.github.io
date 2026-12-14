@@ -1,6 +1,6 @@
 // 版頭區下方的三個分頁按鈕：準備出發／人在日本／我要出境。
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-2';
-import i18n from './i18n.js?v=tfc-test-2026-12-15-2';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-3';
+import i18n from './i18n.js?v=tfc-test-2026-12-15-3';
 
 const TABS = ['prepare', 'japan', 'depart'];
 

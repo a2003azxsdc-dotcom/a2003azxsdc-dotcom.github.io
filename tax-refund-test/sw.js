@@ -1,4 +1,4 @@
-const VERSION = "tfc-test-2026-12-15-2";
+const VERSION = "tfc-test-2026-12-15-3";
 const CACHE_PREFIX = "tfc-test-";
 const RUNTIME = "tfc-test-ocr";
 const FILES = [
@@ -35,6 +35,7 @@ const FILES = [
   "./blocks/shared/compare.css",
   "./blocks/shared/compare.js",
   "./blocks/shared/icons.js",
+  "./blocks/shared/logos.js",
   "./blocks/shared/scenario.css",
   "./blocks/shared/scenario.js",
   "./blocks/tabs/i18n.js",
@@ -83,6 +84,11 @@ const FILES = [
   "./locales/zh-CN.json",
   "./locales/zh-TW.json",
   "./manifest.webmanifest",
+  "./media/logos/j-taxrefund.svg",
+  "./media/logos/jprefund.png.b64",
+  "./media/logos/pie-vat.svg",
+  "./media/logos/triplabo.png.b64",
+  "./media/logos/vjw.png.b64",
   "./pages/accounts.js",
   "./pages/airport.js",
   "./pages/learn.js",
@@ -98,6 +104,7 @@ const FILES = [
   "./samples/qr-j-taxrefund.svg",
   "./samples/qr-jprefund.svg",
   "./samples/qr-pie-vat.svg",
+  "./samples/qr-triplabo.svg",
   "./samples/qr-unknown.svg"
 ];
 

@@ -1,7 +1,7 @@
 // 內容區｜我要出境：出境退稅流程圖＋退款方式＋更多說明。
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-2';
-import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-2';
-import i18n from './i18n.js?v=tfc-test-2026-12-15-2';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-3';
+import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-3';
+import i18n from './i18n.js?v=tfc-test-2026-12-15-3';
 
 const METHODS = [['cash', 'cash'], ['card', 'card'], ['wallet', 'wallet']];
 

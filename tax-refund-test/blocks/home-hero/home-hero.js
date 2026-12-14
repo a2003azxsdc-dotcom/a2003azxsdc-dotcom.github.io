@@ -1,6 +1,6 @@
 // 首頁｜開頭（新制標籤、大標題、副標題）。
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-2';
-import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-2';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-3';
+import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-3';
 
 const i18n = {
   'zh-TW': { 'hero.badge': '日本退稅新制・2026/11/1 起', 'hero.title': '出國退稅，<br>一個網站幫你顧到底', 'hero.sub': '新制上路，最容易卡住的是這三關：平台沒先註冊、收據不知道去哪一家申報、出境不知道先做什麼。往下滑，一關一關看它怎麼幫你。', 'hero.scroll': '往下看三個情境' },

@@ -1,5 +1,5 @@
-import { decryptBytes, decryptJson, encryptBytes, encryptJson } from './crypto.js?v=tfc-test-2026-12-15-2';
-import { emptyVault } from './domain.js?v=tfc-test-2026-12-15-2';
+import { decryptBytes, decryptJson, encryptBytes, encryptJson } from './crypto.js?v=tfc-test-2026-12-15-3';
+import { emptyVault } from './domain.js?v=tfc-test-2026-12-15-3';
 
 // Stable for every future test revision. Do not put a version, date, or URL path in this name.
 // IndexedDB is per origin, so a new name looks like a blank phone even though the old database is still there.

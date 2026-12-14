@@ -1,6 +1,6 @@
 // 區塊登記處：每個區塊把自己的文字和按鈕動作登記在這裡，外框只負責排版。
-import { addBundle, t } from './i18n.js?v=tfc-test-2026-12-15-2';
-import { esc } from './util.js?v=tfc-test-2026-12-15-2';
+import { addBundle, t } from './i18n.js?v=tfc-test-2026-12-15-3';
+import { esc } from './util.js?v=tfc-test-2026-12-15-3';
 
 const actions = new Map();
 

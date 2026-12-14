@@ -1,10 +1,10 @@
 // 圖片／影片區：分頁上方的「沒有它／有了它」對照圖。
 // 哪個分頁放哪一組，看下面 MEDIA 表；某分頁沒有素材就刪掉那一行，整塊會自動隱藏、不留空白。
-import { showOverlay } from '../../js/actions.js?v=tfc-test-2026-12-15-2';
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-2';
-import { compareHtml, mountCompares } from '../shared/compare.js?v=tfc-test-2026-12-15-2';
-import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-2';
-import i18n from './i18n.js?v=tfc-test-2026-12-15-2';
+import { showOverlay } from '../../js/actions.js?v=tfc-test-2026-12-15-3';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-3';
+import { compareHtml, mountCompares } from '../shared/compare.js?v=tfc-test-2026-12-15-3';
+import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-3';
+import i18n from './i18n.js?v=tfc-test-2026-12-15-3';
 
 const MEDIA = {
   prepare: '01',

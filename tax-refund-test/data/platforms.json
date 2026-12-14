@@ -78,37 +78,25 @@
       "emailVerification": "code-each-login"
     },
     {
-      "id": "global-blue",
-      "officialUrl": "https://www.globalblue.com/en/shoppers",
-      "urlStatus": "verified",
-      "urlChecked": "2026-12-07",
+      "id": "triplabo",
+      "officialUrl": "https://www.taxfree.triplabo.com/",
+      "urlStatus": "merchant-page",
+      "urlChecked": "2026-12-10",
       "sources": [
-        "https://www.globalblue.com/en/shoppers"
+        "https://www.taxfree.triplabo.com/"
       ],
-      "appStore": "https://apps.apple.com/search?term=Global%20Blue%20Shop%20Tax%20Free",
-      "playStore": "https://play.google.com/store/search?q=Global%20Blue%20Shop%20Tax%20Free&c=apps",
-      "appStatus": "search-unverified",
-      "kind": "counter",
-      "merchants": [
-        {
-          "name": "Mitsui Outlet",
-          "color": "#0b3a82"
-        },
-        {
-          "name": "department store",
-          "color": "#6b3fa0"
-        }
-      ],
+      "appStore": null,
+      "playStore": null,
+      "appStatus": "unverified",
+      "kind": "web",
+      "merchants": [],
       "sandboxSteps": [
         "intro",
-        "app",
         "terms",
         "id",
         "emailcode",
         "passport",
         "method",
-        "ekyc",
-        "recaptcha",
         "submit",
         "done"
       ],

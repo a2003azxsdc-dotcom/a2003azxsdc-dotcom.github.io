@@ -1,5 +1,5 @@
 // 首頁情境 03：不了解出境退稅程序（出境時）
-import { scenarioHtml } from '../shared/scenario.js?v=tfc-test-2026-12-15-2';
+import { scenarioHtml } from '../shared/scenario.js?v=tfc-test-2026-12-15-3';
 
 // 要暫時不顯示這一段，把 true 改成 false。
 const ENABLED = true;

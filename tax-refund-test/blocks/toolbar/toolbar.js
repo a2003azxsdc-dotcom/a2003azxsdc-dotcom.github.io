@@ -1,10 +1,10 @@
 // 工具區（底部功能列）：資料／掃描／離境。首頁不顯示。
 // 鎖定規則：在「準備出發」按掃描會先提醒；還沒有任何收據時，「離境」是灰色鎖住。
-import { showOverlay } from '../../js/actions.js?v=tfc-test-2026-12-15-2';
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-2';
-import { hasRealReceipt } from '../../js/domain.js?v=tfc-test-2026-12-15-2';
-import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-2';
-import i18n from './i18n.js?v=tfc-test-2026-12-15-2';
+import { showOverlay } from '../../js/actions.js?v=tfc-test-2026-12-15-3';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-3';
+import { hasRealReceipt } from '../../js/domain.js?v=tfc-test-2026-12-15-3';
+import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-3';
+import i18n from './i18n.js?v=tfc-test-2026-12-15-3';
 
 function render(ctx) {
   const page = ctx.route.page;

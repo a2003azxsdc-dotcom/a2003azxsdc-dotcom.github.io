@@ -1,4 +1,4 @@
-import { parseMrz } from './mrz.js?v=tfc-test-2026-12-15-2';
+import { parseMrz } from './mrz.js?v=tfc-test-2026-12-15-3';
 
 const CDN = {
   script: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',

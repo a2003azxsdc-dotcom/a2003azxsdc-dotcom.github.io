@@ -1,8 +1,8 @@
 // 共用零件：首頁「情境」段落的版型（標籤、主標題、副標題、對照圖、內文、三個重點）。
 // 每個情境的文字和開關放在各自的 blocks/home-scenario-0X/ 裡。
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-2';
-import { compareHtml } from './compare.js?v=tfc-test-2026-12-15-2';
-import { ic } from './icons.js?v=tfc-test-2026-12-15-2';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-3';
+import { compareHtml } from './compare.js?v=tfc-test-2026-12-15-3';
+import { ic } from './icons.js?v=tfc-test-2026-12-15-3';
 
 export function scenarioHtml(id, prefix) {
   const points = [1, 2, 3].map((n) => `<li>${ic.check}<span>${tx(`${prefix}.point${n}`)}</span></li>`).join('');

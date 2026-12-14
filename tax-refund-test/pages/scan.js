@@ -1,10 +1,10 @@
 // 子頁面：掃描收據 QR、記下一張收據
-import { STATUS_TABS, estimateYen, hasRealReceipt, receiptStatus, tabOf } from '../js/domain.js?v=tfc-test-2026-12-15-2';
-import { icons } from '../js/icons.js?v=tfc-test-2026-12-15-2';
-import { getLang, t } from '../js/i18n.js?v=tfc-test-2026-12-15-2';
-import { state } from '../js/state.js?v=tfc-test-2026-12-15-2';
-import { esc, formatDate, formatYen, todayISO } from '../js/util.js?v=tfc-test-2026-12-15-2';
-import { backupCard, badge, englishName, field, gapBox, tx, vault } from './parts.js?v=tfc-test-2026-12-15-2';
+import { STATUS_TABS, estimateYen, hasRealReceipt, receiptStatus, tabOf } from '../js/domain.js?v=tfc-test-2026-12-15-3';
+import { icons } from '../js/icons.js?v=tfc-test-2026-12-15-3';
+import { getLang, t } from '../js/i18n.js?v=tfc-test-2026-12-15-3';
+import { state } from '../js/state.js?v=tfc-test-2026-12-15-3';
+import { esc, formatDate, formatYen, todayISO } from '../js/util.js?v=tfc-test-2026-12-15-3';
+import { backupCard, badge, englishName, field, gapBox, tx, vault } from './parts.js?v=tfc-test-2026-12-15-3';
 
 export function render() {
   const data = vault();
@@ -22,7 +22,7 @@ export function render() {
       <button type="button" class="btn-ghost" data-action="stop-camera">${tx('scan.stop')}</button>
       <button type="button" class="btn-ghost" data-action="pick-album">${tx('scan.album')}</button></div>
     <input id="file-album" type="file" accept="image/*" hidden>
-    <div class="samples">${[['j-taxrefund','samples/qr-j-taxrefund.svg'],['jprefund','samples/qr-jprefund.svg'],['global-blue','samples/qr-global-blue.svg'],['pie-vat','samples/qr-pie-vat.svg'],['unknown','samples/qr-unknown.svg']].map(([id, src]) => `<button type="button" data-action="decode-sample" data-src="${src}"><img src="${src}" alt="${esc(id)}"></button>`).join('')}</div>
+    <div class="samples">${[['j-taxrefund','samples/qr-j-taxrefund.svg'],['jprefund','samples/qr-jprefund.svg'],['triplabo','samples/qr-triplabo.svg'],['pie-vat','samples/qr-pie-vat.svg'],['unknown','samples/qr-unknown.svg']].map(([id, src]) => `<button type="button" data-action="decode-sample" data-src="${src}"><img src="${src}" alt="${esc(id)}"></button>`).join('')}</div>
     <form id="draft-form">
       ${field('merchant', 'receipts.merchant', draft.merchant || '')}
       ${field('purchasedOn', 'receipts.date', draft.purchasedOn || todayISO(), { type: 'date' })}

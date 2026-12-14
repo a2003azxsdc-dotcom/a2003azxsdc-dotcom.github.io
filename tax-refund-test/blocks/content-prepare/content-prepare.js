@@ -1,12 +1,15 @@
 // 內容區｜準備出發：開頭說明＋「出發前必辦清單」。
-import { mutateVault } from '../../js/store.js?v=tfc-test-2026-12-15-2';
-import { redraw } from '../../js/bus.js?v=tfc-test-2026-12-15-2';
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-2';
-import { t } from '../../js/i18n.js?v=tfc-test-2026-12-15-2';
-import { esc } from '../../js/util.js?v=tfc-test-2026-12-15-2';
-import { prepareChecks, VJW_URL } from '../shared/checks.js?v=tfc-test-2026-12-15-2';
-import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-2';
-import i18n from './i18n.js?v=tfc-test-2026-12-15-2';
+import { mutateVault } from '../../js/store.js?v=tfc-test-2026-12-15-3';
+import { showOverlay, hideOverlay } from '../../js/actions.js?v=tfc-test-2026-12-15-3';
+import { setFlag } from '../../js/ui-flags.js?v=tfc-test-2026-12-15-3';
+import { logoHtml } from '../shared/logos.js?v=tfc-test-2026-12-15-3';
+import { redraw } from '../../js/bus.js?v=tfc-test-2026-12-15-3';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-3';
+import { t } from '../../js/i18n.js?v=tfc-test-2026-12-15-3';
+import { esc } from '../../js/util.js?v=tfc-test-2026-12-15-3';
+import { prepareChecks, VJW_URL } from '../shared/checks.js?v=tfc-test-2026-12-15-3';
+import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-3';
+import i18n from './i18n.js?v=tfc-test-2026-12-15-3';
 
 function status(done, action = '') {
   const tag = action ? 'button type="button" data-action="' + action + '"' : 'span';
@@ -19,6 +22,27 @@ function row({ done, title, sub, right, statusAction = '' }) {
 }
 
 const doneBadge = () => `<span class="b-prep__badge">${tx('prep.done')}</span>`;
+
+// 第 7 項：超級懶人包。網站裡還沒有專門的「懶人包」內容，所以「打開」先開一張整理頁，
+// 把網站現有的圖解說明（learn 子頁）串起來，不另外寫新的規定。
+function lazyRow(lazy) {
+  return row({
+    done: lazy.done,
+    title: tx('prep.lazy'),
+    sub: lazy.done ? tx('prep.lazyDone') : tx('prep.lazyTodo'),
+    right: `<button type="button" class="b-prep__go is-ghost" data-action="prep-lazy-open">${lazy.done ? tx('prep.lazyAgain') : tx('prep.lazyOpen')}${ic.chev}</button>`
+  });
+}
+
+function lazySheet() {
+  const links = [['register', 'prep.lazyLinkRegister'], ['scan', 'prep.lazyLinkScan'], ['refund', 'prep.lazyLinkRefund'], ['kiosk', 'prep.lazyLinkKiosk']];
+  return `<div class="sheet b-prep__lazy" role="dialog">
+    <h2>${tx('prep.lazy')}</h2>
+    <p class="b-prep__lazy-lead">${tx('prep.lazyLead')}</p>
+    ${links.map(([id, key]) => `<button type="button" class="b-prep__lazy-row" data-action="prep-lazy-go" data-id="${id}"><span>${tx(key)}</span>${ic['chev-r']}</button>`).join('')}
+    <button type="button" class="b-prep__go b-prep__lazy-ok" data-action="close-overlay">${tx('prep.lazyClose')}</button>
+  </div>`;
+}
 
 function render(ctx) {
   const platforms = ctx.state.data.platforms || [];
@@ -33,7 +57,7 @@ function render(ctx) {
     const name = esc(t(`platform.${item.platform.id}.name`));
     return row({
       done: item.done,
-      title: `<span class="b-prep__logo">${name.slice(0, 1)}</span>${name}`,
+      title: `${logoHtml(item.platform.id, name.slice(0, 1))}${name}`,
       sub: item.done ? tx('prep.platSaved', { id: item.detail }) : tx('prep.platTodo'),
       right: item.done ? doneBadge() : `<button type="button" class="b-prep__go" data-action="open-site" data-url="${esc(item.platform.officialUrl)}" data-platform="${item.platform.id}">${tx('prep.register')}${ic.ext}</button>`
     });
@@ -52,7 +76,7 @@ function render(ctx) {
       ${row({
         done: vjw.done,
         statusAction: 'prep-vjw-toggle',
-        title: `<span class="b-prep__logo is-vjw">V</span>${tx('prep.vjw')}`,
+        title: `${logoHtml('vjw', 'V')}${tx('prep.vjw')}`,
         sub: vjw.done ? tx('prep.vjwDone') : tx('prep.vjwTodo'),
         right: vjw.done ? doneBadge() : `<button type="button" class="b-prep__go" data-action="open-site" data-url="${VJW_URL}">${tx('prep.vjwGo')}${ic.ext}</button><button type="button" class="b-prep__mark" data-action="prep-vjw-toggle">${tx('prep.vjwMark')}</button>`
       })}
@@ -61,6 +85,7 @@ function render(ctx) {
         ${platRows}
         <a class="b-prep__save" href="#/accounts">${tx('prep.saveAccounts')}${ic['chev-r']}</a>
       </div>
+      ${lazyRow(byId.lazy)}
     </section>
     <details class="b-prep__tips"><summary>${tx('home.tipsTitle')}</summary><p>${tx('home.tipRoaming')}</p><p>${tx('home.tipEsim')}</p></details>
   </div>`;
@@ -71,6 +96,15 @@ export default {
   i18n,
   render,
   actions: {
+    'prep-lazy-go': async (el) => {
+      hideOverlay();
+      location.hash = `#/learn/${el.dataset.id}`;
+    },
+    'prep-lazy-open': async () => {
+      setFlag('lazyPackSeen', true);
+      showOverlay(lazySheet());
+      await redraw();
+    },
     'prep-vjw-toggle': async () => {
       await mutateVault((vault) => {
         vault.vjwAccount = !vault.vjwAccount;

@@ -1,6 +1,7 @@
 // 主動回饋區的文字（五種語言）。
 export default {
   'zh-TW': {
+     "fb.item.lazy": "超級懶人包",
     'fb.item.passport': '護照資料', 'fb.item.vjw': 'Visit Japan Web',
     'fb.prep.title': '小提醒・還差 {n} 項', 'fb.prep.oneTitle': '小提醒・只差最後一步', 'fb.prep.body': '{names} 還沒完成。', 'fb.prep.more': ' 等 {n} 項', 'fb.prep.start': '先從「{name}」開始吧。',
     'fb.prep.allTitle': '太好了，準備都完成了，可以安心出發！', 'fb.prep.allBody': '到日本購物後，記得把收據和 QR Code 留好。',
@@ -13,6 +14,7 @@ export default {
     'fb.dep.allTitle': '資料都齊了', 'fb.dep.allBody': '先把退稅品集中好，到海關退稅機台掃護照吧。'
   },
   'zh-CN': {
+     "fb.item.lazy": "超级懒人包",
     'fb.item.passport': '护照资料', 'fb.item.vjw': 'Visit Japan Web',
     'fb.prep.title': '小提醒・还差 {n} 项', 'fb.prep.oneTitle': '小提醒・只差最后一步', 'fb.prep.body': '{names} 还没完成。', 'fb.prep.more': ' 等 {n} 项', 'fb.prep.start': '先从「{name}」开始吧。',
     'fb.prep.allTitle': '太好了，准备都完成了，可以安心出发！', 'fb.prep.allBody': '到日本购物后，记得把收据和 QR Code 留好。',
@@ -25,6 +27,7 @@ export default {
     'fb.dep.allTitle': '资料都齐了', 'fb.dep.allBody': '先把退税品集中好，到海关退税机台扫护照吧。'
   },
   en: {
+     "fb.item.lazy": "Quick guide",
     'fb.item.passport': 'Passport details', 'fb.item.vjw': 'Visit Japan Web',
     'fb.prep.title': 'Reminder · {n} left', 'fb.prep.oneTitle': 'Reminder · one step left', 'fb.prep.body': 'Still to do: {names}.', 'fb.prep.more': ' and {n} more', 'fb.prep.start': 'Start with "{name}".',
     'fb.prep.allTitle': 'All set. Have a good trip!', 'fb.prep.allBody': 'When you shop in Japan, keep every receipt and its QR code.',
@@ -37,6 +40,7 @@ export default {
     'fb.dep.allTitle': 'Everything is ready', 'fb.dep.allBody': 'Gather your tax-free items and scan your passport at the customs kiosk.'
   },
   ja: {
+     "fb.item.lazy": "かんたんガイド",
     'fb.item.passport': '旅券情報', 'fb.item.vjw': 'Visit Japan Web',
     'fb.prep.title': 'お知らせ・あと {n} 項目', 'fb.prep.oneTitle': 'お知らせ・あと1つ', 'fb.prep.body': '{names} が未完了です。', 'fb.prep.more': ' ほか {n} 項目', 'fb.prep.start': 'まず「{name}」から。',
     'fb.prep.allTitle': '準備完了。安心して出発できます！', 'fb.prep.allBody': '日本で買い物をしたら、レシートと QRコードを保管しましょう。',
@@ -49,6 +53,7 @@ export default {
     'fb.dep.allTitle': 'データはそろっています', 'fb.dep.allBody': '免税品をまとめて、税関の端末で旅券をスキャンしましょう。'
   },
   ko: {
+     "fb.item.lazy": "간단 가이드",
     'fb.item.passport': '여권 정보', 'fb.item.vjw': 'Visit Japan Web',
     'fb.prep.title': '알림 · {n}개 남음', 'fb.prep.oneTitle': '알림 · 마지막 한 단계', 'fb.prep.body': '{names} 아직 안 했어요.', 'fb.prep.more': ' 외 {n}개', 'fb.prep.start': '"{name}"부터 시작하세요.',
     'fb.prep.allTitle': '준비 완료! 안심하고 출발하세요.', 'fb.prep.allBody': '일본에서 쇼핑하면 영수증과 QR 코드를 꼭 보관하세요.',

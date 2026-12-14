@@ -1,7 +1,7 @@
 // 共用零件：「沒有它／有了它」對照圖。首頁情境和分頁的圖片區都用它。
 // 圖片放在 media/，用到才下載（滑到才載入），每 3.5 秒自動切換，也可以左右滑或按按鈕切換。
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-2';
-import { assetUrl } from '../../js/util.js?v=tfc-test-2026-12-15-2';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-3';
+import { assetUrl } from '../../js/util.js?v=tfc-test-2026-12-15-3';
 
 // 情境編號 → 圖檔。換圖只要換 media/ 裡的檔案，或改這張表。
 export const SCENES = {

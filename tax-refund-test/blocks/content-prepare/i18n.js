@@ -1,6 +1,7 @@
 // 內容區｜準備出發 的文字（五種語言）。
 export default {
   'zh-TW': {
+     "prep.lazy": "超級懶人包", "prep.lazyTodo": "出發前把重點看過一次", "prep.lazyDone": "已看過一次重點", "prep.lazyOpen": "打開", "prep.lazyAgain": "再看", "prep.lazyLead": "這裡把網站裡現有的圖解說明整理在一起，出發前一次看過。", "prep.lazyLinkRegister": "註冊退稅平台", "prep.lazyLinkScan": "在日本：拍收據或掃 QR", "prep.lazyLinkRefund": "離境：選退款方式", "prep.lazyLinkKiosk": "機場：海關確認", "prep.lazyClose": "知道了", "platform.triplabo.name": "Triplabo", "platform.triplabo.blurb": "「去註冊」會打開 Triplabo TaxFree 官網。這一頁主要是給店家看的介紹，旅客註冊入口還沒確認到。", "platform.triplabo.pain": "註冊步驟請以官方頁面顯示的為準。", "platform.triplabo.appNote": "Triplabo 的 App 商店頁這次沒有核對。",
     'prep.explainTitle': '出發前，先做好這三件事',
     'prep.explainBody': '存好<b>護照資料</b>、登記 <b>Visit Japan Web</b>，再註冊會用到的<b>退稅平台帳號</b>。做完再出發，買東西和退稅才不會卡關。',
     'prep.listTitle': '出發前必辦清單', 'prep.count': '已完成 {n} / {total}',
@@ -11,6 +12,7 @@ export default {
     'prep.saveAccounts': '註冊好了？把帳號存進來'
   },
   'zh-CN': {
+     "prep.lazy": "超级懒人包", "prep.lazyTodo": "出发前把重点看过一次", "prep.lazyDone": "已看过一次重点", "prep.lazyOpen": "打开", "prep.lazyAgain": "再看", "prep.lazyLead": "这里把网站里现有的图解说明整理在一起，出发前一次看过。", "prep.lazyLinkRegister": "注册退税平台", "prep.lazyLinkScan": "在日本：拍收据或扫二维码", "prep.lazyLinkRefund": "离境：选退款方式", "prep.lazyLinkKiosk": "机场：海关确认", "prep.lazyClose": "知道了", "platform.triplabo.name": "Triplabo", "platform.triplabo.blurb": "“去注册”会打开 Triplabo TaxFree 官网。这一页主要是给店家看的介绍，旅客注册入口还没确认到。", "platform.triplabo.pain": "注册步骤请以官方页面显示的为准。", "platform.triplabo.appNote": "Triplabo 的 App 商店页这次没有核对。",
     'prep.explainTitle': '出发前，先做好这三件事',
     'prep.explainBody': '存好<b>护照资料</b>、登记 <b>Visit Japan Web</b>，再注册会用到的<b>退税平台账号</b>。做完再出发，购物和退税才不会卡住。',
     'prep.listTitle': '出发前必办清单', 'prep.count': '已完成 {n} / {total}',
@@ -21,6 +23,7 @@ export default {
     'prep.saveAccounts': '注册好了？把账号存进来'
   },
   en: {
+     "prep.lazy": "Quick guide", "prep.lazyTodo": "Skim the key points once before you fly", "prep.lazyDone": "Read once", "prep.lazyOpen": "Open", "prep.lazyAgain": "Again", "prep.lazyLead": "The illustrated guides already on this site, gathered in one place to read before you fly.", "prep.lazyLinkRegister": "Sign up for refund platforms", "prep.lazyLinkScan": "In Japan: photo the receipt or scan the QR", "prep.lazyLinkRefund": "Departure: choose a refund method", "prep.lazyLinkKiosk": "Airport: customs confirmation", "prep.lazyClose": "Got it", "platform.triplabo.name": "Triplabo", "platform.triplabo.blurb": "\"Sign up\" opens the Triplabo TaxFree website. That page is mainly an introduction for shops; a traveler sign-up entry has not been confirmed.", "platform.triplabo.pain": "Follow the steps shown on the official page.", "platform.triplabo.appNote": "The Triplabo app-store page was not checked.",
     'prep.explainTitle': 'Three things to do before you fly',
     'prep.explainBody': 'Save your <b>passport details</b>, register on <b>Visit Japan Web</b>, then sign up for the <b>refund platforms</b> you may use. Then shopping and refunds won\'t get stuck.',
     'prep.listTitle': 'Pre-trip checklist', 'prep.count': '{n} / {total} done',
@@ -31,6 +34,7 @@ export default {
     'prep.saveAccounts': 'Signed up? Save the account here'
   },
   ja: {
+     "prep.lazy": "かんたんガイド", "prep.lazyTodo": "出発前にポイントを一度確認", "prep.lazyDone": "一度確認済み", "prep.lazyOpen": "開く", "prep.lazyAgain": "もう一度", "prep.lazyLead": "このサイトにある図解説明をまとめています。出発前に一度ご覧ください。", "prep.lazyLinkRegister": "還付サービスの登録", "prep.lazyLinkScan": "日本で：レシート撮影か QR 読み取り", "prep.lazyLinkRefund": "出国時：還付方法を選ぶ", "prep.lazyLinkKiosk": "空港：税関確認", "prep.lazyClose": "わかりました", "platform.triplabo.name": "Triplabo", "platform.triplabo.blurb": "「登録する」で Triplabo TaxFree の公式サイトが開きます。このページは主に店舗向けの紹介で、旅行者の登録入口は未確認です。", "platform.triplabo.pain": "登録手順は公式ページの表示に従ってください。", "platform.triplabo.appNote": "Triplabo のストアページは未確認です。",
     'prep.explainTitle': '出発前にこの3つを',
     'prep.explainBody': '<b>旅券情報</b>を保存し、<b>Visit Japan Web</b> に登録、使いそうな<b>還付サービスのアカウント</b>を作っておきましょう。買い物も還付もスムーズです。',
     'prep.listTitle': '出発前チェックリスト', 'prep.count': '{n} / {total} 完了',
@@ -41,6 +45,7 @@ export default {
     'prep.saveAccounts': '登録したらアカウントを保存'
   },
   ko: {
+     "prep.lazy": "간단 가이드", "prep.lazyTodo": "출발 전에 핵심을 한 번 보기", "prep.lazyDone": "한 번 확인함", "prep.lazyOpen": "열기", "prep.lazyAgain": "다시 보기", "prep.lazyLead": "이 사이트에 있는 그림 설명을 모아 두었습니다. 출발 전에 한 번 보세요.", "prep.lazyLinkRegister": "환급 플랫폼 가입", "prep.lazyLinkScan": "일본에서: 영수증 촬영 또는 QR 스캔", "prep.lazyLinkRefund": "출국: 환급 방법 선택", "prep.lazyLinkKiosk": "공항: 세관 확인", "prep.lazyClose": "알겠어요", "platform.triplabo.name": "Triplabo", "platform.triplabo.blurb": "\"가입하기\"를 누르면 Triplabo TaxFree 공식 사이트가 열립니다. 이 페이지는 주로 매장용 소개이며, 여행자 가입 입구는 아직 확인하지 못했습니다.", "platform.triplabo.pain": "가입 절차는 공식 페이지에 표시된 대로 따라 주세요.", "platform.triplabo.appNote": "Triplabo 앱 스토어 페이지는 확인하지 않았습니다.",
     'prep.explainTitle': '출발 전에 이 세 가지를 먼저',
     'prep.explainBody': '<b>여권 정보</b>를 저장하고 <b>Visit Japan Web</b>에 등록한 뒤, 사용할 <b>환급 플랫폼 계정</b>을 만들어 두세요. 쇼핑과 환급이 막히지 않습니다.',
     'prep.listTitle': '출발 전 체크리스트', 'prep.count': '{n} / {total} 완료',

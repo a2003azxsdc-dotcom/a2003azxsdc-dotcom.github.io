@@ -1,14 +1,14 @@
 // 主動回饋區：依手機裡的資料自動提醒。三個分頁都在同一個位置（內容區下方）。
 // 每個分頁的提醒規則各一段：prepare()、japan()、depart()。
-import { activeBanners, receiptStatus } from '../../js/domain.js?v=tfc-test-2026-12-15-2';
-import { redraw } from '../../js/bus.js?v=tfc-test-2026-12-15-2';
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-2';
-import { getLang, t } from '../../js/i18n.js?v=tfc-test-2026-12-15-2';
-import { getFlag, setFlag } from '../../js/ui-flags.js?v=tfc-test-2026-12-15-2';
-import { addDays, daysBetween, esc, formatDate, todayISO } from '../../js/util.js?v=tfc-test-2026-12-15-2';
-import { prepareChecks } from '../shared/checks.js?v=tfc-test-2026-12-15-2';
-import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-2';
-import i18n from './i18n.js?v=tfc-test-2026-12-15-2';
+import { activeBanners, receiptStatus } from '../../js/domain.js?v=tfc-test-2026-12-15-3';
+import { redraw } from '../../js/bus.js?v=tfc-test-2026-12-15-3';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-3';
+import { getLang, t } from '../../js/i18n.js?v=tfc-test-2026-12-15-3';
+import { getFlag, setFlag } from '../../js/ui-flags.js?v=tfc-test-2026-12-15-3';
+import { addDays, daysBetween, esc, formatDate, todayISO } from '../../js/util.js?v=tfc-test-2026-12-15-3';
+import { prepareChecks } from '../shared/checks.js?v=tfc-test-2026-12-15-3';
+import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-3';
+import i18n from './i18n.js?v=tfc-test-2026-12-15-3';
 
 const MAX_NAMES = 3;
 
