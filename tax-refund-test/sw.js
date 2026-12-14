@@ -1,13 +1,7 @@
-const VERSION = "tfc-test-2026-12-15-1";
+const VERSION = "tfc-test-2026-12-15-2";
 const CACHE_PREFIX = "tfc-test-";
 const RUNTIME = "tfc-test-ocr";
 const FILES = [
-  "./blocks/_shared/checks.js",
-  "./blocks/_shared/compare.css",
-  "./blocks/_shared/compare.js",
-  "./blocks/_shared/icons.js",
-  "./blocks/_shared/scenario.css",
-  "./blocks/_shared/scenario.js",
   "./blocks/content-depart/content-depart.css",
   "./blocks/content-depart/content-depart.js",
   "./blocks/content-depart/i18n.js",
@@ -37,6 +31,12 @@ const FILES = [
   "./blocks/media/i18n.js",
   "./blocks/media/media.css",
   "./blocks/media/media.js",
+  "./blocks/shared/checks.js",
+  "./blocks/shared/compare.css",
+  "./blocks/shared/compare.js",
+  "./blocks/shared/icons.js",
+  "./blocks/shared/scenario.css",
+  "./blocks/shared/scenario.js",
   "./blocks/tabs/i18n.js",
   "./blocks/tabs/tabs.css",
   "./blocks/tabs/tabs.js",
@@ -83,11 +83,11 @@ const FILES = [
   "./locales/zh-CN.json",
   "./locales/zh-TW.json",
   "./manifest.webmanifest",
-  "./pages/_parts.js",
   "./pages/accounts.js",
   "./pages/airport.js",
   "./pages/learn.js",
   "./pages/pages.js",
+  "./pages/parts.js",
   "./pages/profile.js",
   "./pages/receipt.js",
   "./pages/receipts.js",

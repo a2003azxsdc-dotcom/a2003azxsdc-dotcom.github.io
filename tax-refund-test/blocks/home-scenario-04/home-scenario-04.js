@@ -1,5 +1,5 @@
 // 首頁情境 04：懶人攻略（暫時關閉）
-import { scenarioHtml } from '../_shared/scenario.js?v=tfc-test-2026-12-15-1';
+import { scenarioHtml } from '../shared/scenario.js?v=tfc-test-2026-12-15-2';
 
 // 懶人攻略：「不註冊、只靠護照，在機場現金退稅機領現金」「保底比例」這些說法還在查證，
 // 而且網站還沒有懶人模式，所以先關閉。查證完成、Simon 同意後，把 false 改成 true。

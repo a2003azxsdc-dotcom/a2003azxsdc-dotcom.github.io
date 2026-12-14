@@ -1,16 +1,16 @@
 // 外框：讀資料、判斷現在是哪個畫面，再把各區塊放進自己的插槽。
 // 這裡不寫任何畫面內容；畫面內容都在 blocks/ 和 pages/。
-import { bind, hideOverlay, hydrate, stopCamera } from './actions.js?v=tfc-test-2026-12-15-1';
-import { setPinyinMap } from './address.js?v=tfc-test-2026-12-15-1';
-import { setRedraw } from './bus.js?v=tfc-test-2026-12-15-1';
-import { initialLang, setLang, t } from './i18n.js?v=tfc-test-2026-12-15-1';
-import { parseHash, state } from './state.js?v=tfc-test-2026-12-15-1';
-import { getStoreError, getVault, initStore, mutateVault } from './store.js?v=tfc-test-2026-12-15-1';
-import { loadJson } from './util.js?v=tfc-test-2026-12-15-1';
-import { getFlag, setFlag } from './ui-flags.js?v=tfc-test-2026-12-15-1';
-import { BLOCKS, CONTENT, HOME, TABS } from './layout.js?v=tfc-test-2026-12-15-1';
-import { pageHtml, storeBanner } from '../pages/pages.js?v=tfc-test-2026-12-15-1';
-import { mountCompares } from '../blocks/_shared/compare.js?v=tfc-test-2026-12-15-1';
+import { bind, hideOverlay, hydrate, stopCamera } from './actions.js?v=tfc-test-2026-12-15-2';
+import { setPinyinMap } from './address.js?v=tfc-test-2026-12-15-2';
+import { setRedraw } from './bus.js?v=tfc-test-2026-12-15-2';
+import { initialLang, setLang, t } from './i18n.js?v=tfc-test-2026-12-15-2';
+import { parseHash, state } from './state.js?v=tfc-test-2026-12-15-2';
+import { getStoreError, getVault, initStore, mutateVault } from './store.js?v=tfc-test-2026-12-15-2';
+import { loadJson } from './util.js?v=tfc-test-2026-12-15-2';
+import { getFlag, setFlag } from './ui-flags.js?v=tfc-test-2026-12-15-2';
+import { BLOCKS, CONTENT, HOME, TABS } from './layout.js?v=tfc-test-2026-12-15-2';
+import { pageHtml, storeBanner } from '../pages/pages.js?v=tfc-test-2026-12-15-2';
+import { mountCompares } from '../blocks/shared/compare.js?v=tfc-test-2026-12-15-2';
 
 // 子頁面屬於哪一個分頁（上方分頁會亮哪一個）。
 const PAGE_TAB = { profile: 'prepare', accounts: 'prepare', guide: 'prepare', scan: 'japan', receipts: 'japan', receipt: 'japan', trip: 'depart', airport: 'depart' };

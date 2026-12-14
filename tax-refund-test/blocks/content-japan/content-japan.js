@@ -1,11 +1,11 @@
 // 內容區｜人在日本：第一次先看購物重點，之後顯示「收據整理」。
-import { redraw } from '../../js/bus.js?v=tfc-test-2026-12-15-1';
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-1';
-import { getLang, t } from '../../js/i18n.js?v=tfc-test-2026-12-15-1';
-import { getFlag, setFlag } from '../../js/ui-flags.js?v=tfc-test-2026-12-15-1';
-import { esc, formatDate, formatYen } from '../../js/util.js?v=tfc-test-2026-12-15-1';
-import { ic } from '../_shared/icons.js?v=tfc-test-2026-12-15-1';
-import i18n from './i18n.js?v=tfc-test-2026-12-15-1';
+import { redraw } from '../../js/bus.js?v=tfc-test-2026-12-15-2';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-2';
+import { getLang, t } from '../../js/i18n.js?v=tfc-test-2026-12-15-2';
+import { getFlag, setFlag } from '../../js/ui-flags.js?v=tfc-test-2026-12-15-2';
+import { esc, formatDate, formatYen } from '../../js/util.js?v=tfc-test-2026-12-15-2';
+import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-2';
+import i18n from './i18n.js?v=tfc-test-2026-12-15-2';
 
 const LIST_MAX = 5;
 

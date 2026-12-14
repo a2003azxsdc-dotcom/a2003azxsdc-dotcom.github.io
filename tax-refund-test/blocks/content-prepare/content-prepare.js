@@ -1,12 +1,12 @@
 // 內容區｜準備出發：開頭說明＋「出發前必辦清單」。
-import { mutateVault } from '../../js/store.js?v=tfc-test-2026-12-15-1';
-import { redraw } from '../../js/bus.js?v=tfc-test-2026-12-15-1';
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-1';
-import { t } from '../../js/i18n.js?v=tfc-test-2026-12-15-1';
-import { esc } from '../../js/util.js?v=tfc-test-2026-12-15-1';
-import { prepareChecks, VJW_URL } from '../_shared/checks.js?v=tfc-test-2026-12-15-1';
-import { ic } from '../_shared/icons.js?v=tfc-test-2026-12-15-1';
-import i18n from './i18n.js?v=tfc-test-2026-12-15-1';
+import { mutateVault } from '../../js/store.js?v=tfc-test-2026-12-15-2';
+import { redraw } from '../../js/bus.js?v=tfc-test-2026-12-15-2';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-2';
+import { t } from '../../js/i18n.js?v=tfc-test-2026-12-15-2';
+import { esc } from '../../js/util.js?v=tfc-test-2026-12-15-2';
+import { prepareChecks, VJW_URL } from '../shared/checks.js?v=tfc-test-2026-12-15-2';
+import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-2';
+import i18n from './i18n.js?v=tfc-test-2026-12-15-2';
 
 function status(done, action = '') {
   const tag = action ? 'button type="button" data-action="' + action + '"' : 'span';

@@ -1,13 +1,13 @@
 // 資料面板：按底部「資料」從下面升起，列出存在這支手機裡的所有東西。
-import { showOverlay } from '../../js/actions.js?v=tfc-test-2026-12-15-1';
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-1';
-import { englishName, profileReady } from '../../js/domain.js?v=tfc-test-2026-12-15-1';
-import { getLang, t } from '../../js/i18n.js?v=tfc-test-2026-12-15-1';
-import { state } from '../../js/state.js?v=tfc-test-2026-12-15-1';
-import { getVault } from '../../js/store.js?v=tfc-test-2026-12-15-1';
-import { esc, formatDate, formatYen } from '../../js/util.js?v=tfc-test-2026-12-15-1';
-import { ic } from '../_shared/icons.js?v=tfc-test-2026-12-15-1';
-import i18n from './i18n.js?v=tfc-test-2026-12-15-1';
+import { showOverlay } from '../../js/actions.js?v=tfc-test-2026-12-15-2';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-2';
+import { englishName, profileReady } from '../../js/domain.js?v=tfc-test-2026-12-15-2';
+import { getLang, t } from '../../js/i18n.js?v=tfc-test-2026-12-15-2';
+import { state } from '../../js/state.js?v=tfc-test-2026-12-15-2';
+import { getVault } from '../../js/store.js?v=tfc-test-2026-12-15-2';
+import { esc, formatDate, formatYen } from '../../js/util.js?v=tfc-test-2026-12-15-2';
+import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-2';
+import i18n from './i18n.js?v=tfc-test-2026-12-15-2';
 
 function mask(value, keepStart = 1, keepEnd = 2) {
   const text = String(value || '');

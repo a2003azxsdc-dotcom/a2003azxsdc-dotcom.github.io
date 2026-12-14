@@ -1,12 +1,12 @@
 // 版頭區：網站名稱、語言切換、ⓘ 說明按鈕（裡面有「再看一次介紹」）。
-import { showOverlay } from '../../js/actions.js?v=tfc-test-2026-12-15-1';
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-1';
-import { getLang, t } from '../../js/i18n.js?v=tfc-test-2026-12-15-1';
-import { state } from '../../js/state.js?v=tfc-test-2026-12-15-1';
-import { getFlag } from '../../js/ui-flags.js?v=tfc-test-2026-12-15-1';
-import { esc } from '../../js/util.js?v=tfc-test-2026-12-15-1';
-import { ic } from '../_shared/icons.js?v=tfc-test-2026-12-15-1';
-import i18n from './i18n.js?v=tfc-test-2026-12-15-1';
+import { showOverlay } from '../../js/actions.js?v=tfc-test-2026-12-15-2';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-2';
+import { getLang, t } from '../../js/i18n.js?v=tfc-test-2026-12-15-2';
+import { state } from '../../js/state.js?v=tfc-test-2026-12-15-2';
+import { getFlag } from '../../js/ui-flags.js?v=tfc-test-2026-12-15-2';
+import { esc } from '../../js/util.js?v=tfc-test-2026-12-15-2';
+import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-2';
+import i18n from './i18n.js?v=tfc-test-2026-12-15-2';
 
 const LANG_LABEL = { 'zh-TW': '繁體中文', 'zh-CN': '简体中文', en: 'English', ja: '日本語', ko: '한국어' };
 
