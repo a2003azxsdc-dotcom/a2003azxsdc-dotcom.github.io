@@ -1,9 +1,17 @@
-import { assetUrl } from './util.js?v=tfc-test-2026-12-08-4';
+import { assetUrl } from './util.js?v=tfc-test-2026-12-15-1';
 
 const bundles = new Map();
 let current = 'zh-TW';
 let dict = {};
 let fallback = {};
+const extra = new Map();
+
+// 各區塊自己的文字（blocks/*/i18n.js）在這裡合併，查字時優先用區塊的版本。
+export function addBundle(bundle) {
+  for (const [lang, entries] of Object.entries(bundle || {})) {
+    extra.set(lang, { ...(extra.get(lang) || {}), ...entries });
+  }
+}
 
 export const LANGS = [
   { id: 'zh-TW', label: '繁體中文', html: 'zh-Hant' },
@@ -36,7 +44,7 @@ export function getLang() {
 }
 
 export function t(key, vars) {
-  let text = dict[key] ?? fallback[key];
+  let text = extra.get(current)?.[key] ?? dict[key] ?? extra.get('en')?.[key] ?? fallback[key];
   if (text == null) {
     const bag = globalThis.__missingKeys || (globalThis.__missingKeys = new Set());
     bag.add(key);

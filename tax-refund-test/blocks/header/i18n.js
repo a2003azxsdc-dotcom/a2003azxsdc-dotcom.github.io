@@ -1,0 +1,8 @@
+// 版頭區的文字（五種語言）。
+export default {
+  'zh-TW': { 'hdr.lang': '切換語言', 'hdr.info': '說明', 'hdr.infoTitle': '說明', 'hdr.infoLead': '退稅總管幫你把日本退稅新制的準備、收據和出境步驟整理在一起。', 'hdr.replay': '再看一次介紹', 'hdr.replayHint': '回到第一次打開時的介紹頁', 'hdr.sources': '資料來源與查證', 'hdr.sourcesHint': '每一條規定的官方出處', 'hdr.privacy': '不用登入，資料只存在這支手機裡。', 'hdr.close': '關閉' },
+  'zh-CN': { 'hdr.lang': '切换语言', 'hdr.info': '说明', 'hdr.infoTitle': '说明', 'hdr.infoLead': '退税总管帮你把日本退税新制的准备、收据和出境步骤整理在一起。', 'hdr.replay': '再看一次介绍', 'hdr.replayHint': '回到第一次打开时的介绍页', 'hdr.sources': '资料来源与查证', 'hdr.sourcesHint': '每一条规定的官方出处', 'hdr.privacy': '不用登录，资料只存在这部手机里。', 'hdr.close': '关闭' },
+  en: { 'hdr.lang': 'Language', 'hdr.info': 'About', 'hdr.infoTitle': 'About', 'hdr.infoLead': 'Tax-Free Copilot keeps your prep, receipts and departure steps for Japan\'s new tax refund system in one place.', 'hdr.replay': 'See the intro again', 'hdr.replayHint': 'Back to the page you saw on first open', 'hdr.sources': 'Sources and checks', 'hdr.sourcesHint': 'Official source for each rule', 'hdr.privacy': 'No login. Your data stays on this phone.', 'hdr.close': 'Close' },
+  ja: { 'hdr.lang': '言語', 'hdr.info': '説明', 'hdr.infoTitle': '説明', 'hdr.infoLead': '日本の新しい免税還付制度の準備・レシート・出国手続きをひとつにまとめます。', 'hdr.replay': '紹介をもう一度見る', 'hdr.replayHint': '初めて開いたときの紹介ページへ', 'hdr.sources': '出典と確認状況', 'hdr.sourcesHint': '各ルールの公式な出典', 'hdr.privacy': 'ログイン不要。データはこのスマホの中だけに保存されます。', 'hdr.close': '閉じる' },
+  ko: { 'hdr.lang': '언어', 'hdr.info': '안내', 'hdr.infoTitle': '안내', 'hdr.infoLead': '일본 새 면세 환급 제도의 준비, 영수증, 출국 절차를 한곳에 정리해 줍니다.', 'hdr.replay': '소개 다시 보기', 'hdr.replayHint': '처음 열었을 때의 소개 페이지로', 'hdr.sources': '출처와 확인', 'hdr.sourcesHint': '규정마다 공식 출처', 'hdr.privacy': '로그인 없이, 데이터는 이 휴대폰에만 저장됩니다.', 'hdr.close': '닫기' }
+};

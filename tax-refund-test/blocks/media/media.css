@@ -1,0 +1,11 @@
+/* 圖片／影片區樣式（只管 .b-media 裡面） */
+.b-media { display: grid; grid-template-columns: 124px 1fr; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 10px; box-shadow: var(--shadow); }
+.b-media__text strong { display: block; font-family: var(--serif); font-size: 16.5px; line-height: 1.35; margin: 2px 0 4px; }
+.b-media__text p { margin: 0 0 6px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.b-media__kicker { display: inline-block; font-size: 11px; font-weight: 700; color: var(--seal); background: #f8e9e6; border-radius: 999px; padding: 2px 8px; }
+.b-media__zoom { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 5px 10px; font-size: 12px; color: var(--pine); font-weight: 700; }
+.b-media__sheet { background: var(--paper) !important; }
+.b-media__sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.b-media__sheet-head strong { font-family: var(--serif); font-size: 17px; }
+.b-media__x { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; padding: 0; flex: none; }
+.b-media__x svg { width: 18px; height: 18px; }

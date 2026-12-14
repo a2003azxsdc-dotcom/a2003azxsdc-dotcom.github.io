@@ -1,0 +1,25 @@
+/* 版頭區樣式（只管 .b-header 裡面） */
+.b-header { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; border-bottom: 1px solid var(--line); }
+.b-header__brand { display: flex; gap: 10px; align-items: center; text-decoration: none; color: inherit; min-width: 0; flex: 1; }
+.b-header__brand img { width: 36px; height: 36px; flex: none; }
+.b-header__brand span { min-width: 0; }
+.b-header__brand strong { display: block; font-family: var(--serif); font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b-header__brand small { display: block; color: var(--muted); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+.b-header__actions { display: flex; gap: 6px; align-items: center; flex: none; }
+.b-header__test { display: inline-block; padding: 0 5px; border-radius: 999px; background: var(--seal); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; line-height: 15px; vertical-align: 1px; }
+.b-header__icon { border: 1px solid var(--line); background: var(--card); color: var(--pine); border-radius: 999px; min-height: 38px; padding: 0 10px; display: inline-flex; align-items: center; gap: 4px; }
+.b-header__icon svg { width: 19px; height: 19px; }
+.b-header__icon span { font-size: 12px; color: var(--ink); }
+.b-header__icon--round { width: 38px; padding: 0; justify-content: center; }
+.b-header__pop { position: absolute; right: 16px; top: calc(100% + 6px); background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 6px; display: grid; min-width: 160px; z-index: 30; }
+.b-header__pop button { text-align: left; border: 0; background: transparent; border-radius: 10px; padding: 10px 12px; }
+.b-header__pop button[aria-current="true"] { background: #e7f0ea; color: var(--pine); }
+.b-header__sheet-head { display: flex; justify-content: space-between; align-items: center; }
+.b-header__sheet-head h2 { font-family: var(--serif); margin: 0; }
+.b-header__lead { color: var(--muted); line-height: 1.55; }
+.b-header__row { display: grid; grid-template-columns: 24px 1fr 18px; gap: 12px; align-items: center; padding: 14px 12px; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: inherit; text-decoration: none; margin-bottom: 8px; }
+.b-header__row svg { width: 22px; height: 22px; color: var(--pine); }
+.b-header__row strong { display: block; }
+.b-header__row small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.b-header__fine { display: flex; gap: 6px; align-items: center; justify-content: center; color: var(--muted); font-size: 12.5px; }
+.b-header__fine svg { width: 14px; height: 14px; }

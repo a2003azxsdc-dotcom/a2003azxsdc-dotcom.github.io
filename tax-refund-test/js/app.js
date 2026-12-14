@@ -1,22 +1,89 @@
-import { bind, hideOverlay, hydrate, stopCamera } from './actions.js?v=tfc-test-2026-12-08-4';
-import { setPinyinMap } from './address.js?v=tfc-test-2026-12-08-4';
-import { setRedraw } from './bus.js?v=tfc-test-2026-12-08-4';
-import { initialLang, setLang, t } from './i18n.js?v=tfc-test-2026-12-08-4';
-import { parseHash, state } from './state.js?v=tfc-test-2026-12-08-4';
-import { getStoreError, getVault, initStore, mutateVault } from './store.js?v=tfc-test-2026-12-08-4';
-import { loadJson } from './util.js?v=tfc-test-2026-12-08-4';
-import { headerHtml, pageHtml, tabHtml } from './view.js?v=tfc-test-2026-12-08-4';
+// 外框：讀資料、判斷現在是哪個畫面，再把各區塊放進自己的插槽。
+// 這裡不寫任何畫面內容；畫面內容都在 blocks/ 和 pages/。
+import { bind, hideOverlay, hydrate, stopCamera } from './actions.js?v=tfc-test-2026-12-15-1';
+import { setPinyinMap } from './address.js?v=tfc-test-2026-12-15-1';
+import { setRedraw } from './bus.js?v=tfc-test-2026-12-15-1';
+import { initialLang, setLang, t } from './i18n.js?v=tfc-test-2026-12-15-1';
+import { parseHash, state } from './state.js?v=tfc-test-2026-12-15-1';
+import { getStoreError, getVault, initStore, mutateVault } from './store.js?v=tfc-test-2026-12-15-1';
+import { loadJson } from './util.js?v=tfc-test-2026-12-15-1';
+import { getFlag, setFlag } from './ui-flags.js?v=tfc-test-2026-12-15-1';
+import { BLOCKS, CONTENT, HOME, TABS } from './layout.js?v=tfc-test-2026-12-15-1';
+import { pageHtml, storeBanner } from '../pages/pages.js?v=tfc-test-2026-12-15-1';
+import { mountCompares } from '../blocks/_shared/compare.js?v=tfc-test-2026-12-15-1';
+
+// 子頁面屬於哪一個分頁（上方分頁會亮哪一個）。
+const PAGE_TAB = { profile: 'prepare', accounts: 'prepare', guide: 'prepare', scan: 'japan', receipts: 'japan', receipt: 'japan', trip: 'depart', airport: 'depart' };
+
+function viewOf(route) {
+  if (route.page === 'intro') return 'intro';
+  if (TABS.includes(route.page)) return 'tab';
+  return 'page';
+}
+
+function tabOfRoute(route) {
+  if (TABS.includes(route.page)) return route.page;
+  return PAGE_TAB[route.page] || getFlag('lastTab') || 'prepare';
+}
+
+function fill(id, html) {
+  const slot = document.getElementById(id);
+  if (!slot) return;
+  slot.innerHTML = html || '';
+  slot.hidden = !html;
+}
+
+function wrap(block, html) {
+  return html ? `<section class="blk" data-block="${block.id}">${html}</section>` : '';
+}
 
 async function redraw() {
   const previous = `${state.route.page}/${state.route.arg || ''}`;
   state.route = parseHash();
+  if (state.route.page === 'home') {
+    const target = getFlag('introSeen') ? `#/${getFlag('lastTab') || 'prepare'}` : '#/intro';
+    history.replaceState(null, '', target);
+    state.route = parseHash();
+  }
   const next = `${state.route.page}/${state.route.arg || ''}`;
   if (previous !== next) hideOverlay();
   if (state.route.page !== 'scan') stopCamera();
-  document.getElementById('header').innerHTML = headerHtml();
-  document.getElementById('tabbar').innerHTML = tabHtml();
-  document.getElementById('view').innerHTML = pageHtml();
+  const view = viewOf(state.route);
+  const tab = tabOfRoute(state.route);
+  if (view === 'intro') setFlag('introSeen', true);
+  if (view === 'tab') setFlag('lastTab', tab);
+  const ctx = { view, tab, route: state.route, vault: getVault(), state };
+  document.body.dataset.view = view;
+  document.body.dataset.tab = tab;
+
+  fill('slot-header', wrap(BLOCKS.header, BLOCKS.header.render(ctx)));
+  fill('slot-tabs', view === 'intro' ? '' : wrap(BLOCKS.tabs, BLOCKS.tabs.render(ctx)));
+  const blocked = storeBanner();
+  if (getStoreError()) {
+    fill('slot-home', '');
+    fill('slot-media', '');
+    fill('slot-content', blocked);
+    fill('slot-feedback', '');
+  } else if (view === 'intro') {
+    fill('slot-home', HOME.filter((block) => block.enabled !== false).map((block) => wrap(block, block.render(ctx))).join(''));
+    fill('slot-media', '');
+    fill('slot-content', '');
+    fill('slot-feedback', '');
+  } else if (view === 'tab') {
+    fill('slot-home', '');
+    fill('slot-media', wrap(BLOCKS.media, BLOCKS.media.render(ctx)));
+    fill('slot-content', blocked + wrap(CONTENT[tab], CONTENT[tab].render(ctx)));
+    fill('slot-feedback', wrap(BLOCKS.feedback, BLOCKS.feedback.render(ctx)));
+  } else {
+    fill('slot-home', '');
+    fill('slot-media', '');
+    fill('slot-content', blocked + pageHtml());
+    fill('slot-feedback', '');
+  }
+  fill('slot-toolbar', view === 'intro' ? '' : wrap(BLOCKS.toolbar, BLOCKS.toolbar.render(ctx)));
+
   document.title = `${t('app.name')} · ${t('app.short')}`;
+  mountCompares(document);
   if (state.ui.scrollInvalid) {
     const field = document.querySelector('.field.invalid');
     field?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -58,13 +125,13 @@ async function boot() {
     }
   } catch (error) {
     const blocked = error && error.code === 'blocked';
-    document.getElementById('view').innerHTML = blocked
+    document.getElementById('slot-content').innerHTML = blocked
       ? '<section class="card"><h2>請先關掉這個 App 的其他分頁</h2><p>資料庫正在升級。請關掉其他已開啟的退稅總管分頁，再重新打開。護照資料還在這台手機。</p><p>Please close other tabs of this app, then reopen it. Your saved data is kept.</p></section>'
       : '<section class="card"><h2>無法讀取介面資料</h2><p>Could not load the local config files.</p></section>';
     document.documentElement.dataset.tfcBoot = '1';
     return;
   }
-  if (!location.hash) location.hash = '#/home';
+  if (!location.hash) history.replaceState(null, '', '#/home');
   await redraw();
   document.documentElement.dataset.tfcBoot = '1';
   window.addEventListener('hashchange', () => redraw());

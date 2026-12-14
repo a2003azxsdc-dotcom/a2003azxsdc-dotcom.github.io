@@ -1,0 +1,14 @@
+/* 主動回饋區樣式（只管 .b-fb 裡面） */
+.b-fb { display: grid; gap: 8px; }
+.b-fb__note { position: relative; display: grid; grid-template-columns: 22px 1fr; gap: 10px; border-radius: 16px; padding: 10px 12px; font-size: 13.5px; line-height: 1.5; background: var(--warn-bg); color: #5c3b08; }
+.b-fb__note > svg { width: 20px; height: 20px; margin-top: 1px; }
+.b-fb__note strong { display: block; font-size: 14.5px; padding-right: 54px; }
+.b-fb__note ul { margin: 2px 0 0; padding-left: 16px; }
+.b-fb__note.is-ok { background: var(--ok-bg); color: #14523a; }
+.b-fb__note.is-info { background: var(--info-bg); color: #163f5c; }
+.b-fb__tag { grid-column: 1 / -1; justify-self: start; font-size: 10.5px; font-weight: 700; color: var(--info); background: #d6e8f4; border-radius: 999px; padding: 1px 8px; }
+.b-fb__auto { position: absolute; top: 9px; right: 10px; font-size: 10.5px; font-weight: 700; color: var(--info); background: #d6e8f4; border-radius: 999px; padding: 1px 8px; }
+.b-fb__x { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border: 0; background: transparent; color: inherit; opacity: 0.7; display: grid; place-items: center; padding: 0; }
+.b-fb__x svg { width: 16px; height: 16px; }
+.b-fb__banner { display: grid; gap: 2px; text-decoration: none; background: var(--warn-bg); color: #5c3b08; border-radius: 14px; padding: 10px 12px; font-size: 13.5px; }
+.b-fb__banner.is-bad { background: var(--bad-bg); color: var(--bad); }

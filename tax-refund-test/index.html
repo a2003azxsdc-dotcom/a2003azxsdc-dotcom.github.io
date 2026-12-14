@@ -13,28 +13,52 @@
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon.svg">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/app.css?v=tfc-test-2026-12-08-4">
+  <!-- css:start -->
+  <link rel="stylesheet" href="css/base.css?v=tfc-test-2026-12-15-1">
+  <link rel="stylesheet" href="blocks/_shared/compare.css?v=tfc-test-2026-12-15-1">
+  <link rel="stylesheet" href="blocks/_shared/scenario.css?v=tfc-test-2026-12-15-1">
+  <link rel="stylesheet" href="blocks/content-depart/content-depart.css?v=tfc-test-2026-12-15-1">
+  <link rel="stylesheet" href="blocks/content-japan/content-japan.css?v=tfc-test-2026-12-15-1">
+  <link rel="stylesheet" href="blocks/content-prepare/content-prepare.css?v=tfc-test-2026-12-15-1">
+  <link rel="stylesheet" href="blocks/data-panel/data-panel.css?v=tfc-test-2026-12-15-1">
+  <link rel="stylesheet" href="blocks/feedback/feedback.css?v=tfc-test-2026-12-15-1">
+  <link rel="stylesheet" href="blocks/header/header.css?v=tfc-test-2026-12-15-1">
+  <link rel="stylesheet" href="blocks/home-cta/home-cta.css?v=tfc-test-2026-12-15-1">
+  <link rel="stylesheet" href="blocks/home-hero/home-hero.css?v=tfc-test-2026-12-15-1">
+  <link rel="stylesheet" href="blocks/media/media.css?v=tfc-test-2026-12-15-1">
+  <link rel="stylesheet" href="blocks/tabs/tabs.css?v=tfc-test-2026-12-15-1">
+  <link rel="stylesheet" href="blocks/toolbar/toolbar.css?v=tfc-test-2026-12-15-1">
+  <!-- css:end -->
   <script>
-    window.__TFC_ASSET = 'tfc-test-2026-12-08-4';
+    window.__TFC_ASSET = 'tfc-test-2026-12-15-1';
   </script>
 </head>
 <body>
   <a class="skip" href="#view">Skip</a>
+  <!-- 外框：每個插槽放一個區塊，內容由 js/app.js 依 js/layout.js 填入。 -->
   <div class="shell">
-    <header class="top" id="header"></header>
+    <div class="top-wrap">
+      <header id="slot-header" class="slot"></header>
+      <div id="slot-tabs" class="slot" hidden></div>
+    </div>
     <main id="view" tabindex="-1">
-      <div class="boot">
-        <p>日本退稅管理總管<br>Tax-Free Copilot</p>
+      <div id="slot-home" class="slot" hidden></div>
+      <div id="slot-media" class="slot" hidden></div>
+      <div id="slot-content" class="slot">
+        <div class="boot">
+          <p>日本退稅管理總管<br>Tax-Free Copilot</p>
+        </div>
       </div>
+      <div id="slot-feedback" class="slot" hidden></div>
     </main>
   </div>
-  <nav class="tabbar" id="tabbar"></nav>
+  <div id="slot-toolbar" class="slot" hidden></div>
   <div id="toast" role="status" aria-live="polite" hidden></div>
   <div id="overlay" hidden></div>
   <noscript>
     <p>這個工具需要 JavaScript，資料仍只會留在你的裝置。 This tool needs JavaScript. Data stays on this device.</p>
   </noscript>
-  <script src="js/vendor/jsQR.js?v=tfc-test-2026-12-08-4"></script>
+  <script src="js/vendor/jsQR.js?v=tfc-test-2026-12-15-1"></script>
   <script>
     (function () {
       var root = document.documentElement;
@@ -90,6 +114,6 @@
       }, 7000);
     }());
   </script>
-  <script type="module" src="js/app.js?v=tfc-test-2026-12-08-4"></script>
+  <script type="module" src="js/app.js?v=tfc-test-2026-12-15-1"></script>
 </body>
 </html>

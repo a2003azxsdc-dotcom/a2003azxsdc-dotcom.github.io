@@ -1,14 +1,15 @@
-import { parseTaiwanAddress } from './address.js?v=tfc-test-2026-12-08-4';
-import { redraw } from './bus.js?v=tfc-test-2026-12-08-4';
-import { detectPlatform } from './detect.js?v=tfc-test-2026-12-08-4';
-import { hasRealReceipt, newReceipt, profileGaps, receiptStatus, validateProfile, validateTrip } from './domain.js?v=tfc-test-2026-12-08-4';
-import { t } from './i18n.js?v=tfc-test-2026-12-08-4';
-import { parseMrz } from './mrz.js?v=tfc-test-2026-12-08-4';
-import { readPassportImage } from './ocr.js?v=tfc-test-2026-12-08-4';
-import { state } from './state.js?v=tfc-test-2026-12-08-4';
-import { deleteFile, getFileUrl, getStoreError, getVault, mutateVault, putFile, saveVault } from './store.js?v=tfc-test-2026-12-08-4';
-import { copyText, looksLikeCardNumber, openExternal, todayISO, uid } from './util.js?v=tfc-test-2026-12-08-4';
-import { gapBox, pasteSheet } from './view.js?v=tfc-test-2026-12-08-4';
+import { parseTaiwanAddress } from './address.js?v=tfc-test-2026-12-15-1';
+import { redraw } from './bus.js?v=tfc-test-2026-12-15-1';
+import { detectPlatform } from './detect.js?v=tfc-test-2026-12-15-1';
+import { hasRealReceipt, newReceipt, profileGaps, receiptStatus, validateProfile, validateTrip } from './domain.js?v=tfc-test-2026-12-15-1';
+import { t } from './i18n.js?v=tfc-test-2026-12-15-1';
+import { parseMrz } from './mrz.js?v=tfc-test-2026-12-15-1';
+import { readPassportImage } from './ocr.js?v=tfc-test-2026-12-15-1';
+import { state } from './state.js?v=tfc-test-2026-12-15-1';
+import { deleteFile, getFileUrl, getStoreError, getVault, mutateVault, putFile, saveVault } from './store.js?v=tfc-test-2026-12-15-1';
+import { copyText, looksLikeCardNumber, openExternal, todayISO, uid } from './util.js?v=tfc-test-2026-12-15-1';
+import { gapBox, pasteSheet } from '../pages/_parts.js?v=tfc-test-2026-12-15-1';
+import { blockAction } from './blocks.js?v=tfc-test-2026-12-15-1';
 
 let stream = null;
 let scanTimer = 0;
@@ -35,7 +36,7 @@ export function hideOverlay() {
   document.body.classList.remove('overlay-open');
 }
 
-function showOverlay(html) {
+export function showOverlay(html) {
   const el = document.getElementById('overlay');
   el.innerHTML = html;
   el.hidden = false;
@@ -356,6 +357,8 @@ function slideBy(id, delta) {
 }
 
 async function run(action, el) {
+  const custom = blockAction(action);
+  if (custom) return custom(el);
   if (action === 'toggle-lang') {
     state.ui.langOpen = !state.ui.langOpen;
     await redraw();
@@ -363,7 +366,7 @@ async function run(action, el) {
   }
   if (action === 'set-lang') {
     state.ui.profileDraft = document.getElementById('profile-form') ? readProfileForm() : state.ui.profileDraft;
-    const { setLang } = await import('./i18n.js?v=tfc-test-2026-12-08-4');
+    const { setLang } = await import('./i18n.js?v=tfc-test-2026-12-15-1');
     state.lang = await setLang(el.dataset.lang);
     state.ui.langOpen = false;
     await mutateVault((vault) => {

@@ -1,0 +1,10 @@
+/* 共用零件：首頁情境段落（只管 .c-scn 裡面） */
+.c-scn { padding: 26px 4px 8px; border-top: 1px solid var(--line); }
+.c-scn__kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--seal); letter-spacing: 0.04em; }
+.c-scn__kicker b { display: inline-grid; place-items: center; min-width: 30px; height: 24px; border-radius: 999px; background: var(--seal); color: #fff; font-size: 12px; }
+.c-scn__title { font-family: var(--serif); font-size: 25px; line-height: 1.35; margin: 0 0 6px; color: var(--pine); }
+.c-scn__sub { margin: 0 0 16px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.c-scn__body { margin: 16px 0 10px; font-size: 15px; line-height: 1.7; }
+.c-scn__points { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.c-scn__points li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; font-size: 14px; line-height: 1.5; font-weight: 600; }
+.c-scn__points svg { width: 20px; height: 20px; color: #fff; background: var(--ok); border-radius: 50%; padding: 3px; }

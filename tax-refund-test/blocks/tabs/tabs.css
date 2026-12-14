@@ -1,0 +1,5 @@
+/* 分頁按鈕樣式（只管 .b-tabs 裡面） */
+.b-tabs { display: flex; gap: 4px; margin: 8px 16px 8px; background: var(--paper-deep); border-radius: 16px; padding: 4px; }
+.b-tabs__tab { flex: 1; text-align: center; padding: 9px 4px; border-radius: 13px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none; position: relative; border: 1px solid transparent; }
+.b-tabs__tab[aria-current="page"] { background: var(--card); color: var(--pine); box-shadow: 0 2px 8px rgba(48, 36, 18, 0.1); border-color: var(--line); }
+.b-tabs__tab[aria-current="page"]::after { content: ""; position: absolute; left: 50%; bottom: -1px; transform: translateX(-50%); width: 28px; height: 3px; border-radius: 3px; background: var(--pine); }

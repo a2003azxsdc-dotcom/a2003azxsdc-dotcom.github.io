@@ -1,4 +1,4 @@
-import { addDays, datePart, daysBetween, looksLikeCardNumber, parseLocalDateTime, todayISO, uid } from './util.js?v=tfc-test-2026-12-08-4';
+import { addDays, datePart, daysBetween, looksLikeCardNumber, parseLocalDateTime, todayISO, uid } from './util.js?v=tfc-test-2026-12-15-1';
 
 export function emptyVault() {
   return {
