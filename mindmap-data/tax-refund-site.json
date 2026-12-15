@@ -1,4 +1,4802 @@
-[... earlier output omitted: 4799 lines, 115374 characters dropped from the start ...]
+{
+ "type": "mindmap-studio-map",
+ "name": "退稅總管（測試站）",
+ "root": {
+  "id": "tr0913",
+  "text": "退稅總管（測試站）",
+  "note": "測試站 tfc-test-2026-12-15-4（commit a1ad655）｜只含繁體中文｜產生日 2026-12-15",
+  "collapsed": false,
+  "children": [
+   {
+    "id": "tr0912",
+    "text": "怎麼看這張圖（使用說明，不是網站內容）",
+    "collapsed": false,
+    "children": [
+     {
+      "id": "tr0902",
+      "text": "每一個框就是網站上看得到的一段字。點選框、按兩下（或按 F2）就能改字。",
+      "collapsed": false,
+      "children": []
+     },
+     {
+      "id": "tr0903",
+      "text": "圖示：🔘 按鈕｜🔗 連結｜▾ 點開才看得到的摺疊標題｜✎ 輸入欄位裡的灰色提示字｜🖼 圖片（圖裡面的字改不了）｜🌐 會打開的外部網址｜☰ 下拉選單",
+      "collapsed": false,
+      "children": []
+     },
+     {
+      "id": "tr0904",
+      "text": "〔 〕括起來的是我加的分類名稱，不是網站上的字，改了不會影響網站。",
+      "collapsed": false,
+      "children": []
+     },
+     {
+      "id": "tr0905",
+      "text": "{n}、{name}、{日期} 這種大括號是程式會自動帶入的內容（例如張數、店名、日期），請保留大括號。",
+      "collapsed": false,
+      "children": []
+     },
+     {
+      "id": "tr0906",
+      "text": "↵ 代表換行，請保留。",
+      "collapsed": false,
+      "children": []
+     },
+     {
+      "id": "tr0907",
+      "text": "框下面的灰色小字是「位置標籤」，標出這段字在程式的哪個檔案，不用改。",
+      "collapsed": false,
+      "children": []
+     },
+     {
+      "id": "tr0908",
+      "text": "同一段字如果出現在好幾個地方，其實是同一個設定，改一處就好。",
+      "collapsed": false,
+      "children": []
+     },
+     {
+      "id": "tr0909",
+      "text": "同一張卡片的不同狀態（例如完成前、完成後）會一起列出來。",
+      "collapsed": false,
+      "children": []
+     },
+     {
+      "id": "tr0910",
+      "text": "⚠ 開頭的備註：代表畫面上顯示的是程式代號（缺文字），請在框裡填入你想顯示的文字。",
+      "collapsed": false,
+      "children": []
+     },
+     {
+      "id": "tr0911",
+      "text": "改完請按上方「匯出 JSON（本圖）」，把檔案交給 Grok Bot，才會改到網站。只改在瀏覽器裡，網站不會變。",
+      "collapsed": false,
+      "children": []
+     }
+    ]
+   },
+   {
+    "id": "tr0063",
+    "text": "首頁",
+    "note": "網址：#/intro（第一次打開才出現；之後直接進上次停的分頁）｜檔案：index.html、js/layout.js（段落順序）",
+    "collapsed": false,
+    "children": [
+     {
+      "id": "tr0004",
+      "text": "首頁開頭",
+      "note": "檔案：blocks/home-hero/",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0001",
+        "text": "日本退稅新制・2026/11/1 起",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0002",
+        "text": "出國退稅， ↵ 一個網站幫你顧到底",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0003",
+        "text": "新制上路，最容易卡住的是這三關：平台沒先註冊、收據不知道去哪一家申報、出境不知道先做什麼。往下滑，一關一關看它怎麼幫你。",
+        "collapsed": false,
+        "children": []
+       }
+      ]
+     },
+     {
+      "id": "tr0026",
+      "text": "情境 01：出發前",
+      "note": "檔案：blocks/home-scenario-01/",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0025",
+        "text": "出發前",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0005",
+          "text": "退稅平台有好幾家，你都註冊了嗎？",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0006",
+          "text": "退稅要先有平台帳號。拖到現場才註冊，就卡在第一步。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0007",
+          "text": "🖼 對照圖：「沒有它」那張",
+          "note": "圖檔：media/s01-before.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0008",
+          "text": "🖼 對照圖：「有了它」那張",
+          "note": "圖檔：media/s01-after.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0009",
+          "text": "🔘 沒有它",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0010",
+          "text": "🔘 有了它",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0011",
+          "text": "出發前，先把這四個退稅平台都註冊好",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0012",
+          "text": "🖼 官方 logo：j-taxrefund",
+          "note": "圖檔：media/logos（j-taxrefund）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0013",
+          "text": "J-TaxRefund",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0014",
+          "text": "🖼 官方 logo：jprefund",
+          "note": "圖檔：media/logos（jprefund）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0015",
+          "text": "JPrefund",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0016",
+          "text": "🖼 官方 logo：triplabo",
+          "note": "圖檔：media/logos（triplabo）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0017",
+          "text": "Triplabo",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0018",
+          "text": "🖼 官方 logo：pie-vat",
+          "note": "圖檔：media/logos（pie-vat）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0019",
+          "text": "PIE VAT",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0020",
+          "text": "不用等到了日本才辦。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0021",
+          "text": "日本退稅新制下，每家店配合的退稅平台不一樣，各自要先註冊帳號。退稅總管把官方註冊頁一鍵打開，註冊好就打勾；護照號碼、英文姓名、英文地址存在手機裡，到官網點一下就複製貼上。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0022",
+          "text": "官方註冊頁一鍵打開（目前整理 J-TaxRefund、JPrefund、Triplabo、PIE VAT）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0023",
+          "text": "註冊好就打勾，還差哪家一眼看出",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0024",
+          "text": "個資點一下就複製，不用在現場一格一格打",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tr0038",
+      "text": "情境 02：在日本購物",
+      "note": "檔案：blocks/home-scenario-02/",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0037",
+        "text": "在日本購物",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0027",
+          "text": "收據拿在手上，該去哪一家申報？",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0028",
+          "text": "不同店家用不同退稅平台，光看收據，看不出是哪一家。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0029",
+          "text": "🖼 對照圖：「沒有它」那張",
+          "note": "圖檔：media/s02-before.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0030",
+          "text": "🖼 對照圖：「有了它」那張",
+          "note": "圖檔：media/s02-after.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0031",
+          "text": "🔘 沒有它",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0032",
+          "text": "🔘 有了它",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0033",
+          "text": "用下方「掃描」對準收據上的 QR Code，網站會試著從 QR Code 認出是哪個退稅平台；認得出來的，直接幫你打開那一家，再把手機裡的資料貼上。暫時認不出來的收據會標出來，不會混在一起。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0034",
+          "text": "掃收據上的 QR Code，記下一張收據",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0035",
+          "text": "認得出的平台自動標上，認不出的另外標示",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0036",
+          "text": "直接打開那一家，資料一鍵貼上",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tr0050",
+      "text": "情境 03：出境時",
+      "note": "檔案：blocks/home-scenario-03/",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0049",
+        "text": "出境時",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0039",
+          "text": "到了機場，退稅到底要先做什麼？",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0040",
+          "text": "海關退稅機台、託運行李、退款方式……順序錯了就麻煩。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0041",
+          "text": "🖼 對照圖：「沒有它」那張",
+          "note": "圖檔：media/s03-before.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0042",
+          "text": "🖼 對照圖：「有了它」那張",
+          "note": "圖檔：media/s03-after.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0043",
+          "text": "🔘 沒有它",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0044",
+          "text": "🔘 有了它",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0045",
+          "text": "新制要先在海關的退稅機台掃護照、完成確認，才能託運行李：畫面顯示綠色就完成，紅色要帶商品給海關看。打開離境模式，選好機場，照順序一步步打勾；退款方式也會依你登錄的方式提醒你。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0046",
+          "text": "第一句就提醒：先過海關機台，再託運行李",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0047",
+          "text": "選機場，看退稅機台和 Wi-Fi 手續說明",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0048",
+          "text": "綠色、紅色各有下一步，照著走就好",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tr0062",
+      "text": "〔目前隱藏，不會顯示〕情境 04：懶人攻略",
+      "note": "檔案：blocks/home-scenario-04/　開關在檔案最上面 ENABLED=false；要照查證過的事實改寫、Simon 同意後才打開",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0055",
+        "text": "懶人攻略",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0056",
+        "text": "不想註冊平台，也能退稅嗎？",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0057",
+        "text": "（內容查證中，暫不公開）",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0058",
+        "text": "這一段要等查證完成後再寫。",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0059",
+        "text": "查證中",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0060",
+        "text": "查證中",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0061",
+        "text": "查證中",
+        "collapsed": false,
+        "children": []
+       }
+      ]
+     },
+     {
+      "id": "tr0054",
+      "text": "底部「開始準備」",
+      "note": "檔案：blocks/home-cta/",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0051",
+        "text": "三關都準備好，退稅就不會卡住。",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0052",
+        "text": "🔘 開始準備",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0053",
+        "text": "不用登入，資料只存在這支手機裡",
+        "collapsed": false,
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tr0170",
+    "text": "三個說明分頁（準備出發／人在日本／我要出境）",
+    "note": "檔案：js/layout.js（分頁內容對應哪個區塊）、js/app.js（外框）",
+    "collapsed": false,
+    "children": [
+     {
+      "id": "tr0093",
+      "text": "準備出發",
+      "note": "網址：#/prepare｜畫面由上到下：版頭區 → 三個分頁按鈕 → 圖片區 → 內容區 → 主動回饋區 → 底部工具列（版頭、分頁按鈕、工具列在別處）",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0070",
+        "text": "圖片／影片區",
+        "note": "檔案：blocks/media/（哪個分頁放哪一組，寫在 media.js 最上面的對照表）",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0064",
+          "text": "🖼 對照圖：「沒有它」那張",
+          "note": "圖檔：media/s01-before.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0065",
+          "text": "🖼 對照圖：「有了它」那張",
+          "note": "圖檔：media/s01-after.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0066",
+          "text": "為什麼要先註冊",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0067",
+          "text": "到了退稅才發現帳號還沒註冊",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0068",
+          "text": "出發前把平台註冊好、帳號存進來，到日本就不會卡在第一步。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0069",
+          "text": "🔘 點圖放大",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0091",
+        "text": "內容區：準備出發",
+        "note": "檔案：blocks/content-prepare/",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0071",
+          "text": "出發前，先做好這三件事",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0072",
+          "text": "三件事都在出發前辦好，到了日本買東西和退稅才不會卡關。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0074",
+          "text": "存好護照資料",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0073",
+            "text": "註冊退稅平台和辦手續都會用到護照號碼、英文姓名、英文地址。先把護照資料存進手機（點下方「資料」），名字要和護照一模一樣。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0076",
+          "text": "登記 Visit Japan Web 電子入境",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0075",
+            "text": "入境日本要用。日本海關公布，在成田、羽田、關西、中部、福岡、新千歲、那霸機場，出境退稅也可以用 Visit Japan Web 在手機上辦，但要在海關確認前就先準備好。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0087",
+          "text": "註冊四個退稅平台",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0077",
+            "text": "不同店家配合的退稅平台不一樣。出發前先把這四家都註冊好，不用等到了日本才辦：",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0078",
+            "text": "🖼 官方 logo：j-taxrefund",
+            "note": "圖檔：media/logos（j-taxrefund）",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0079",
+            "text": "J-TaxRefund",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0080",
+            "text": "🖼 官方 logo：jprefund",
+            "note": "圖檔：media/logos（jprefund）",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0081",
+            "text": "JPrefund",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0082",
+            "text": "🖼 官方 logo：triplabo",
+            "note": "圖檔：media/logos（triplabo）",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0083",
+            "text": "Triplabo",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0084",
+            "text": "🖼 官方 logo：pie-vat",
+            "note": "圖檔：media/logos（pie-vat）",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0085",
+            "text": "PIE VAT",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0086",
+            "text": "註冊要用的護照號碼、英文姓名、英文地址，都先存在手機裡。註冊好之後，把帳號存進「資料」。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0090",
+          "text": "行前溫馨提示",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0088",
+            "text": "確認電信海外漫遊收簡訊功能，應付信用卡 3D 驗證。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0089",
+            "text": "即使已有日本網路卡或 eSIM，用 Visit Japan Web 做機場線上海關確認時，仍須切換到海關專用 Wi-Fi。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0800",
+          "text": "〔其他狀態才會出現的文字（這次沒有自動走到的畫面）〕",
+          "note": "這些字在程式裡有，要在特定狀態才會看到（例如出錯、完成某一步之後）。",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0791",
+            "text": "超級懶人包",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0792",
+            "text": "這裡把網站裡現有的圖解說明整理在一起，出發前一次看過。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0793",
+            "text": "註冊退稅平台",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0794",
+            "text": "在日本：拍收據或掃 QR",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0795",
+            "text": "離境：選退款方式",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0796",
+            "text": "機場：海關確認",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0797",
+            "text": "知道了",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0798",
+            "text": "已完成",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0799",
+            "text": "還沒完成",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tr0092",
+        "text": "主動回饋區（依你的資料自動出現；文字在「共用區塊 › 主動回饋區」）",
+        "note": "檔案：blocks/feedback/",
+        "collapsed": false,
+        "children": []
+       }
+      ]
+     },
+     {
+      "id": "tr0119",
+      "text": "人在日本",
+      "note": "網址：#/japan｜畫面由上到下：版頭區 → 三個分頁按鈕 → 圖片區 → 內容區 → 主動回饋區 → 底部工具列（版頭、分頁按鈕、工具列在別處）",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0100",
+        "text": "圖片／影片區",
+        "note": "檔案：blocks/media/（哪個分頁放哪一組，寫在 media.js 最上面的對照表）",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0094",
+          "text": "🖼 對照圖：「沒有它」那張",
+          "note": "圖檔：media/s02-before.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0095",
+          "text": "🖼 對照圖：「有了它」那張",
+          "note": "圖檔：media/s02-after.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0096",
+          "text": "收據該去哪一家",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0097",
+          "text": "掃收據 QR，試著認出是哪一家",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0098",
+          "text": "不同店家用不同退稅平台。掃一下，能認出的會自動標上平台。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0099",
+          "text": "🔘 點圖放大",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0117",
+        "text": "內容區：人在日本",
+        "note": "檔案：blocks/content-japan/",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0102",
+          "text": "在日本購物，要收好這兩樣",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0101",
+            "text": "結帳前後做好這幾件事，退稅才領得到。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0103",
+          "text": "收據",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0104",
+          "text": "每次結帳都留著",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0105",
+          "text": "QR Code",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0106",
+          "text": "印在收據上，登錄退款要用",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0107",
+          "text": "結帳時出示本人護照，付含稅價。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0108",
+          "text": "結帳時，店員會說明退款方式（依店家而定，例如機場領現金、信用卡或轉帳），照他說的登記。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0109",
+          "text": "收好收據，不要弄丟上面的 QR Code。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0110",
+          "text": "用下方「掃描」記下來，網站會試著從 QR Code 認出是哪個退稅平台。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0116",
+          "text": "要注意",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0111",
+            "text": "同一間店、同一天，未稅滿 ¥5,000 才能退（以店家說明為準）。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0112",
+            "text": "食品、化妝品等消耗品，出境前不要吃掉或用掉；已經用掉的，要跟海關人員說明。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0113",
+            "text": "買的東西要自己全部帶出境；一張收據少一件，整張都退不到。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0114",
+            "text": "要在買完 90 天內出境，並完成海關確認。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0115",
+            "text": "日本已取消「另外寄送」的做法，商品要自己帶出境。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0805",
+          "text": "〔其他狀態才會出現的文字（這次沒有自動走到的畫面）〕",
+          "note": "這些字在程式裡有，要在特定狀態才會看到（例如出錯、完成某一步之後）。",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0803",
+            "text": "第一次來：先看這份說明",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0804",
+            "text": "知道了，開始記錄",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tr0118",
+        "text": "主動回饋區（依你的資料自動出現；文字在「共用區塊 › 主動回饋區」）",
+        "note": "檔案：blocks/feedback/",
+        "collapsed": false,
+        "children": []
+       }
+      ]
+     },
+     {
+      "id": "tr0169",
+      "text": "我要出境",
+      "note": "網址：#/depart｜畫面由上到下：版頭區 → 三個分頁按鈕 → 圖片區 → 內容區 → 主動回饋區 → 底部工具列（版頭、分頁按鈕、工具列在別處）",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0126",
+        "text": "圖片／影片區",
+        "note": "檔案：blocks/media/（哪個分頁放哪一組，寫在 media.js 最上面的對照表）",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0120",
+          "text": "🖼 對照圖：「沒有它」那張",
+          "note": "圖檔：media/s03-before.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0121",
+          "text": "🖼 對照圖：「有了它」那張",
+          "note": "圖檔：media/s03-after.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0122",
+          "text": "出境先做什麼",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0123",
+          "text": "先過海關機台，再託運行李",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0124",
+          "text": "照下面的流程一步步走；到了機場，打開離境模式。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0125",
+          "text": "🔘 點圖放大",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0167",
+        "text": "內容區：我要出境",
+        "note": "檔案：blocks/content-depart/",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0127",
+          "text": "出境退稅流程",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0128",
+          "text": "分 3 步，照順序走：先退稅確認，再託運行李。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0134",
+          "text": "先到出發大廳，行李先不要託運",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0129",
+            "text": "到機場後，先到國際線出發大廳，找「Tax Refund」標示的海關退稅機台。身上帶好護照，和這趟買的全部退稅商品。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0130",
+            "text": "🖼 照片（暫用，之後換成自己拍的）",
+            "note": "圖檔：media/depart/depart-lobby.webp.b64",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0131",
+            "text": "例：成田機場第 1 航廈 4 樓，國際線出發入口（暫用照片）",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0132",
+            "text": "🖼 照片（暫用，之後換成自己拍的）",
+            "note": "圖檔：media/depart/taxrefund-sign.webp.b64",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0133",
+            "text": "「Tax Refund」標示（暫用照片）",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0146",
+          "text": "在機台掃護照，看綠色還是紅色",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0135",
+            "text": "把護照放在機台上讀取，幾秒內就會出結果。這一步要帶著全部退稅商品。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0136",
+            "text": "🖼 照片（暫用，之後換成自己拍的）",
+            "note": "圖檔：media/depart/kiosk-area.webp.b64",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0137",
+            "text": "例：成田機場第 1 航廈的退稅機台（暫用照片）",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0138",
+            "text": "🖼 照片（暫用，之後換成自己拍的）",
+            "note": "圖檔：media/depart/result-green.webp.b64",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0139",
+            "text": "綠色：完成並通過（暫用照片）",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0140",
+            "text": "🖼 照片（暫用，之後換成自己拍的）",
+            "note": "圖檔：media/depart/result-red.webp.b64",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0141",
+            "text": "紅色：請帶商品去海關檢查（暫用照片）",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0142",
+            "text": "綠色：完成",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0143",
+            "text": "不用檢查，這一步就完成了。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0144",
+            "text": "紅色：人工檢查",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0145",
+            "text": "到出發大廳的海關檢查處，把全部退稅商品給海關人員看，查完才算完成。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0148",
+          "text": "完成後，才託運行李、過安檢出境",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0147",
+            "text": "綠色就完成；紅色要檢查完才算完成。行李一旦託運，就不能拿回來檢查；過了出境審查，也不能回頭辦退稅。所以一定要先做第 2 步。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0153",
+          "text": "退款怎麼拿？（這不是機場要做的步驟）",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0149",
+            "text": "海關確認完成後，由店家用你購物時登記的方式退款，例如現金、信用卡或轉帳。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0150",
+            "text": "想在機場領現金的話，要看店家：只有部分店家、部分機場可以，而且只付日圓。時間和方式請以店家說明為準。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0151",
+            "text": "🖼 照片（暫用，之後換成自己拍的）",
+            "note": "圖檔：media/depart/cash-refund-sign.webp.b64",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0152",
+            "text": "例：成田機場第 1 航廈的現金退款標示（只付日圓，暫用照片）",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0157",
+          "text": "也可以用 Visit Japan Web 在手機上辦",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0154",
+            "text": "成田、羽田、關西、中部、福岡、新千歲、那霸機場，可以在國際線出發大廳（安檢之前）連上海關專用 Wi-Fi，用 Visit Japan Web 辦理。要先把 Visit Japan Web 準備好；辦不成就改用機台。即使已有日本網路卡或 eSIM，也要切到海關專用 Wi-Fi。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0155",
+            "text": "🖼 照片（暫用，之後換成自己拍的）",
+            "note": "圖檔：media/depart/vjw-wifi.webp.b64",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0156",
+            "text": "手機要連到海關專用 Wi-Fi（暫用照片）",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0165",
+          "text": "要注意",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0158",
+            "text": "同一張收據的商品要全部帶著，少一件整張不能退。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0159",
+            "text": "消耗品不能提前拆用；已經用掉的，不要用機台，直接跟海關人員說明。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0160",
+            "text": "手續和紅色檢查都要在登機手續前完成，請提早到機場。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0161",
+            "text": "要在買完 90 天內出境。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0162",
+            "text": "商品要自己帶出境，不能事先寄回國。海關確認過的商品如果沒帶出境，會被補收稅金，也可能受罰。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0163",
+            "text": "搭國內線轉國際線時，要在最後離開日本的機場辦。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0164",
+            "text": "單價（未稅）100 萬日圓以上的商品，海關可能要看鑑定書或保證書，先準備好。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0166",
+          "text": "資料來源：日本觀光廳「旅客專用頁面」與常見問題、日本海關「外國旅客免稅制度」說明、中部國際機場退稅說明（2026 年 11 月新制）。照片為成田機場第 1 航廈，只是暫時排版用，之後換成自己拍的。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0168",
+        "text": "主動回饋區（依你的資料自動出現；文字在「共用區塊 › 主動回饋區」）",
+        "note": "檔案：blocks/feedback/",
+        "collapsed": false,
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tr0175",
+    "text": "底部工具列",
+    "note": "檔案：blocks/toolbar/｜網址：每個分頁和子頁都有（首頁介紹沒有）",
+    "collapsed": false,
+    "children": [
+     {
+      "id": "tr0171",
+      "text": "🔘 資料",
+      "collapsed": false,
+      "children": []
+     },
+     {
+      "id": "tr0172",
+      "text": "🔘 掃描",
+      "collapsed": false,
+      "children": []
+     },
+     {
+      "id": "tr0173",
+      "text": "🔘 離境當天",
+      "collapsed": false,
+      "children": []
+     },
+     {
+      "id": "tr0174",
+      "text": "🔘 整理完收據後開放",
+      "collapsed": false,
+      "children": []
+     },
+     {
+      "id": "tr0739",
+      "text": "〔其他狀態才會出現的文字（這次沒有自動走到的畫面）〕",
+      "note": "這些字在程式裡有，要在特定狀態才會看到（例如出錯、完成某一步之後）。",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0738",
+        "text": "工具",
+        "collapsed": false,
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tr0310",
+    "text": "資料面板",
+    "note": "檔案：blocks/data-panel/｜按底部工具列「資料」從下方升起",
+    "collapsed": false,
+    "children": [
+     {
+      "id": "tr0309",
+      "text": "資料",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0176",
+        "text": "🔘 關閉",
+        "note": "圖示按鈕（畫面上只看到圖示；這段字是替代文字）",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0177",
+        "text": "護照、Visit Japan Web 和四個退稅平台的帳號密碼都存在這裡。已完成的項目點一下，就能看當初登記了什麼。",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0190",
+        "text": "護照資料",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0178",
+          "text": "未完成",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0179",
+          "text": "還沒存護照資料。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0180",
+          "text": "🔗 去填寫護照資料",
+          "note": "前往：護照資料頁（#/profile）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0181",
+          "text": "已完成",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0189",
+          "text": "▾ 已完成・點開看",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0182",
+            "text": "英文姓名",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0183",
+            "text": "護照號碼",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0184",
+            "text": "國籍",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0185",
+            "text": "有效期限",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0186",
+            "text": "退稅 Email",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0187",
+            "text": "英文地址",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0188",
+            "text": "🔗 修改護照資料",
+            "note": "前往：護照資料頁（#/profile）",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tr0215",
+        "text": "Visit Japan Web",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0191",
+          "text": "🖼 官方 logo：vjw",
+          "note": "圖檔：media/logos（vjw）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0192",
+          "text": "未完成",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0193",
+          "text": "入境日本要用。日本海關公布：在成田、羽田、關西、中部、福岡、新千歲、那霸機場，出境退稅也可以用它在手機上辦。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0194",
+          "text": "🔘 去登記",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0195",
+            "text": "🌐 網址：https://services.digital.go.jp/visit-japan-web",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0196",
+          "text": "🔘 我登記好了",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0201",
+          "text": "▾ 把 Visit Japan Web 帳號密碼存進來",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0197",
+            "text": "帳號（ID 或 Email）",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0198",
+            "text": "密碼",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0199",
+            "text": "備註",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0200",
+            "text": "🔘 儲存",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0202",
+          "text": "已完成",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0214",
+          "text": "▾ 已登記",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0203",
+            "text": "▾ 已完成・點開看",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0204",
+            "text": "還沒存帳號密碼。可以在下面「修改帳號密碼」存進來。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0205",
+            "text": "入境日本要用。日本海關公布：在成田、羽田、關西、中部、福岡、新千歲、那霸機場，出境退稅也可以用它在手機上辦。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0206",
+            "text": "🔘 打開官網",
+            "collapsed": true,
+            "children": [
+             {
+              "id": "tr0207",
+              "text": "🌐 網址：https://services.digital.go.jp/visit-japan-web",
+              "collapsed": false,
+              "children": []
+             }
+            ]
+           },
+           {
+            "id": "tr0208",
+            "text": "🔘 改成還沒登記",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0213",
+            "text": "▾ 修改帳號密碼",
+            "collapsed": true,
+            "children": [
+             {
+              "id": "tr0209",
+              "text": "帳號（ID 或 Email）",
+              "collapsed": false,
+              "children": []
+             },
+             {
+              "id": "tr0210",
+              "text": "密碼",
+              "collapsed": false,
+              "children": []
+             },
+             {
+              "id": "tr0211",
+              "text": "備註",
+              "collapsed": false,
+              "children": []
+             },
+             {
+              "id": "tr0212",
+              "text": "🔘 儲存",
+              "collapsed": false,
+              "children": []
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tr0295",
+        "text": "退稅平台帳號",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0216",
+          "text": "{n} / {total} 已註冊",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0217",
+          "text": "🖼 官方 logo：j-taxrefund",
+          "note": "圖檔：media/logos（j-taxrefund）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0218",
+          "text": "J-TaxRefund",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0219",
+          "text": "🔘 去註冊",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0220",
+            "text": "🌐 網址：https://j-taxrefund.com/welcome",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0225",
+          "text": "▾ 註冊好了？把帳號密碼存進來",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0221",
+            "text": "帳號（ID 或 Email）",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0222",
+            "text": "密碼",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0223",
+            "text": "備註",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0224",
+            "text": "🔘 儲存",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0226",
+          "text": "🖼 官方 logo：jprefund",
+          "note": "圖檔：media/logos（jprefund）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0227",
+          "text": "JPrefund",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0228",
+          "text": "🔘 去註冊",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0229",
+            "text": "🌐 網址：https://jprefund.com/",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0234",
+          "text": "▾ 註冊好了？把帳號密碼存進來",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0230",
+            "text": "帳號（ID 或 Email）",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0231",
+            "text": "密碼",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0232",
+            "text": "備註",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0233",
+            "text": "🔘 儲存",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0235",
+          "text": "🖼 官方 logo：triplabo",
+          "note": "圖檔：media/logos（triplabo）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0236",
+          "text": "Triplabo",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0237",
+          "text": "🔘 去註冊",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0238",
+            "text": "🌐 網址：https://taxfree.triplabo.com/login",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0239",
+          "text": "「去註冊」會打開 Triplabo 旅客退稅服務的登入頁，用 Google 或 Email 登入就能開帳號。結帳時店家會給一張附 QR Code 的退稅通知單，要拍照留著。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0244",
+          "text": "▾ 註冊好了？把帳號密碼存進來",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0240",
+            "text": "帳號（ID 或 Email）",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0241",
+            "text": "密碼",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0242",
+            "text": "備註",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0243",
+            "text": "🔘 儲存",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0245",
+          "text": "🖼 官方 logo：pie-vat",
+          "note": "圖檔：media/logos（pie-vat）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0246",
+          "text": "PIE VAT",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0247",
+          "text": "🔘 去註冊",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0248",
+            "text": "🌐 網址：https://pievat.com/tourists/japan/individual",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0253",
+          "text": "▾ 註冊好了？把帳號密碼存進來",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0249",
+            "text": "帳號（ID 或 Email）",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0250",
+            "text": "密碼",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0251",
+            "text": "備註",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0252",
+            "text": "🔘 儲存",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0263",
+          "text": "▾ J-TaxRefund",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0254",
+            "text": "▾ 已完成・點開看",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0255",
+            "text": "帳號（ID 或 Email）",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0256",
+            "text": "🔘 打開官網",
+            "collapsed": true,
+            "children": [
+             {
+              "id": "tr0257",
+              "text": "🌐 網址：https://j-taxrefund.com/welcome",
+              "collapsed": false,
+              "children": []
+             }
+            ]
+           },
+           {
+            "id": "tr0262",
+            "text": "▾ 修改帳號密碼",
+            "collapsed": true,
+            "children": [
+             {
+              "id": "tr0258",
+              "text": "帳號（ID 或 Email）",
+              "collapsed": false,
+              "children": []
+             },
+             {
+              "id": "tr0259",
+              "text": "密碼",
+              "collapsed": false,
+              "children": []
+             },
+             {
+              "id": "tr0260",
+              "text": "備註",
+              "collapsed": false,
+              "children": []
+             },
+             {
+              "id": "tr0261",
+              "text": "🔘 儲存",
+              "collapsed": false,
+              "children": []
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "tr0273",
+          "text": "▾ JPrefund",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0264",
+            "text": "▾ 已完成・點開看",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0265",
+            "text": "帳號（ID 或 Email）",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0266",
+            "text": "🔘 打開官網",
+            "collapsed": true,
+            "children": [
+             {
+              "id": "tr0267",
+              "text": "🌐 網址：https://jprefund.com/",
+              "collapsed": false,
+              "children": []
+             }
+            ]
+           },
+           {
+            "id": "tr0272",
+            "text": "▾ 修改帳號密碼",
+            "collapsed": true,
+            "children": [
+             {
+              "id": "tr0268",
+              "text": "帳號（ID 或 Email）",
+              "collapsed": false,
+              "children": []
+             },
+             {
+              "id": "tr0269",
+              "text": "密碼",
+              "collapsed": false,
+              "children": []
+             },
+             {
+              "id": "tr0270",
+              "text": "備註",
+              "collapsed": false,
+              "children": []
+             },
+             {
+              "id": "tr0271",
+              "text": "🔘 儲存",
+              "collapsed": false,
+              "children": []
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "tr0284",
+          "text": "▾ Triplabo",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0274",
+            "text": "▾ 已完成・點開看",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0275",
+            "text": "帳號（ID 或 Email）",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0276",
+            "text": "「去註冊」會打開 Triplabo 旅客退稅服務的登入頁，用 Google 或 Email 登入就能開帳號。結帳時店家會給一張附 QR Code 的退稅通知單，要拍照留著。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0277",
+            "text": "🔘 打開官網",
+            "collapsed": true,
+            "children": [
+             {
+              "id": "tr0278",
+              "text": "🌐 網址：https://taxfree.triplabo.com/login",
+              "collapsed": false,
+              "children": []
+             }
+            ]
+           },
+           {
+            "id": "tr0283",
+            "text": "▾ 修改帳號密碼",
+            "collapsed": true,
+            "children": [
+             {
+              "id": "tr0279",
+              "text": "帳號（ID 或 Email）",
+              "collapsed": false,
+              "children": []
+             },
+             {
+              "id": "tr0280",
+              "text": "密碼",
+              "collapsed": false,
+              "children": []
+             },
+             {
+              "id": "tr0281",
+              "text": "備註",
+              "collapsed": false,
+              "children": []
+             },
+             {
+              "id": "tr0282",
+              "text": "🔘 儲存",
+              "collapsed": false,
+              "children": []
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "tr0294",
+          "text": "▾ PIE VAT",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0285",
+            "text": "▾ 已完成・點開看",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0286",
+            "text": "帳號（ID 或 Email）",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0287",
+            "text": "🔘 打開官網",
+            "collapsed": true,
+            "children": [
+             {
+              "id": "tr0288",
+              "text": "🌐 網址：https://pievat.com/tourists/japan/individual",
+              "collapsed": false,
+              "children": []
+             }
+            ]
+           },
+           {
+            "id": "tr0293",
+            "text": "▾ 修改帳號密碼",
+            "collapsed": true,
+            "children": [
+             {
+              "id": "tr0289",
+              "text": "帳號（ID 或 Email）",
+              "collapsed": false,
+              "children": []
+             },
+             {
+              "id": "tr0290",
+              "text": "密碼",
+              "collapsed": false,
+              "children": []
+             },
+             {
+              "id": "tr0291",
+              "text": "備註",
+              "collapsed": false,
+              "children": []
+             },
+             {
+              "id": "tr0292",
+              "text": "🔘 儲存",
+              "collapsed": false,
+              "children": []
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tr0303",
+        "text": "退款方式（備忘）",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0296",
+          "text": "信用卡",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0297",
+          "text": "現金",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0298",
+          "text": "電子錢包",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0299",
+          "text": "退款方式是在店裡結帳時登記的。在這裡記下你登記了哪一種，出境前比較好確認。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0300",
+          "text": "🔘 現金",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0301",
+          "text": "🔘 信用卡",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0302",
+          "text": "🔘 電子錢包",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0307",
+        "text": "備份在這台手機",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0304",
+          "text": "匯出的檔案含護照資料，只存在你選的位置，不會上傳。換瀏覽器或重新加入主畫面時，再用匯入把同一份資料帶回來。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0305",
+          "text": "🔘 匯出備份",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0306",
+          "text": "🔘 匯入備份",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0308",
+        "text": "資料只存在這支手機裡，不會上傳。密碼會直接顯示，借別人看手機時請留意。",
+        "collapsed": false,
+        "children": []
+       }
+      ]
+     },
+     {
+      "id": "tr0742",
+      "text": "〔其他狀態才會出現的文字（這次沒有自動走到的畫面）〕",
+      "note": "這些字在程式裡有，要在特定狀態才會看到（例如出錯、完成某一步之後）。",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0740",
+        "text": "已存好",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0741",
+        "text": "不要把信用卡號或銀行帳號寫進來。這個工具不收卡號。",
+        "collapsed": false,
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tr0737",
+    "text": "子頁",
+    "note": "從按鈕或清單點進去的功能頁；網址對應表在 pages/pages.js",
+    "collapsed": false,
+    "children": [
+     {
+      "id": "tr0371",
+      "text": "護照資料",
+      "note": "檔案：pages/profile.js｜網址：#/profile｜入口：資料面板的「去填寫／修改護照資料」。",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0327",
+        "text": "護照與聯絡資料",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0311",
+          "text": "完成個人資料",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0312",
+          "text": "一次填完，按一次儲存。資料以這台裝置裡的金鑰加密，你不用設密碼，也看不到那把金鑰。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0313",
+          "text": "🔗 看圖文步驟",
+          "note": "前往：教學說明頁（#/learn/passport）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0314",
+          "text": "🔘 拍攝護照資料頁",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0318",
+          "text": "▾ 讀不到時，改貼機器可讀區",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0315",
+            "text": "兩行 MRZ",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0316",
+            "text": "✎ 欄位提示：P<...",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0317",
+            "text": "🔘 解析並填入",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0319",
+          "text": "存在這台手機的資料",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0320",
+          "text": "英文姓名",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0321",
+          "text": "護照號碼",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0322",
+          "text": "Email",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0323",
+          "text": "英文地址",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0324",
+          "text": "🔘 修改",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0325",
+          "text": "🔗 去登記退稅平台",
+          "note": "前往：平台帳號頁（#/accounts）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0326",
+          "text": "個人資料都齊了。這些會留在這台手機，之後可以貼到退稅平台。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0344",
+        "text": "護照",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0328",
+          "text": "英文姓",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0329",
+          "text": "✎ 欄位提示：CHEN",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0330",
+          "text": "英文姓名請用大寫字母。連字號可以留，其他符號不行。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0331",
+          "text": "英文名",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0332",
+          "text": "✎ 欄位提示：MEI LING",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0333",
+          "text": "英文姓名請用大寫字母。連字號可以留，其他符號不行。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0334",
+          "text": "護照號碼",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0335",
+          "text": "護照號碼需為 6 到 9 碼英數。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0336",
+          "text": "國籍（三碼）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0337",
+          "text": "✎ 欄位提示：TWN",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0338",
+          "text": "台灣護照通常是 TWN。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0339",
+          "text": "請填三碼國籍，例如 TWN。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0340",
+          "text": "出生日期",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0341",
+          "text": "效期",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0342",
+          "text": "性別",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0343",
+          "text": "✎ 欄位提示：F",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0348",
+        "text": "退稅用的 Email",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0345",
+          "text": "Email",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0346",
+          "text": "✎ 欄位提示：you@example.com",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0347",
+          "text": "Email 格式不對。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0356",
+        "text": "地址",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0349",
+          "text": "只填一整行台灣中文地址。程式會在這台手機上轉成中華郵政的英文寫法：路名漢語拼音，段、巷、弄、號、樓，區名與縣市用官方英文，順序反過來。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0350",
+          "text": "中文地址",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0351",
+          "text": "✎ 欄位提示：110臺北市大安區信義路五段7號",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0352",
+          "text": "🔘 轉成英文地址",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0353",
+          "text": "英文地址",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0354",
+          "text": "轉換結果可以改。退稅網站要的是你核對過的英文。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0355",
+          "text": "英文地址還空著，或裡面還有中日韓文字。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0357",
+        "text": "還沒填的個人資料",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0358",
+        "text": "英文姓",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0359",
+        "text": "英文名",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0360",
+        "text": "護照號碼",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0361",
+        "text": "國籍",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0362",
+        "text": "護照效期",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0363",
+        "text": "Email",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0364",
+        "text": "英文地址",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0365",
+        "text": "個人資料都齊了。這些會留在這台手機，之後可以貼到退稅平台。",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0366",
+        "text": "🔘 儲存到這台手機",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0370",
+        "text": "備份在這台手機",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0367",
+          "text": "匯出的檔案含護照資料，只存在你選的位置，不會上傳。換瀏覽器或重新加入主畫面時，再用匯入把同一份資料帶回來。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0368",
+          "text": "🔘 匯出備份",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0369",
+          "text": "🔘 匯入備份",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0852",
+        "text": "〔其他狀態才會出現的文字（這次沒有自動走到的畫面）〕",
+        "note": "這些字在程式裡有，要在特定狀態才會看到（例如出錯、完成某一步之後）。",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0841",
+          "text": "這張照片裡沒有讀出護照號碼。請重拍，或貼上 MRZ。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0842",
+          "text": "正在載入辨識引擎（第一次需要網路）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0843",
+          "text": "辨識引擎載入失敗。請連上網再試，或貼上 MRZ。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0844",
+          "text": "已填入，請核對後再儲存。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0845",
+          "text": "正在讀護照下方兩行",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0846",
+          "text": "讀到了，但檢查碼沒全過。請對著護照改。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0847",
+          "text": "正在準備辨識",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0848",
+          "text": "英文地址",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0849",
+          "text": "Email",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0850",
+          "text": "英文姓名",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0851",
+          "text": "護照號碼",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tr0433",
+      "text": "平台帳號",
+      "note": "檔案：pages/accounts.js｜網址：#/accounts（也可用 #/guide/平台名稱 打開同一頁）｜入口：護照資料頁儲存後的下一步按鈕、「待綁定」的收據點進去（#/guide/平台）。資料面板已經沒有連到這一頁的按鈕。",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0374",
+        "text": "退稅平台預先註冊",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0372",
+          "text": "完成個人資料",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0373",
+          "text": "出發前先到官方網站建帳號。登入 ID 和備註存在這台手機。官方用 ID 登入，沒有 Email 登入；每次登入會寄一組 Email 驗證碼。密碼可以不填。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0389",
+        "text": "J-TaxRefund",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0375",
+          "text": "純網頁",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0376",
+          "text": "J&J Tax Free 的旅客網站。本次查到首頁標題就是 J-TaxRefund。詳細註冊步驟官方頁是動態畫面，沒逐字核對的地方會標待確認。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0377",
+          "text": "Don Quijote",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0378",
+          "text": "BIC CAMERA",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0379",
+          "text": "已確認：用登入 ID 登入，沒有 Email 登入。每次登入會寄一組 Email 驗證碼。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0380",
+          "text": "🔗 註冊步驟",
+          "note": "前往：教學說明頁（#/learn/register）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0381",
+          "text": "🔘 打開官方網站",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0382",
+            "text": "🌐 網址：https://j-taxrefund.com/welcome",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0383",
+          "text": "登入 ID",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0384",
+          "text": "✎ 欄位提示：ID",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0385",
+          "text": "備註",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0386",
+          "text": "密碼（可不填）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0387",
+          "text": "✎ 欄位提示：留在這台手機，方便之後貼上",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0388",
+          "text": "🔘 記下這個帳號",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0404",
+        "text": "JPrefund",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0390",
+          "text": "純網頁",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0391",
+          "text": "網站 jprefund.com 本次有回應，標題是 JPrefund。註冊要填哪些欄，靜態頁看不出來，引導裡多出來的欄位都標成待確認。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0392",
+          "text": "Matsumoto Kiyoshi",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0393",
+          "text": "department store",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0394",
+          "text": "痛點預告：可能要拍攝護照做 eKYC。由你本人在官方網站拍，這個工具不收那張照片。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0395",
+          "text": "🔗 註冊步驟",
+          "note": "前往：教學說明頁（#/learn/register）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0396",
+          "text": "🔘 打開官方網站",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0397",
+            "text": "🌐 網址：https://jprefund.com/",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0398",
+          "text": "登入 ID",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0399",
+          "text": "✎ 欄位提示：ID",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0400",
+          "text": "備註",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0401",
+          "text": "密碼（可不填）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0402",
+          "text": "✎ 欄位提示：留在這台手機，方便之後貼上",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0403",
+          "text": "🔘 記下這個帳號",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0417",
+        "text": "Triplabo",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0405",
+          "text": "純網頁",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0406",
+          "text": "「去註冊」會打開 Triplabo 旅客退稅服務的登入頁，用 Google 或 Email 登入就能開帳號。結帳時店家會給一張附 QR Code 的退稅通知單，要拍照留著。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0407",
+          "text": "註冊步驟請以官方頁面顯示的為準。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0408",
+          "text": "🔗 註冊步驟",
+          "note": "前往：教學說明頁（#/learn/register）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0409",
+          "text": "🔘 打開官方網站",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0410",
+            "text": "🌐 網址：https://taxfree.triplabo.com/login",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0411",
+          "text": "登入 ID",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0412",
+          "text": "✎ 欄位提示：ID",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0413",
+          "text": "備註",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0414",
+          "text": "密碼（可不填）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0415",
+          "text": "✎ 欄位提示：留在這台手機，方便之後貼上",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0416",
+          "text": "🔘 記下這個帳號",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0432",
+        "text": "PIE VAT",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0418",
+          "text": "獨立 App",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0419",
+          "text": "PIE VAT 官方旅客頁寫明要下載 App，用店家 QR 或 6 位數字完成申請。App Store 與 Google Play 連結來自該頁。服務費頁面寫成 “1.5%~”，上限沒寫清楚，以 App 內顯示為準。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0420",
+          "text": "AEON",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0421",
+          "text": "shopping mall",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0422",
+          "text": "痛點預告：要另外開 App。網頁看不見是否已安裝。店家 QR 或 6 位數字都可能出現，6 位數字規則標為待確認。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0423",
+          "text": "🔗 註冊步驟",
+          "note": "前往：教學說明頁（#/learn/register）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0424",
+          "text": "🔘 打開官方網站",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0425",
+            "text": "🌐 網址：https://pievat.com/tourists/japan/individual",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0426",
+          "text": "登入 ID",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0427",
+          "text": "✎ 欄位提示：ID",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0428",
+          "text": "備註",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0429",
+          "text": "密碼（可不填）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0430",
+          "text": "✎ 欄位提示：留在這台手機，方便之後貼上",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0431",
+          "text": "🔘 記下這個帳號",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0856",
+        "text": "〔其他狀態才會出現的文字（這次沒有自動走到的畫面）〕",
+        "note": "這些字在程式裡有，要在特定狀態才會看到（例如出錯、完成某一步之後）。",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0853",
+          "text": "網頁／櫃檯",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0854",
+          "text": "QR 對不上這四家。把網址留下，自己指定平台，不要把護照貼到沒把握的網站。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0855",
+          "text": "掃到規則外的網址時，收據仍留下，並可把網址存在這台裝置。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tr0464",
+      "text": "掃描收據",
+      "note": "檔案：pages/scan.js｜網址：#/scan｜入口：底部工具列「掃描」。",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0460",
+        "text": "掃描",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0434",
+          "text": "日本掃描收據存檔",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0435",
+          "text": "先把收據拍下來存檔。平台對應要等第一張真實收據存好才打開。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0436",
+          "text": "已經有收據。之後的掃描可以選擇是哪一個退稅平台。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0437",
+          "text": "🔗 看怎麼掃",
+          "note": "前往：教學說明頁（#/learn/scan）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0438",
+          "text": "鏡頭還沒開。也可以用下面的範例 QR 測整條流程。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0439",
+          "text": "🔘 開啟鏡頭",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0440",
+          "text": "🔘 關閉鏡頭",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0441",
+          "text": "🔘 從相簿",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0442",
+          "text": "店名",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0443",
+          "text": "購買日",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0444",
+          "text": "未稅合計（日圓）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0445",
+          "text": "類別",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0449",
+          "text": "☰ 下拉選單（選項如下）",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0446",
+            "text": "一般商品",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0447",
+            "text": "食品",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0448",
+            "text": "其他",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0450",
+          "text": "平台選項會在第一張收據存檔後出現。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0451",
+          "text": "退稅平台",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0457",
+          "text": "☰ 下拉選單（選項如下）",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0452",
+            "text": "先不指定",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0453",
+            "text": "J-TaxRefund",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0454",
+            "text": "JPrefund",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0455",
+            "text": "Triplabo",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0456",
+            "text": "PIE VAT",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0458",
+          "text": "🔘 把這張收據存檔",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0459",
+          "text": "同一人同一天、未稅合計 5,000 日圓以上才符合免稅門檻。這裡的金額是你自己填的，退稅成數是估計。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0463",
+        "text": "已掃描收據（{n} 張）",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0461",
+          "text": "還沒有收據。掃描或手動記下第一張後，會列在這裡。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0462",
+          "text": "🔗 看全部收據",
+          "note": "前往：收據清單頁（#/receipts）",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0870",
+        "text": "〔其他狀態才會出現的文字（這次沒有自動走到的畫面）〕",
+        "note": "這些字在程式裡有，要在特定狀態才會看到（例如出錯、完成某一步之後）。",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0867",
+          "text": "沒有鏡頭權限。可以改用相簿或範例 QR。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0868",
+          "text": "鏡頭開不起來。請改用相簿。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0869",
+          "text": "這台瀏覽器沒有鏡頭 API。請用相簿或範例 QR。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tr0482",
+      "text": "收據清單",
+      "note": "檔案：pages/receipts.js｜網址：#/receipts｜入口：掃描頁最下面「看全部收據」、主動回饋區的提醒。",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0475",
+        "text": "收據保險箱",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0465",
+          "text": "日本掃描收據存檔",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0466",
+          "text": "累積免稅筆數",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0467",
+          "text": "預估退稅總額",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0468",
+          "text": "未稅合計",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0469",
+          "text": "未稅合計要達到 5,000 日圓。一件沒帶，整張購買紀錄都不能退。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0470",
+          "text": "🔘 全部",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0471",
+          "text": "🔘 待綁定",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0472",
+          "text": "🔘 待海關確認",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0473",
+          "text": "🔘 等待入帳",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0474",
+          "text": "🔘 已入帳",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0476",
+        "text": "還沒有收據。",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0477",
+        "text": "🔗 一般商品",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0478",
+        "text": "🔗 待海關",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0479",
+        "text": "🔗 未稅日圓",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0480",
+        "text": "🔗 本張收據商品不可在日本境內拆封或食用，少 1 件即整筆作廢。",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0481",
+        "text": "🔗 待設定",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0866",
+        "text": "〔其他狀態才會出現的文字（這次沒有自動走到的畫面）〕",
+        "note": "這些字在程式裡有，要在特定狀態才會看到（例如出錯、完成某一步之後）。",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0857",
+          "text": "未稅合計還不到 5,000 日圓。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0858",
+          "text": "待海關",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0859",
+          "text": "已完成",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0860",
+          "text": "已逾 90 日",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0861",
+          "text": "待設定",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0862",
+          "text": "未完成",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0863",
+          "text": "已入帳",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0864",
+          "text": "已入帳",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0865",
+          "text": "已作廢",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tr0504",
+      "text": "單張收據",
+      "note": "檔案：pages/receipt.js｜網址：#/receipt/收據編號｜入口：掃描頁的已掃描收據清單、收據清單點一張。",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0483",
+        "text": "找不到這一頁",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0484",
+        "text": "🔗 返回",
+        "note": "前往：收據清單頁（#/receipts）",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0503",
+        "text": "〔內容區塊〕",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0485",
+          "text": "店名",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0486",
+          "text": "購買日",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0487",
+          "text": "未稅合計（日圓）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0488",
+          "text": "類別",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0492",
+          "text": "☰ 下拉選單（選項如下）",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0489",
+            "text": "一般商品",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0490",
+            "text": "食品",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0491",
+            "text": "其他",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0493",
+          "text": "本張收據商品不可在日本境內拆封或食用，少 1 件即整筆作廢。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0494",
+          "text": "🔘 打開 {name} 並貼上資料",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0495",
+            "text": "🌐 網址：https://pievat.com/tourists/japan/individual",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0496",
+          "text": "已放進行李",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0497",
+          "text": "品項",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0498",
+          "text": "品項",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0499",
+          "text": "🔘 再加一件",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0500",
+          "text": "🔘 拍商品照片",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0501",
+          "text": "🔘 儲存",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0502",
+          "text": "🔘 整張作廢",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tr0564",
+      "text": "離境當天",
+      "note": "檔案：pages/airport.js｜網址：#/airport｜入口：底部工具列「離境當天」（還沒有收據時鎖住）。",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0507",
+        "text": "離境當天模式",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0505",
+          "text": "🔗 返回",
+          "note": "前往：我要出境分頁（#/depart）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0506",
+          "text": "到了機場、託運行李之前打開這一頁。看完要回「我要出境」的說明，按上面的「返回」。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0509",
+        "text": "切勿先託運行李！",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0508",
+          "text": "請帶著全部免稅商品先完成海關確認，再至航空公司櫃檯報到。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0511",
+        "text": "Completed",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0510",
+          "text": "airport.doneLead",
+          "note": "⚠ 畫面上顯示的是程式代號，還沒有對應的文字。請在這裡填入你想顯示的文字。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0513",
+        "text": "Not Completed",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0512",
+          "text": "airport.redLead",
+          "note": "⚠ 畫面上顯示的是程式代號，還沒有對應的文字。請在這裡填入你想顯示的文字。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0521",
+        "text": "airport.inspect",
+        "note": "⚠ 畫面上顯示的是程式代號，還沒有對應的文字。請在這裡填入你想顯示的文字。",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0515",
+          "text": "〔內容區塊〕",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0514",
+            "text": "airport.noPhoto",
+            "note": "⚠ 畫面上顯示的是程式代號，還沒有對應的文字。請在這裡填入你想顯示的文字。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0517",
+          "text": "〔內容區塊〕",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0516",
+            "text": "airport.noPhoto",
+            "note": "⚠ 畫面上顯示的是程式代號，還沒有對應的文字。請在這裡填入你想顯示的文字。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0519",
+          "text": "〔內容區塊〕",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0518",
+            "text": "airport.noPhoto",
+            "note": "⚠ 畫面上顯示的是程式代號，還沒有對應的文字。請在這裡填入你想顯示的文字。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0520",
+          "text": "🔘 已通過人工查驗",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0543",
+        "text": "〔內容區塊〕",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0522",
+          "text": "離境機場",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0540",
+          "text": "☰ 下拉選單（選項如下）",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0523",
+            "text": "成田國際機場",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0524",
+            "text": "東京羽田機場",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0525",
+            "text": "關西國際機場",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0526",
+            "text": "中部國際機場",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0527",
+            "text": "新千歲機場",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0528",
+            "text": "福岡機場",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0529",
+            "text": "那霸機場",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0530",
+            "text": "仙台機場",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0531",
+            "text": "新潟機場",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0532",
+            "text": "小松機場",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0533",
+            "text": "廣島機場",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0534",
+            "text": "高松機場",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0535",
+            "text": "鹿兒島機場",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0536",
+            "text": "熊本機場",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0537",
+            "text": "長崎機場",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0538",
+            "text": "石垣機場",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0539",
+            "text": "其他空海港",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0541",
+          "text": "🔘 VJW",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0542",
+          "text": "🔘 免稅終端機",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0554",
+        "text": "退稅專用 Wi-Fi",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0544",
+          "text": "線上確認要連這個海關 Wi-Fi。漫遊簡訊或 eSIM 不能代替。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0545",
+          "text": "Customs_WiFi_For_TaxRefund",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0546",
+          "text": "jcustoms",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0547",
+          "text": "🔘 複製",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0548",
+          "text": "查核日 {日期}",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0549",
+          "text": "即使手機已有日本上網卡或 eSIM，這一步仍要改連海關專用 Wi-Fi。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0550",
+          "text": "日本海關公布的做法（2026-12-07 核對）： 1. 成田、羽田、關西、中部、福岡、新千歲、那霸這 7 座機場，可以用 Visit Japan Web 在手機上辦出境退稅確認。 2. 要在國際線出發大廳、安檢前，連上上面這個海關專用 Wi-Fi 才辦得了。 3. 連不上、不在這 7 座機場，或同行的人沒有 Visit Japan Web，就改用安檢前的免稅終端機掃護照。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0551",
+          "text": "實際名稱與密碼請以機場海關現場立牌為準。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0552",
+          "text": "🔘 打開 Visit Japan Web",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0553",
+            "text": "🌐 網址：https://www.vjw.digital.go.jp/main/#/",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tr0560",
+        "text": "用免稅終端機",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0555",
+          "text": "🔗 airport.kioskHow",
+          "note": "⚠ 畫面上顯示的是程式代號，還沒有對應的文字。請在這裡填入你想顯示的文字。；前往：教學說明頁（#/learn/kiosk）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0556",
+          "text": "大約 6 秒的刷護照流程，給沒辦 VJW 的同行，或手機連不上的時候： 1. 走到國際線出境大廳、安檢前的免稅自助機。成田、羽田以外的方位這次標待確認，看現場立牌。 2. 拿出護照。 3. 照片頁按畫面放上。 4. 等機器讀取。 5. 看綠燈或紅燈。 6. 回到這一頁按對應的結果。紅燈就不要先託運。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0557",
+          "text": "這座不在國稅廳公布的七個線上機場裡，或樓層這次沒核到。請改走終端機，位置標為待確認，以現場標示為準。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0558",
+          "text": "羽田官方頁：退稅終端在第2、第3航廈 3 樓、安檢前。第1航廈沒有退稅終端。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0559",
+          "text": "成田機場官方頁：第1航廈 4 樓、第2航廈 3 樓、第3航廈 2 樓，而且要在安檢前，才連得到退稅專用 Wi-Fi。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0563",
+        "text": "〔內容區塊〕",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0561",
+          "text": "🔘 畫面上是 Completed",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0562",
+          "text": "🔘 畫面上是 Not Completed",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0810",
+        "text": "〔其他狀態才會出現的文字（這次沒有自動走到的畫面）〕",
+        "note": "這些字在程式裡有，要在特定狀態才會看到（例如出錯、完成某一步之後）。",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0809",
+          "text": "關西機場的櫃台樓層這次沒有核對到官方頁，標成待確認。請看現場指標。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tr0621",
+      "text": "教學說明",
+      "note": "檔案：pages/learn.js｜網址：#/learn/護照、註冊、掃描、退款、機台｜入口：護照資料頁「看圖文步驟」、平台帳號頁「註冊步驟」、掃描頁「看怎麼掃」、離境當天頁的免稅終端機「看怎麼操作」。⚠「申請退款」（#/learn/refund）這一組目前沒有任何按鈕連到它。",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0620",
+        "text": "🔗 返回",
+        "note": "前往：首頁介紹（#/home）",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0575",
+        "text": "〔拍護照資料頁〕",
+        "note": "網址：#/learn/passport",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0567",
+          "text": "第 1 張",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0565",
+            "text": "拍護照資料頁",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0566",
+            "text": "打開護照的個人資料頁，對準最下方兩行。光線平、不要反光，兩行都要進畫面。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0570",
+          "text": "第 2 張",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0568",
+            "text": "核對後再存",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0569",
+            "text": "辨識結果會先填進表單。姓名、護照號、生日、效期請對著護照看一次，再按儲存。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0574",
+          "text": "第 3 張",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0571",
+            "text": "貼上也可以",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0572",
+            "text": "照片讀不到時，把機器可讀區兩行貼上。檢查碼在這台手機上計算，不會送出去。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0573",
+            "text": "🔘 知道了",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tr0586",
+        "text": "〔註冊退稅平台〕",
+        "note": "網址：#/learn/register",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0578",
+          "text": "第 1 張",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0576",
+            "text": "先在台灣建帳號",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0577",
+            "text": "出發前打開 J-TaxRefund 等官方網站註冊。這個工具只帶你過去，不會代你打進對方的欄位。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0581",
+          "text": "第 2 張",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0579",
+            "text": "把登入資料留在手機",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0580",
+            "text": "登入 ID 和備註可以存下來。密碼欄可以留空。不要把卡號寫進來。每次登入官方會寄 Email 驗證碼。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0585",
+          "text": "第 3 張",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0582",
+            "text": "到網站時再貼上",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0583",
+            "text": "按下打開官方網站後，旁邊會出現快速貼上。點一列複製，再自己貼進對方的格子。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0584",
+            "text": "🔘 知道了",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tr0597",
+        "text": "〔掃描收據〕",
+        "note": "網址：#/learn/scan",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0589",
+          "text": "第 1 張",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0587",
+            "text": "拍收據或掃 QR",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0588",
+            "text": "在日本結帳後，拍下收據或掃店家的 QR。照片加密後只留在這台手機。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0592",
+          "text": "第 2 張",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0590",
+            "text": "補上日期、店名、金額",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0591",
+            "text": "存檔前寫上日期、店名、未稅金額和類別。未滿 5,000 日圓的合計會標出來。退稅成數只是估計。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0596",
+          "text": "第 3 張",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0593",
+            "text": "第一張存好才解鎖",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0594",
+            "text": "平台選項要等第一張真實收據存檔之後才出現。在那之前，先把收據收好就夠了。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0595",
+            "text": "🔘 知道了",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tr0608",
+        "text": "〔申請退款〕",
+        "note": "網址：#/learn/refund",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0600",
+          "text": "第 1 張",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0598",
+            "text": "離境才選退款方式",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0599",
+            "text": "刷卡、現金、電子錢包，或稍後再決定，只在離境這一步選。這裡不存卡號，也不存銀行帳號。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0603",
+          "text": "第 2 張",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0601",
+            "text": "打開對應的網站",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0602",
+            "text": "選好方式後，打開官方網站或機場模式。快速貼上會列出護照號、Email 和英文地址。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0607",
+          "text": "第 3 張",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0604",
+            "text": "先確認再託運",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0605",
+            "text": "海關確認要在安檢與託運之前。同一張購買紀錄少一件，整張都不能退。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0606",
+            "text": "🔘 知道了",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tr0619",
+        "text": "〔海關退稅機台〕",
+        "note": "網址：#/learn/kiosk",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0611",
+          "text": "第 1 張",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0609",
+            "text": "連上海關的 Wi-Fi",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0610",
+            "text": "線上確認用 Customs_WiFi_For_TaxRefund。密碼在機場頁，點一下就複製。漫遊簡訊和 eSIM 不能代替這個網路。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0614",
+          "text": "第 2 張",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0612",
+            "text": "依畫面刷護照",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0613",
+            "text": "終端機或 Visit Japan Web 的按鈕以現場為準。成田、羽田的樓層有核對過，其他機場的位置標成待確認。",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "tr0618",
+          "text": "第 3 張",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0615",
+            "text": "紅燈就去櫃台",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0616",
+            "text": "Not Completed 要到稅關把物品拿出來。通過之後，再把這張收據改成 Completed。少一件就整張作廢。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0617",
+            "text": "🔘 知道了",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tr0872",
+        "text": "〔其他狀態才會出現的文字（這次沒有自動走到的畫面）〕",
+        "note": "這些字在程式裡有，要在特定狀態才會看到（例如出錯、完成某一步之後）。",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0871",
+          "text": "下一步",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tr0642",
+      "text": "資料來源",
+      "note": "檔案：pages/sources.js｜網址：#/sources｜入口：版頭右上角 ⓘ 說明面板 →「資料來源與查證」。",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0623",
+        "text": "哪些是查過的，哪些還待確認",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0622",
+          "text": "平台網址、規則、機場、Wi-Fi 都放在 data/ 的 JSON，可以改。下面每一條都有狀態。待確認的不要當成事實。查核日是 2026-12-07。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0626",
+        "text": "退稅 Wi-Fi 名稱與密碼",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0624",
+          "text": "已核對",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0625",
+          "text": "日本海關「線上手續詳細」頁寫著 SSID Customs_WiFi_For_TaxRefund、密碼 jcustoms。成田機場的退稅頁也寫了同一組。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0629",
+        "text": "可以線上確認的七座機場",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0627",
+          "text": "已核對",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0628",
+          "text": "國稅廳操作指南與海關頁都列出成田、羽田、關西、中部、新千歲、福岡、那霸。其他空海港要用現場終端機。終端機樓層除成田、羽田外標待確認。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0632",
+        "text": "少一件，整張購買紀錄都不能退",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0630",
+          "text": "已核對",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0631",
+          "text": "觀光廳旅客問答與國稅廳問答都寫：稅關是以一次購買紀錄為單位。同一張裡有一件沒帶，整張都不能確認，不是只扣那一件。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0635",
+        "text": "未稅 5,000 円以上",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0633",
+          "text": "已核對",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0634",
+          "text": "國稅廳リファンド方式問答寫明，購買下限用稅抜價額判斷，一般物品和消耗品不再分開算。消耗品的特殊包裝也取消了，但在日本用掉一樣不能退。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0638",
+        "text": "護照照片辨識",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0636",
+          "text": "已核對",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0637",
+          "text": "第一次拍攝護照時，頁面會從 jsDelivr 載入 Tesseract.js 5.1.1 和英文辨識資料。服務工作線程會把這些檔案留著，之後沒有網路也能再用。兩行 MRZ 的檢查碼在這台裝置上計算。照片讀不到時，仍可貼上 MRZ。辨識資料不放進這個網站的檔案裡。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0641",
+        "text": "官方平台的登入方式",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0639",
+          "text": "已核對",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0640",
+          "text": "官方平台用 ID 登入，沒有 Email 登入。每次登入會寄一組 Email 驗證碼。把畫面上的登入 ID 存在這台手機。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0822",
+        "text": "〔其他狀態才會出現的文字（這次沒有自動走到的畫面）〕",
+        "note": "這些字在程式裡有，要在特定狀態才會看到（例如出錯、完成某一步之後）。",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0811",
+          "text": "逾期",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0812",
+          "text": "高信心",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0813",
+          "text": "低信心",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0814",
+          "text": "已練習",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0815",
+          "text": "商店搜尋待確認",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0816",
+          "text": "待確認",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0817",
+          "text": "七座線上機場",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0818",
+          "text": "已確認",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0819",
+          "text": "少一件整張失效",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0820",
+          "text": "5,000 円下限",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0821",
+          "text": "退稅 Wi-Fi",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tr0727",
+    "text": "共用區塊",
+    "note": "整個網站共用，改這裡會影響好幾頁",
+    "collapsed": false,
+    "children": [
+     {
+      "id": "tr0647",
+      "text": "版頭區",
+      "note": "檔案：blocks/header/｜每一頁最上面都有",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0643",
+        "text": "🔗 退稅總管",
+        "note": "前往：準備出發分頁（#/prepare）",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0644",
+        "text": "🔗 TAX-FREE COPILOT ·",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0645",
+        "text": "🔗 TEST",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0646",
+        "text": "🔘 說明",
+        "note": "圖示按鈕（畫面上只看到圖示；這段字是替代文字）",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0656",
+        "text": "ⓘ 說明面板（按版頭右上角 ⓘ 升起）",
+        "note": "檔案：blocks/header/（說明面板也在這裡）",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0648",
+          "text": "說明",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0649",
+          "text": "🔘 關閉",
+          "note": "圖示按鈕（畫面上只看到圖示；這段字是替代文字）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0650",
+          "text": "退稅總管幫你把日本退稅新制的準備、收據和出境步驟整理在一起。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0651",
+          "text": "🔗 再看一次介紹",
+          "note": "前往：首頁介紹（#/intro）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0652",
+          "text": "🔗 回到第一次打開時的介紹頁",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0653",
+          "text": "🔗 資料來源與查證",
+          "note": "前往：資料來源頁（#/sources）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0654",
+          "text": "🔗 每一條規定的官方出處",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0655",
+          "text": "不用登入，資料只存在這支手機裡。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0808",
+        "text": "〔其他狀態才會出現的文字（這次沒有自動走到的畫面）〕",
+        "note": "這些字在程式裡有，要在特定狀態才會看到（例如出錯、完成某一步之後）。",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0806",
+          "text": "切換語言",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0807",
+          "text": "說明",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tr0660",
+      "text": "三個分頁按鈕",
+      "note": "檔案：blocks/tabs/｜版頭下方，只出現在三個分頁和部分子頁",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0657",
+        "text": "🔗 準備出發",
+        "note": "前往：準備出發分頁（#/prepare）",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0658",
+        "text": "🔗 人在日本",
+        "note": "前往：人在日本分頁（#/japan）",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0659",
+        "text": "🔗 我要出境",
+        "note": "前往：我要出境分頁（#/depart）",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0802",
+        "text": "〔其他狀態才會出現的文字（這次沒有自動走到的畫面）〕",
+        "note": "這些字在程式裡有，要在特定狀態才會看到（例如出錯、完成某一步之後）。",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0801",
+          "text": "退稅三階段",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tr0700",
+      "text": "主動回饋區（依手機裡的資料自動出現的提醒）",
+      "note": "檔案：blocks/feedback/、blocks/shared/checks.js（每項怎樣算完成）｜出現在三個說明分頁內容區下方",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0682",
+        "text": "準備出發的提醒",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0674",
+          "text": "小提醒・還差 {n} 項",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0675",
+          "text": "{names} 還沒完成。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0676",
+          "text": "打開下方「資料」，從「{name}」開始。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0677",
+          "text": "🔗 今天有收據還沒綁定",
+          "note": "前往：收據清單頁（#/receipts）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0678",
+          "text": "🔗 多張收據待海關確認",
+          "note": "前往：收據清單頁（#/receipts）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0679",
+          "text": "🔗 同張收據少 1 件整筆不退，建議集中裝在同一袋。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0680",
+          "text": "太好了，準備都完成了，可以安心出發！",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0681",
+          "text": "到日本購物後，記得把收據和 QR Code 留好。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0690",
+        "text": "人在日本的提醒",
+        "collapsed": true,
+        "children": [
+         {
           "id": "tr0683",
           "text": "今天還沒有記錄收據",
           "collapsed": false,
