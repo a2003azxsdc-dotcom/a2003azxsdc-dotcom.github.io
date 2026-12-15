@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>網站編輯台｜退稅總管測試站</title>
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<div class="top">
+  <div class="brand"><i>✎</i>網站編輯台<small>測試站</small></div>
+  <div class="pname"><small>正在編輯的頁面</small><b id="pname">我要出境</b></div>
+  <div class="sp"></div>
+  <button class="btn" id="undo" disabled title="退回上一步">↶ 復原</button>
+  <button class="btn" id="redo" disabled title="重做剛剛復原的">↷ 重做</button>
+  <div class="seg"><button id="m-edit" class="on">✏️ 編輯</button><button id="m-prev">👁 預覽</button></div>
+  <div class="menuwrap">
+    <button class="btn" id="verBtn">🗂 版本 ▾</button>
+    <div class="menu" id="verMenu">
+      <button id="saveVer">💾 存成版本…</button>
+      <button id="loadVer">📂 載入版本…</button>
+      <button id="discard">🧹 捨棄全部修改</button>
+      <hr>
+      <button id="keyBtn">🔑 設定送出密碼…</button>
+    </div>
+  </div>
+  <button class="count zero" id="count" title="看改了什麼">已修改 0 處</button>
+  <button class="btn send" id="send">⬆ 送出到測試站</button>
+</div>
+<div class="main">
+  <nav class="side" id="side"></nav>
+  <section class="stage">
+    <div class="hint" id="hint"></div>
+    <div class="phone"><iframe id="frame" title="網站畫面"></iframe></div>
+  </section>
+  <aside class="rpanel" id="rpanel">
+    <div class="draftline" id="draftline"></div>
+    <h3>怎麼用</h3>
+    <ul class="tips">
+      <li><b>1</b><span>左邊選要改的頁面。</span></li>
+      <li><b>2</b><span>滑鼠移到文字上，<strong>點一下就能打字</strong>。上方的小工具列可以設粗體、換行、顏色，按 Enter 完成。</span></li>
+      <li><b>3</b><span>每一項旁邊：<strong>⠿ 拖曳</strong>換位置、<strong>🗑</strong> 刪除、<strong>＋</strong> 插入段落或圖片。點圖片可以換圖。</span></li>
+      <li><b>4</b><span>改到一半會<strong>自動存草稿</strong>。改完按右上角<strong>「送出到測試站」</strong>，正式網站不會動。</span></li>
+    </ul>
+    <h3>這次改了什麼</h3>
+    <ul class="chg" id="chg"></ul>
+  </aside>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="modal" id="modal"><div class="card" id="modalCard"></div></div>
+<div class="toast" id="toast" hidden></div>
+<script type="module" src="editor.js"></script>
+</body>
+</html>
