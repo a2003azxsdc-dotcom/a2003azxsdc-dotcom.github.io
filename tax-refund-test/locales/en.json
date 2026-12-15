@@ -742,5 +742,12 @@
   "backup.done": "Backup file downloaded on this phone.",
   "backup.imported": "Backup imported on this phone.",
   "backup.bad": "That file is not a tax-refund backup.",
-  "backup.confirm": "Import replaces the tax-refund data on this phone with the file. Continue?"
+  "backup.confirm": "Import replaces the tax-refund data on this phone with the file. Continue?",
+  "airport.kioskHow": "How to use the kiosk",
+  "airport.noPhoto": "No product photo for this receipt yet.",
+  "airport.doneLead": "Customs check done. You can check in your bags now.",
+  "airport.redLead": "Go to the customs inspection desk with your passport and all tax-free items. Do not check in bags before that.",
+  "airport.inspect": "Receipts to show customs",
+  "airport.completed": "Completed",
+  "airport.notCompleted": "Not Completed"
 }

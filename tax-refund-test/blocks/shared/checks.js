@@ -1,6 +1,6 @@
 // 共用規則：「準備出發」清單每一項怎樣算完成。內容區和主動回饋區都看這一份，兩邊才會一致。
-import { englishName, profileReady } from '../../js/domain.js?v=tfc-test-2026-12-15-4';
-import { getFlag } from '../../js/ui-flags.js?v=tfc-test-2026-12-15-4';
+import { englishName, profileReady } from '../../js/domain.js?v=tfc-test-2026-12-15-5';
+import { getFlag } from '../../js/ui-flags.js?v=tfc-test-2026-12-15-5';
 
 export const VJW_URL = 'https://services.digital.go.jp/visit-japan-web';
 

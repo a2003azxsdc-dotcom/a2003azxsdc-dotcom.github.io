@@ -748,5 +748,12 @@
   "airport.officialInline": "日本海關公布的做法（2026-12-07 核對）：\n1. 成田、羽田、關西、中部、福岡、新千歲、那霸這 7 座機場，可以用 Visit Japan Web 在手機上辦出境退稅確認。\n2. 要在國際線出發大廳、安檢前，連上上面這個海關專用 Wi-Fi 才辦得了。\n3. 連不上、不在這 7 座機場，或同行的人沒有 Visit Japan Web，就改用安檢前的免稅終端機掃護照。",
   "scan.listTitle": "已掃描收據（{n} 張）",
   "scan.listEmpty": "還沒有收據。掃描或手動記下第一張後，會列在這裡。",
-  "scan.listAll": "看全部收據"
+  "scan.listAll": "看全部收據",
+  "airport.kioskHow": "怎麼用退稅機台（看圖解）",
+  "airport.noPhoto": "這張收據還沒有商品照片。",
+  "airport.doneLead": "海關確認完成，可以安心去託運行李了！",
+  "airport.redLead": "還要到海關檢查處：帶護照和全部退稅商品給海關人員看，查完之前不要託運。",
+  "airport.inspect": "要給海關看的收據",
+  "airport.completed": "綠色：完成（Completed）",
+  "airport.notCompleted": "紅色：要給海關檢查（Not Completed）"
 }

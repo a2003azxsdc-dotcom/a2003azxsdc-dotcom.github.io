@@ -742,5 +742,12 @@
   "backup.done": "备份文件已下载到这台手机。",
   "backup.imported": "备份已导入这台手机。",
   "backup.bad": "这个文件不是退税总管的备份。",
-  "backup.confirm": "导入会用文件里的资料取代这台手机上现在的退税资料。确定吗？"
+  "backup.confirm": "导入会用文件里的资料取代这台手机上现在的退税资料。确定吗？",
+  "airport.kioskHow": "怎么用退税机台（看图解）",
+  "airport.noPhoto": "这张收据还没有商品照片。",
+  "airport.doneLead": "海关确认完成，可以放心去托运行李了！",
+  "airport.redLead": "还要到海关检查处：带护照和全部退税商品给海关人员看，查完之前不要托运。",
+  "airport.inspect": "要给海关看的收据",
+  "airport.completed": "绿色：完成（Completed）",
+  "airport.notCompleted": "红色：要给海关检查（Not Completed）"
 }

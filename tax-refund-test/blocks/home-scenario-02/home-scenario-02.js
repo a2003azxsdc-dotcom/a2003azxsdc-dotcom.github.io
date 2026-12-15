@@ -1,5 +1,5 @@
 // 首頁情境 02：收據不知道去哪個平台申報（購物中）
-import { scenarioHtml } from '../shared/scenario.js?v=tfc-test-2026-12-15-4';
+import { scenarioHtml } from '../shared/scenario.js?v=tfc-test-2026-12-15-5';
 
 // 要暫時不顯示這一段，把 true 改成 false。
 const ENABLED = true;

@@ -1,6 +1,6 @@
 // 首頁｜開頭（新制標籤、大標題、副標題）。
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-4';
-import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-4';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-5';
+import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-5';
 
 const i18n = {
   'zh-TW': { 'hero.badge': '日本退稅新制・2026/11/1 起', 'hero.title': '出國退稅，<br>一個網站幫你顧到底', 'hero.sub': '新制上路，最容易卡住的是這三關：平台沒先註冊、收據不知道去哪一家申報、出境不知道先做什麼。往下滑，一關一關看它怎麼幫你。', 'hero.scroll': '往下看三個情境' },
@@ -12,9 +12,9 @@ const i18n = {
 
 function render() {
   return `<div class="b-hero">
-    <span class="b-hero__badge">${tx('hero.badge')}</span>
-    <h1>${tx('hero.title')}</h1>
-    <p>${tx('hero.sub')}</p>
+    <span class="b-hero__badge" data-k="${'hero.badge'}">${tx('hero.badge')}</span>
+    <h1 data-k="${'hero.title'}">${tx('hero.title')}</h1>
+    <p data-k="${'hero.sub'}">${tx('hero.sub')}</p>
   </div>`;
 }
 

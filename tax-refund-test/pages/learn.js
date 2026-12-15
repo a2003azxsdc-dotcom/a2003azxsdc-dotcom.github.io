@@ -1,10 +1,10 @@
 // 子頁面：圖解說明（左右滑）
-import { STATUS_TABS, estimateYen, hasRealReceipt, receiptStatus, tabOf } from '../js/domain.js?v=tfc-test-2026-12-15-4';
-import { icons } from '../js/icons.js?v=tfc-test-2026-12-15-4';
-import { getLang, t } from '../js/i18n.js?v=tfc-test-2026-12-15-4';
-import { state } from '../js/state.js?v=tfc-test-2026-12-15-4';
-import { esc, formatDate, formatYen, todayISO } from '../js/util.js?v=tfc-test-2026-12-15-4';
-import { backupCard, badge, englishName, field, gapBox, tx, vault } from './parts.js?v=tfc-test-2026-12-15-4';
+import { STATUS_TABS, estimateYen, hasRealReceipt, receiptStatus, tabOf } from '../js/domain.js?v=tfc-test-2026-12-15-5';
+import { icons } from '../js/icons.js?v=tfc-test-2026-12-15-5';
+import { getLang, t } from '../js/i18n.js?v=tfc-test-2026-12-15-5';
+import { state } from '../js/state.js?v=tfc-test-2026-12-15-5';
+import { esc, formatDate, formatYen, todayISO } from '../js/util.js?v=tfc-test-2026-12-15-5';
+import { backupCard, badge, englishName, field, gapBox, tx, vault } from './parts.js?v=tfc-test-2026-12-15-5';
 
 const ART = { passport: 'passport', register: 'form', scan: 'scan', refund: 'depart', kiosk: 'kiosk' };
 
@@ -22,8 +22,8 @@ function carousel(id) {
   const dots = [0, 1, 2].map((n) => `<button type="button" class="dot${n === index ? ' on' : ''}" data-action="slide-go" data-id="${id}" data-index="${n}" aria-label="${n + 1}"></button>`).join('');
   return `<section class="carousel" data-carousel="${id}">
     <div class="art-wrap">${SCENES[ART[id]] || SCENES.form}</div>
-    <h2>${tx(`slide.${id}.${index}.title`)}</h2>
-    <p class="prose">${tx(`slide.${id}.${index}.body`)}</p>
+    <h2 data-k="${`slide.${id}.${index}.title`}">${tx(`slide.${id}.${index}.title`)}</h2>
+    <p class="prose" data-k="${`slide.${id}.${index}.body`}">${tx(`slide.${id}.${index}.body`)}</p>
     <div class="dots">${dots}</div>
     <button type="button" class="btn" data-action="slide-next" data-id="${id}" data-total="${total}">${tx(index === total - 1 ? 'slide.done' : 'slide.next')}</button>
   </section>`;
@@ -31,5 +31,5 @@ function carousel(id) {
 
 export function render(id) {
   const key = ['passport', 'register', 'scan', 'refund', 'kiosk'].includes(id) ? id : 'passport';
-  return `<p><a href="#/home">${tx('common.back')}</a></p>${carousel(key)}`;
+  return `<p><a href="#/home" data-k="${'common.back'}">${tx('common.back')}</a></p>${carousel(key)}`;
 }

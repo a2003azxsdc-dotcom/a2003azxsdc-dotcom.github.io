@@ -1,16 +1,17 @@
 // 外框：讀資料、判斷現在是哪個畫面，再把各區塊放進自己的插槽。
 // 這裡不寫任何畫面內容；畫面內容都在 blocks/ 和 pages/。
-import { bind, hideOverlay, hydrate, stopCamera } from './actions.js?v=tfc-test-2026-12-15-4';
-import { setPinyinMap } from './address.js?v=tfc-test-2026-12-15-4';
-import { setRedraw } from './bus.js?v=tfc-test-2026-12-15-4';
-import { initialLang, setLang, t } from './i18n.js?v=tfc-test-2026-12-15-4';
-import { parseHash, state } from './state.js?v=tfc-test-2026-12-15-4';
-import { getStoreError, getVault, initStore, mutateVault } from './store.js?v=tfc-test-2026-12-15-4';
-import { loadJson } from './util.js?v=tfc-test-2026-12-15-4';
-import { getFlag, setFlag } from './ui-flags.js?v=tfc-test-2026-12-15-4';
-import { BLOCKS, CONTENT, HOME, TABS } from './layout.js?v=tfc-test-2026-12-15-4';
-import { pageHtml, storeBanner } from '../pages/pages.js?v=tfc-test-2026-12-15-4';
-import { mountCompares } from '../blocks/shared/compare.js?v=tfc-test-2026-12-15-4';
+import { bind, hideOverlay, hydrate, stopCamera } from './actions.js?v=tfc-test-2026-12-15-5';
+import { setPinyinMap } from './address.js?v=tfc-test-2026-12-15-5';
+import { setRedraw } from './bus.js?v=tfc-test-2026-12-15-5';
+import { initialLang, setLang, t } from './i18n.js?v=tfc-test-2026-12-15-5';
+import { parseHash, state } from './state.js?v=tfc-test-2026-12-15-5';
+import { getStoreError, getVault, initStore, mutateVault } from './store.js?v=tfc-test-2026-12-15-5';
+import { loadJson } from './util.js?v=tfc-test-2026-12-15-5';
+import { getFlag, setFlag } from './ui-flags.js?v=tfc-test-2026-12-15-5';
+import { BLOCKS, CONTENT, HOME, TABS } from './layout.js?v=tfc-test-2026-12-15-5';
+import { pageHtml, storeBanner } from '../pages/pages.js?v=tfc-test-2026-12-15-5';
+import { mountCompares } from '../blocks/shared/compare.js?v=tfc-test-2026-12-15-5';
+import { applyContent, loadContent } from './content.js?v=tfc-test-2026-12-15-5';
 
 // 子頁面屬於哪一個分頁（上方分頁會亮哪一個）。
 // 第四批：離境當天模式（airport）是獨立的流程，不再掛在「我要出境」分頁下；「這趟行程」（trip）頁已拿掉。
@@ -97,12 +98,14 @@ async function redraw() {
   } else if (previous !== next) {
     window.scrollTo(0, 0);
   }
+  applyContent();
   await hydrate();
   setTimeout(() => hydrate(), 300);
 }
 
 async function boot() {
   setRedraw(redraw);
+  globalThis.__tfcRedraw = redraw;
   bind();
   try {
     const [platforms, airports, rules, wifi, triggers, pinyin] = await Promise.all([
@@ -111,7 +114,8 @@ async function boot() {
       loadJson('data/detection-rules.json'),
       loadJson('data/customs-wifi.json'),
       loadJson('data/banner-triggers.json'),
-      loadJson('data/pinyin.json')
+      loadJson('data/pinyin.json'),
+      loadContent()
     ]);
     setPinyinMap(pinyin);
     state.data.platforms = platforms.platforms;

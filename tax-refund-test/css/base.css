@@ -238,3 +238,11 @@ details summary { cursor: pointer; margin: 8px 0; font-weight: 700; }
 #view > .slot + .slot { margin-top: 12px; }
 body[data-view="intro"] main { padding-bottom: 32px; }
 body[data-view="tab"] main, body[data-view="page"] main { padding-top: 12px; }
+
+/* 網站編輯台：新增的段落、圖片和四種文字顏色（見 js/content.js） */
+.tc-red{color:#c0392b}.tc-green{color:#1e6b44}.tc-blue{color:#1d4ed8}.tc-orange{color:#b45309}
+p.ce-p:not([class*="__"]){margin:10px 0;line-height:1.65}
+.ce-fig{margin:12px 0}
+.ce-fig img{display:block;width:100%;height:auto;border-radius:12px}
+.ce-fig figcaption{font-size:13px;color:#667;margin-top:6px}
+.ce-fig figcaption:empty{display:none}

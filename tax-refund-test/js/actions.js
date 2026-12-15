@@ -1,15 +1,15 @@
-import { parseTaiwanAddress } from './address.js?v=tfc-test-2026-12-15-4';
-import { redraw } from './bus.js?v=tfc-test-2026-12-15-4';
-import { detectPlatform } from './detect.js?v=tfc-test-2026-12-15-4';
-import { hasRealReceipt, newReceipt, profileGaps, receiptStatus, validateProfile, validateTrip } from './domain.js?v=tfc-test-2026-12-15-4';
-import { t } from './i18n.js?v=tfc-test-2026-12-15-4';
-import { parseMrz } from './mrz.js?v=tfc-test-2026-12-15-4';
-import { readPassportImage } from './ocr.js?v=tfc-test-2026-12-15-4';
-import { state } from './state.js?v=tfc-test-2026-12-15-4';
-import { deleteFile, getFileUrl, getStoreError, getVault, mutateVault, putFile, saveVault } from './store.js?v=tfc-test-2026-12-15-4';
-import { copyText, looksLikeCardNumber, openExternal, todayISO, uid } from './util.js?v=tfc-test-2026-12-15-4';
-import { gapBox, pasteSheet } from '../pages/parts.js?v=tfc-test-2026-12-15-4';
-import { blockAction } from './blocks.js?v=tfc-test-2026-12-15-4';
+import { parseTaiwanAddress } from './address.js?v=tfc-test-2026-12-15-5';
+import { redraw } from './bus.js?v=tfc-test-2026-12-15-5';
+import { detectPlatform } from './detect.js?v=tfc-test-2026-12-15-5';
+import { hasRealReceipt, newReceipt, profileGaps, receiptStatus, validateProfile, validateTrip } from './domain.js?v=tfc-test-2026-12-15-5';
+import { t } from './i18n.js?v=tfc-test-2026-12-15-5';
+import { parseMrz } from './mrz.js?v=tfc-test-2026-12-15-5';
+import { readPassportImage } from './ocr.js?v=tfc-test-2026-12-15-5';
+import { state } from './state.js?v=tfc-test-2026-12-15-5';
+import { deleteFile, getFileUrl, getStoreError, getVault, mutateVault, putFile, saveVault } from './store.js?v=tfc-test-2026-12-15-5';
+import { copyText, looksLikeCardNumber, openExternal, todayISO, uid } from './util.js?v=tfc-test-2026-12-15-5';
+import { gapBox, pasteSheet } from '../pages/parts.js?v=tfc-test-2026-12-15-5';
+import { blockAction } from './blocks.js?v=tfc-test-2026-12-15-5';
 
 let stream = null;
 let scanTimer = 0;
@@ -373,7 +373,7 @@ async function run(action, el) {
   }
   if (action === 'set-lang') {
     state.ui.profileDraft = document.getElementById('profile-form') ? readProfileForm() : state.ui.profileDraft;
-    const { setLang } = await import('./i18n.js?v=tfc-test-2026-12-15-4');
+    const { setLang } = await import('./i18n.js?v=tfc-test-2026-12-15-5');
     state.lang = await setLang(el.dataset.lang);
     state.ui.langOpen = false;
     await mutateVault((vault) => {

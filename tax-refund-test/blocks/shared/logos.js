@@ -1,7 +1,7 @@
 // 共用：各服務的官方 logo。圖檔放在 media/logos/（點陣圖存成 base64 文字，向量圖直接放 SVG）。
 // 來源：J-TaxRefund 官網 favicon（SVG）、JPrefund 官網 apple-touch-icon、Triplabo TaxFree 官網頁首 logo、
 // PIE VAT 官網結構化資料裡的 logo（SVG，只取左邊的圖形）、Visit Japan Web 介紹頁（數位廳）的 favicon。
-import { assetUrl } from '../../js/util.js?v=tfc-test-2026-12-15-4';
+import { assetUrl } from '../../js/util.js?v=tfc-test-2026-12-15-5';
 
 const SRC = {
   vjw: { file: 'media/logos/vjw.png.b64', mime: 'image/png', b64: true },

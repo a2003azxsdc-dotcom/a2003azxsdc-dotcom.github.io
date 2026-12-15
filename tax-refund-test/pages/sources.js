@@ -1,10 +1,10 @@
 // 子頁面：資料來源與查證狀態
-import { STATUS_TABS, estimateYen, hasRealReceipt, receiptStatus, tabOf } from '../js/domain.js?v=tfc-test-2026-12-15-4';
-import { icons } from '../js/icons.js?v=tfc-test-2026-12-15-4';
-import { getLang, t } from '../js/i18n.js?v=tfc-test-2026-12-15-4';
-import { state } from '../js/state.js?v=tfc-test-2026-12-15-4';
-import { esc, formatDate, formatYen, todayISO } from '../js/util.js?v=tfc-test-2026-12-15-4';
-import { backupCard, badge, englishName, field, gapBox, tx, vault } from './parts.js?v=tfc-test-2026-12-15-4';
+import { STATUS_TABS, estimateYen, hasRealReceipt, receiptStatus, tabOf } from '../js/domain.js?v=tfc-test-2026-12-15-5';
+import { icons } from '../js/icons.js?v=tfc-test-2026-12-15-5';
+import { getLang, t } from '../js/i18n.js?v=tfc-test-2026-12-15-5';
+import { state } from '../js/state.js?v=tfc-test-2026-12-15-5';
+import { esc, formatDate, formatYen, todayISO } from '../js/util.js?v=tfc-test-2026-12-15-5';
+import { backupCard, badge, englishName, field, gapBox, tx, vault } from './parts.js?v=tfc-test-2026-12-15-5';
 
 export function render() {
   const rows = [
@@ -15,5 +15,5 @@ export function render() {
     ['fact.ocr', 'verified', ''],
     ['fact.loginId', 'verified', 'https://j-taxrefund.com/welcome']
   ];
-  return `<section class="card"><h2>${tx('sources.title')}</h2><p>${tx('sources.intro')}</p></section>${rows.map(([key, status]) => `<article class="card"><h3>${tx(`${key}.title`)}</h3><span class="badge ${status === 'verified' ? 'ok' : 'warn'}">${tx(`badge.${status}`)}</span><p class="prose">${tx(`${key}.body`)}</p></article>`).join('')}`;
+  return `<section class="card"><h2 data-k="${'sources.title'}">${tx('sources.title')}</h2><p data-k="${'sources.intro'}">${tx('sources.intro')}</p></section>${rows.map(([key, status]) => `<article class="card"><h3 data-k="${`${key}.title`}">${tx(`${key}.title`)}</h3><span class="badge ${status === 'verified' ? 'ok' : 'warn'}" data-k="${`badge.${status}`}">${tx(`badge.${status}`)}</span><p class="prose" data-k="${`${key}.body`}">${tx(`${key}.body`)}</p></article>`).join('')}`;
 }

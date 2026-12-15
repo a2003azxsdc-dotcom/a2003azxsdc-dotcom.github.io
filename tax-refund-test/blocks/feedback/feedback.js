@@ -1,14 +1,14 @@
 // 主動回饋區：依手機裡的資料自動提醒。三個分頁都在同一個位置（內容區下方）。
 // 每個分頁的提醒規則各一段：prepare()、japan()、depart()。
-import { activeBanners, receiptStatus } from '../../js/domain.js?v=tfc-test-2026-12-15-4';
-import { redraw } from '../../js/bus.js?v=tfc-test-2026-12-15-4';
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-4';
-import { getLang, t } from '../../js/i18n.js?v=tfc-test-2026-12-15-4';
-import { getFlag, setFlag } from '../../js/ui-flags.js?v=tfc-test-2026-12-15-4';
-import { addDays, daysBetween, esc, formatDate, todayISO } from '../../js/util.js?v=tfc-test-2026-12-15-4';
-import { prepareChecks } from '../shared/checks.js?v=tfc-test-2026-12-15-4';
-import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-4';
-import i18n from './i18n.js?v=tfc-test-2026-12-15-4';
+import { activeBanners, receiptStatus } from '../../js/domain.js?v=tfc-test-2026-12-15-5';
+import { redraw } from '../../js/bus.js?v=tfc-test-2026-12-15-5';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-5';
+import { getLang, t } from '../../js/i18n.js?v=tfc-test-2026-12-15-5';
+import { getFlag, setFlag } from '../../js/ui-flags.js?v=tfc-test-2026-12-15-5';
+import { addDays, daysBetween, esc, formatDate, todayISO } from '../../js/util.js?v=tfc-test-2026-12-15-5';
+import { prepareChecks } from '../shared/checks.js?v=tfc-test-2026-12-15-5';
+import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-5';
+import i18n from './i18n.js?v=tfc-test-2026-12-15-5';
 
 const MAX_NAMES = 3;
 
@@ -41,7 +41,7 @@ function japan(ctx) {
   const lines = [];
   let html = '';
   if (live.length === 1 && !getFlag('firstReceiptNoteClosed')) {
-    html += `<div class="b-fb__note is-info"><span class="b-fb__tag">${tx('fb.autoOnce')}</span>${ic.bell}<div><strong>${tx('fb.jp.firstTitle')}</strong><ul><li>${tx('fb.jp.firstBody')}</li></ul></div><button type="button" class="b-fb__x" data-action="feedback-close-first" aria-label="${tx('fb.close')}">${ic.close}</button></div>`;
+    html += `<div class="b-fb__note is-info"><span class="b-fb__tag" data-k="${'fb.autoOnce'}">${tx('fb.autoOnce')}</span>${ic.bell}<div><strong data-k="${'fb.jp.firstTitle'}">${tx('fb.jp.firstTitle')}</strong><ul><li data-k="${'fb.jp.firstBody'}">${tx('fb.jp.firstBody')}</li></ul></div><button type="button" class="b-fb__x" data-action="feedback-close-first" aria-label="${tx('fb.close')}">${ic.close}</button></div>`;
   }
   if (unknown) lines.push(tx('fb.jp.unknown', { n: unknown }));
   const soon = live
@@ -71,12 +71,12 @@ function depart(ctx) {
   // 第四批：「這趟行程」頁已拿掉，不再提醒填航班。
   if (!live.length) lines.push(tx('fb.dep.noReceipts'));
   if (!lines.length) return note('ok', tx('fb.dep.allTitle'), [tx('fb.dep.allBody')]);
-  return note('warn', tx('fb.dep.title'), lines, `<span class="b-fb__auto">${tx('fb.auto')}</span>`);
+  return note('warn', tx('fb.dep.title'), lines, `<span class="b-fb__auto" data-k="${'fb.auto'}">${tx('fb.auto')}</span>`);
 }
 
 function banners(ctx) {
   const notes = activeBanners({ vault: ctx.vault, hasVault: true, unlocked: true, online: ctx.state.online, triggers: ctx.state.data.triggers });
-  return notes.map((item) => `<a class="b-fb__banner ${item.severity === 'danger' ? 'is-bad' : ''}" href="${esc(item.href || '#/home')}"><strong>${tx(`banner.${item.id}.title`, item.vars)}</strong><span>${tx(`banner.${item.id}.body`, item.vars)}</span></a>`).join('');
+  return notes.map((item) => `<a class="b-fb__banner ${item.severity === 'danger' ? 'is-bad' : ''}" href="${esc(item.href || '#/home')}"><strong data-k="${`banner.${item.id}.title`}" data-kv="1">${tx(`banner.${item.id}.title`, item.vars)}</strong><span data-k="${`banner.${item.id}.body`}" data-kv="1">${tx(`banner.${item.id}.body`, item.vars)}</span></a>`).join('');
 }
 
 const RULES = { prepare, japan, depart };

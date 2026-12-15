@@ -1,6 +1,9 @@
-const VERSION = "tfc-test-2026-12-15-4";
+const VERSION = "tfc-test-2026-12-15-5";
 const CACHE_PREFIX = "tfc-test-";
 const RUNTIME = "tfc-test-ocr";
+// 編輯台每次送出把這個數字加 1，讓手機上的離線快取更新（見 編輯台/格式說明.md）。
+const CONTENT_REV = 0;
+const CONTENT_CACHE = "tfc-test-content";
 const FILES = [
   "./blocks/content-depart/content-depart.css",
   "./blocks/content-depart/content-depart.js",
@@ -61,6 +64,7 @@ const FILES = [
   "./js/app.js",
   "./js/blocks.js",
   "./js/bus.js",
+  "./js/content.js",
   "./js/crypto.js",
   "./js/detect.js",
   "./js/domain.js",
@@ -138,7 +142,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(keys
-      .filter((key) => key.startsWith(CACHE_PREFIX) && key !== VERSION && key !== RUNTIME)
+      .filter((key) => key.startsWith(CACHE_PREFIX) && key !== VERSION && key !== RUNTIME && key !== CONTENT_CACHE)
       .map((key) => caches.delete(key)));
     await self.clients.claim();
   })());
@@ -165,6 +169,24 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (url.origin !== self.location.origin) return;
+  // 編輯台的內容檔和上傳圖片：先上網拿最新的，沒網路才用上次存的。編輯台頁面本身不經過快取。
+  if (/\/(content|media\/edit)\//.test(url.pathname)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CONTENT_CACHE);
+      const key = url.origin + url.pathname + "?rev=" + CONTENT_REV;
+      try {
+        const response = await fetch(request, { cache: "no-store" });
+        if (response.ok) await cache.put(key, response.clone());
+        return response;
+      } catch {
+        const cached = await cache.match(key);
+        if (cached) return cached;
+        throw new Error("offline");
+      }
+    })());
+    return;
+  }
+  if (decodeURIComponent(url.pathname).includes("/編輯台/")) return;
   event.respondWith((async () => {
     const cache = await caches.open(VERSION);
     if (request.mode === "navigate") {

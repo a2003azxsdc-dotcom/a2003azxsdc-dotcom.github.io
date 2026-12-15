@@ -1,7 +1,7 @@
 // 共用零件：「沒有它／有了它」對照圖。首頁情境和分頁的圖片區都用它。
 // 圖片放在 media/，用到才下載（滑到才載入），每 3.5 秒自動切換，也可以左右滑或按按鈕切換。
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-4';
-import { assetUrl } from '../../js/util.js?v=tfc-test-2026-12-15-4';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-5';
+import { assetUrl } from '../../js/util.js?v=tfc-test-2026-12-15-5';
 
 // 情境編號 → 圖檔。換圖只要換 media/ 裡的檔案，或改這張表。
 export const SCENES = {
@@ -20,15 +20,15 @@ let observer = null;
 export function compareHtml(id, { size = 'full', alt = '' } = {}) {
   const scene = SCENES[id];
   if (!scene) return '';
-  const img = (side) => `<img class="c-compare__img c-compare__img--${side}" data-src="${scene[side]}" alt="${alt} · ${tx(`cmp.${side}`)}" decoding="async">`;
+  const img = (side) => `<img class="c-compare__img c-compare__img--${side}" data-img="cmp.${id}.${side}" data-src="${scene[side]}" alt="${alt} · ${tx(`cmp.${side}`)}" decoding="async">`;
   return `<div class="c-compare c-compare--${size}" data-compare="${id}" data-side="before">
     <div class="c-compare__stage" data-action="${size === 'thumb' ? 'media-zoom' : 'compare-flip'}" data-id="${id}">
       ${img('before')}${img('after')}
       <span class="c-compare__spin" aria-hidden="true"></span>
     </div>
     <div class="c-compare__switch" role="group">
-      <button type="button" data-action="compare-show" data-side="before">${tx('cmp.before')}</button>
-      <button type="button" data-action="compare-show" data-side="after">${tx('cmp.after')}</button>
+      <button type="button" data-action="compare-show" data-side="before" data-k="${'cmp.before'}">${tx('cmp.before')}</button>
+      <button type="button" data-action="compare-show" data-side="after" data-k="${'cmp.after'}">${tx('cmp.after')}</button>
     </div>
   </div>`;
 }

@@ -1,7 +1,7 @@
 // 首頁情境 01：沒註冊（出發前）
-import { scenarioHtml } from '../shared/scenario.js?v=tfc-test-2026-12-15-4';
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-4';
-import { logoHtml } from '../shared/logos.js?v=tfc-test-2026-12-15-4';
+import { scenarioHtml } from '../shared/scenario.js?v=tfc-test-2026-12-15-5';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-5';
+import { logoHtml } from '../shared/logos.js?v=tfc-test-2026-12-15-5';
 
 // 要暫時不顯示這一段，把 true 改成 false。
 const ENABLED = true;
@@ -56,11 +56,11 @@ export default {
     addStyle('b-s01-style', CSS);
     const plats = PLATFORMS.map(([id, name, letter]) => `<li>${logoHtml(id, letter, 'b-s01__logo')}<span>${name}</span></li>`).join('');
     const box = `<div class="b-s01__plats">
-      <p class="b-s01__plats-title">${tx('s01.platsTitle')}</p>
+      <p class="b-s01__plats-title" data-k="${'s01.platsTitle'}">${tx('s01.platsTitle')}</p>
       <ul class="b-s01__plats-list">${plats}</ul>
-      <p class="b-s01__plats-note">${tx('s01.platsNote')}</p>
+      <p class="b-s01__plats-note" data-k="${'s01.platsNote'}">${tx('s01.platsNote')}</p>
     </div>`;
     // 四個平台放在對照圖下面、說明文字上面。
-    return scenarioHtml('01', 's01').replace('<p class="c-scn__body">', box + '\n    <p class="c-scn__body">');
+    return scenarioHtml('01', 's01').replace('<p class="c-scn__body"', box + '\n    <p class="c-scn__body"');
   }
 };

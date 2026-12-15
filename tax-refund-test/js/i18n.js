@@ -1,10 +1,21 @@
-import { assetUrl } from './util.js?v=tfc-test-2026-12-15-4';
+import { assetUrl } from './util.js?v=tfc-test-2026-12-15-5';
 
 const bundles = new Map();
 let current = 'zh-TW';
 let dict = {};
 let fallback = {};
 const extra = new Map();
+// 網站編輯台的改字（只在繁中畫面套用，見 js/content.js）。
+let overrides = {};
+
+export function setTextOverrides(map) {
+  overrides = map || {};
+}
+
+// 原本文字表裡的字（不含編輯台的修改），給編輯台比對用。
+export function rawText(key) {
+  return extra.get(current)?.[key] ?? dict[key] ?? extra.get('en')?.[key] ?? fallback[key] ?? null;
+}
 
 // 各區塊自己的文字（blocks/*/i18n.js）在這裡合併，查字時優先用區塊的版本。
 export function addBundle(bundle) {
@@ -44,7 +55,7 @@ export function getLang() {
 }
 
 export function t(key, vars) {
-  let text = extra.get(current)?.[key] ?? dict[key] ?? extra.get('en')?.[key] ?? fallback[key];
+  let text = (current === 'zh-TW' && !vars && overrides[key] != null) ? overrides[key] : (extra.get(current)?.[key] ?? dict[key] ?? extra.get('en')?.[key] ?? fallback[key]);
   if (text == null) {
     const bag = globalThis.__missingKeys || (globalThis.__missingKeys = new Set());
     bag.add(key);
