@@ -1,7 +1,7 @@
 // 首頁｜最下面的「開始準備」按鈕和隱私說明。
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-3';
-import { setFlag } from '../../js/ui-flags.js?v=tfc-test-2026-12-15-3';
-import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-3';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-4';
+import { setFlag } from '../../js/ui-flags.js?v=tfc-test-2026-12-15-4';
+import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-4';
 
 const i18n = {
   'zh-TW': { 'cta.lead': '三關都準備好，退稅就不會卡住。', 'cta.start': '開始準備', 'cta.fine': '不用登入，資料只存在這支手機裡' },

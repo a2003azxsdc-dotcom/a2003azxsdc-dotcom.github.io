@@ -1,7 +1,7 @@
 // 內容區｜準備出發 的文字（五種語言）。
-export default {
+const bundle = {
   'zh-TW': {
-     "prep.lazy": "超級懶人包", "prep.lazyTodo": "出發前把重點看過一次", "prep.lazyDone": "已看過一次重點", "prep.lazyOpen": "打開", "prep.lazyAgain": "再看", "prep.lazyLead": "這裡把網站裡現有的圖解說明整理在一起，出發前一次看過。", "prep.lazyLinkRegister": "註冊退稅平台", "prep.lazyLinkScan": "在日本：拍收據或掃 QR", "prep.lazyLinkRefund": "離境：選退款方式", "prep.lazyLinkKiosk": "機場：海關確認", "prep.lazyClose": "知道了", "platform.triplabo.name": "Triplabo", "platform.triplabo.blurb": "「去註冊」會打開 Triplabo TaxFree 官網。這一頁主要是給店家看的介紹，旅客註冊入口還沒確認到。", "platform.triplabo.pain": "註冊步驟請以官方頁面顯示的為準。", "platform.triplabo.appNote": "Triplabo 的 App 商店頁這次沒有核對。",
+     "prep.lazy": "超級懶人包", "prep.lazyTodo": "出發前把重點看過一次", "prep.lazyDone": "已看過一次重點", "prep.lazyOpen": "打開", "prep.lazyAgain": "再看", "prep.lazyLead": "這裡把網站裡現有的圖解說明整理在一起，出發前一次看過。", "prep.lazyLinkRegister": "註冊退稅平台", "prep.lazyLinkScan": "在日本：拍收據或掃 QR", "prep.lazyLinkRefund": "離境：選退款方式", "prep.lazyLinkKiosk": "機場：海關確認", "prep.lazyClose": "知道了", "platform.triplabo.name": "Triplabo", "platform.triplabo.blurb": "「去註冊」會打開 Triplabo 旅客退稅服務的登入頁，用 Google 或 Email 登入就能開帳號。結帳時店家會給一張附 QR Code 的退稅通知單，要拍照留著。", "platform.triplabo.pain": "註冊步驟請以官方頁面顯示的為準。", "platform.triplabo.appNote": "Triplabo 的 App 商店頁這次沒有核對。",
     'prep.explainTitle': '出發前，先做好這三件事',
     'prep.explainBody': '存好<b>護照資料</b>、登記 <b>Visit Japan Web</b>，再註冊會用到的<b>退稅平台帳號</b>。做完再出發，買東西和退稅才不會卡關。',
     'prep.listTitle': '出發前必辦清單', 'prep.count': '已完成 {n} / {total}',
@@ -56,3 +56,19 @@ export default {
     'prep.saveAccounts': '가입했다면 계정을 저장하세요'
   }
 };
+
+// 第二批新版說明頁的文字：先只寫繁體中文，其他語言先沿用繁中，之後再翻。
+const GUIDE_ZH = {
+  "prep.g.title": "出發前，先做好這三件事",
+  "prep.g.lead": "三件事都在出發前辦好，到了日本買東西和退稅才不會卡關。",
+  "prep.g.s1.t": "存好護照資料",
+  "prep.g.s1.p": "註冊退稅平台和辦手續都會用到護照號碼、英文姓名、英文地址。先把護照資料存進手機（點下方「資料」），名字要和護照一模一樣。",
+  "prep.g.s2.t": "登記 Visit Japan Web 電子入境",
+  "prep.g.s2.p": "入境日本要用。日本海關公布，在成田、羽田、關西、中部、福岡、新千歲、那霸機場，出境退稅也可以用 Visit Japan Web 在手機上辦，但要在海關確認前就先準備好。",
+  "prep.g.s3.t": "註冊四個退稅平台",
+  "prep.g.s3.p": "不同店家配合的退稅平台不一樣。出發前先把這四家都註冊好，不用等到了日本才辦：",
+  "prep.g.s3.note": "註冊要用的護照號碼、英文姓名、英文地址，都先存在手機裡。註冊好之後，把帳號存進「資料」。"
+};
+for (const lang of Object.keys(bundle)) bundle[lang] = { ...GUIDE_ZH, ...bundle[lang] };
+
+export default bundle;

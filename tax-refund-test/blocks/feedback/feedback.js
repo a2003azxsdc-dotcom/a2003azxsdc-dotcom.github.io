@@ -1,14 +1,14 @@
 // 主動回饋區：依手機裡的資料自動提醒。三個分頁都在同一個位置（內容區下方）。
 // 每個分頁的提醒規則各一段：prepare()、japan()、depart()。
-import { activeBanners, receiptStatus } from '../../js/domain.js?v=tfc-test-2026-12-15-3';
-import { redraw } from '../../js/bus.js?v=tfc-test-2026-12-15-3';
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-3';
-import { getLang, t } from '../../js/i18n.js?v=tfc-test-2026-12-15-3';
-import { getFlag, setFlag } from '../../js/ui-flags.js?v=tfc-test-2026-12-15-3';
-import { addDays, daysBetween, esc, formatDate, todayISO } from '../../js/util.js?v=tfc-test-2026-12-15-3';
-import { prepareChecks } from '../shared/checks.js?v=tfc-test-2026-12-15-3';
-import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-3';
-import i18n from './i18n.js?v=tfc-test-2026-12-15-3';
+import { activeBanners, receiptStatus } from '../../js/domain.js?v=tfc-test-2026-12-15-4';
+import { redraw } from '../../js/bus.js?v=tfc-test-2026-12-15-4';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-4';
+import { getLang, t } from '../../js/i18n.js?v=tfc-test-2026-12-15-4';
+import { getFlag, setFlag } from '../../js/ui-flags.js?v=tfc-test-2026-12-15-4';
+import { addDays, daysBetween, esc, formatDate, todayISO } from '../../js/util.js?v=tfc-test-2026-12-15-4';
+import { prepareChecks } from '../shared/checks.js?v=tfc-test-2026-12-15-4';
+import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-4';
+import i18n from './i18n.js?v=tfc-test-2026-12-15-4';
 
 const MAX_NAMES = 3;
 
@@ -24,7 +24,8 @@ function checkName(item) {
 
 function prepare(ctx) {
   const checks = prepareChecks(ctx.vault, ctx.state.data.platforms || []);
-  const left = checks.filter((item) => !item.done);
+  // 第三批：「懶人包」不算準備項目；剩下的都在底部「資料」裡辦。
+  const left = checks.filter((item) => !item.done && item.id !== 'lazy');
   if (!left.length) return note('ok', tx('fb.prep.allTitle'), [tx('fb.prep.allBody')]);
   const names = left.slice(0, MAX_NAMES).map(checkName).join('、');
   const more = left.length > MAX_NAMES ? tx('fb.prep.more', { n: left.length - MAX_NAMES }) : '';
@@ -67,7 +68,7 @@ function depart(ctx) {
   if (rest > 0) lines.push(tx('fb.dep.more', { n: rest }));
   if (!vault.refundMethod || vault.refundMethod === 'later') lines.push(tx('fb.dep.method'));
   if (vault.refundMethod === 'cash' && live.some((receipt) => receipt.platformId === 'jprefund')) lines.push(tx('fb.dep.jprCash'));
-  if (!vault.trip?.flightNo && !vault.trip?.departJapanAt) lines.push(tx('fb.dep.flight'));
+  // 第四批：「這趟行程」頁已拿掉，不再提醒填航班。
   if (!live.length) lines.push(tx('fb.dep.noReceipts'));
   if (!lines.length) return note('ok', tx('fb.dep.allTitle'), [tx('fb.dep.allBody')]);
   return note('warn', tx('fb.dep.title'), lines, `<span class="b-fb__auto">${tx('fb.auto')}</span>`);

@@ -1,8 +1,8 @@
 // 工具區的文字（五種語言）。
 export default {
-  'zh-TW': { 'tool.label': '工具', 'tool.data': '資料', 'tool.scan': '掃描', 'tool.depart': '離境', 'tool.departLocked': '整理完收據後開放', 'tool.ok': '知道了',
+  'zh-TW': { 'tool.label': '工具', 'tool.data': '資料', 'tool.scan': '掃描', 'tool.depart': '離境當天', 'tool.departLocked': '整理完收據後開放', 'tool.ok': '知道了',
     'tool.scanGateTag': '掃描在日本使用', 'tool.scanGateTitle': '到了日本、開始購物，再用掃描', 'tool.scanGateBody': '現在先把出發前的準備做好。到日本買東西、拿到收據後，切到「人在日本」就可以掃描收據。', 'tool.scanGateGo': '我已經在日本了',
-    'tool.departLockTag': '離境模式尚未開放', 'tool.departLockTitle': '記下第一張收據後才會開放', 'tool.departLockBody': '離境模式會依你的收據，一步步帶你過海關退稅機台。現在可以先看出境流程。', 'tool.departLockGo': '先看出境流程' },
+    'tool.departLockTag': '離境模式尚未開放', 'tool.departLockTitle': '記下第一張收據後才會開放', 'tool.departLockBody': '離境當天模式會依你的收據，一步步帶你過海關退稅機台。現在可以先看「我要出境」的三個步驟。', 'tool.departLockGo': '先看出境流程' },
   'zh-CN': { 'tool.label': '工具', 'tool.data': '资料', 'tool.scan': '扫描', 'tool.depart': '离境', 'tool.departLocked': '整理完收据后开放', 'tool.ok': '知道了',
     'tool.scanGateTag': '扫描在日本使用', 'tool.scanGateTitle': '到了日本、开始购物，再用扫描', 'tool.scanGateBody': '现在先把出发前的准备做好。到日本购物、拿到收据后，切到「人在日本」就可以扫描收据。', 'tool.scanGateGo': '我已经在日本了',
     'tool.departLockTag': '离境模式尚未开放', 'tool.departLockTitle': '记下第一张收据后才会开放', 'tool.departLockBody': '离境模式会根据你的收据，一步步带你过海关退税机台。现在可以先看出境流程。', 'tool.departLockGo': '先看出境流程' },

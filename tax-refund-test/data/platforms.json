@@ -79,11 +79,12 @@
     },
     {
       "id": "triplabo",
-      "officialUrl": "https://www.taxfree.triplabo.com/",
-      "urlStatus": "merchant-page",
-      "urlChecked": "2026-12-10",
+      "officialUrl": "https://taxfree.triplabo.com/login",
+      "urlStatus": "verified",
+      "urlChecked": "2026-12-15",
       "sources": [
-        "https://www.taxfree.triplabo.com/"
+        "https://taxfree.triplabo.com/login",
+        "https://www.taxfree.triplabo.com/manual/user_guide/"
       ],
       "appStore": null,
       "playStore": null,

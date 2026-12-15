@@ -1,16 +1,16 @@
 // 子頁面：單張收據的詳細資料
-import { STATUS_TABS, estimateYen, hasRealReceipt, receiptStatus, tabOf } from '../js/domain.js?v=tfc-test-2026-12-15-3';
-import { icons } from '../js/icons.js?v=tfc-test-2026-12-15-3';
-import { getLang, t } from '../js/i18n.js?v=tfc-test-2026-12-15-3';
-import { state } from '../js/state.js?v=tfc-test-2026-12-15-3';
-import { esc, formatDate, formatYen, todayISO } from '../js/util.js?v=tfc-test-2026-12-15-3';
-import { backupCard, badge, englishName, field, gapBox, tx, vault } from './parts.js?v=tfc-test-2026-12-15-3';
+import { STATUS_TABS, estimateYen, hasRealReceipt, receiptStatus, tabOf } from '../js/domain.js?v=tfc-test-2026-12-15-4';
+import { icons } from '../js/icons.js?v=tfc-test-2026-12-15-4';
+import { getLang, t } from '../js/i18n.js?v=tfc-test-2026-12-15-4';
+import { state } from '../js/state.js?v=tfc-test-2026-12-15-4';
+import { esc, formatDate, formatYen, todayISO } from '../js/util.js?v=tfc-test-2026-12-15-4';
+import { backupCard, badge, englishName, field, gapBox, tx, vault } from './parts.js?v=tfc-test-2026-12-15-4';
 
 export function render(id) {
   const data = vault();
   const receipt = (data.receipts || []).find((item) => item.id === id);
   if (!receipt) return `<p>${tx('common.missing')}</p>`;
-  return `<p><a href="#/receipts">${tx('common.back')}</a></p><form id="receipt-form"><section class="card"><h2>${esc(receipt.merchant || t('receipts.unnamed'))}</h2>
+  return `<p><a href="#/receipts" data-action="go-back" data-fallback="#/receipts">${tx('common.back')}</a></p><form id="receipt-form"><section class="card"><h2>${esc(receipt.merchant || t('receipts.unnamed'))}</h2>
     ${field('merchant', 'receipts.merchant', receipt.merchant)}
     ${field('purchasedOn', 'receipts.date', receipt.purchasedOn, { type: 'date' })}
     ${field('totalExcl', 'receipts.excl', receipt.totalExcl, { mode: 'numeric' })}

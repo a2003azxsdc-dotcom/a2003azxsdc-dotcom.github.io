@@ -3,15 +3,15 @@ export default {
   'zh-TW': {
      "fb.item.lazy": "超級懶人包",
     'fb.item.passport': '護照資料', 'fb.item.vjw': 'Visit Japan Web',
-    'fb.prep.title': '小提醒・還差 {n} 項', 'fb.prep.oneTitle': '小提醒・只差最後一步', 'fb.prep.body': '{names} 還沒完成。', 'fb.prep.more': ' 等 {n} 項', 'fb.prep.start': '先從「{name}」開始吧。',
+    'fb.prep.title': '小提醒・還差 {n} 項', 'fb.prep.oneTitle': '小提醒・只差最後一步', 'fb.prep.body': '{names} 還沒完成。', 'fb.prep.more': ' 等 {n} 項', 'fb.prep.start': '打開下方「資料」，從「{name}」開始。',
     'fb.prep.allTitle': '太好了，準備都完成了，可以安心出發！', 'fb.prep.allBody': '到日本購物後，記得把收據和 QR Code 留好。',
     'fb.autoOnce': '自動提醒・只出現一次', 'fb.close': '關閉', 'fb.auto': '自動提醒',
     'fb.jp.firstTitle': '已記下第一筆消費！', 'fb.jp.firstBody': '收據上的 QR Code 請留著，登錄退款時要用。',
     'fb.jp.title': '今天已記錄 {n} 張收據，{m} 張還沒認出平台', 'fb.jp.unknown': '有 {n} 張收據暫時認不出平台。請把收據上的 QR Code 再掃一次，或照收據上的說明去登錄。',
-    'fb.jp.deadline': '{name} 這筆是 {bought} 買的，要在 {date} 前出境並完成海關確認。', 'fb.jp.consumable': '食品、化妝品先不要拆封，出境前用掉就不能退。',
+    'fb.jp.deadline': '{name} 這筆是 {bought} 買的，要在 {date} 前出境並完成海關確認。', 'fb.jp.consumable': '食品、化妝品等消耗品，出境前不要吃掉或用掉；已經用掉的，要跟海關人員說明。',
     'fb.jp.emptyTitle': '今天還沒有記錄收據', 'fb.jp.emptyBody': '結帳後，用下方「掃描」把收據記下來。',
-    'fb.dep.title': '依你的資料，還要注意', 'fb.dep.noPlatform': '「{name}」這張收據還沒認出退稅平台，登錄後才能退。', 'fb.dep.more': '另外還有 {n} 張收據也還沒認出平台。', 'fb.dep.method': '還沒選退款方式（上面第 4 步可以選）。', 'fb.dep.jprCash': 'JPrefund 的現金退款要先選「Cash at Airport」，過海關前記得選。', 'fb.dep.flight': '離境航班還沒填。', 'fb.dep.noReceipts': '還沒有記錄任何收據。',
-    'fb.dep.allTitle': '資料都齊了', 'fb.dep.allBody': '先把退稅品集中好，到海關退稅機台掃護照吧。'
+    'fb.dep.title': '依你的資料，還要注意', 'fb.dep.noPlatform': '「{name}」這張收據還沒認出退稅平台，登錄後才能退。', 'fb.dep.more': '另外還有 {n} 張收據也還沒認出平台。', 'fb.dep.method': '還沒記下退款方式。退款方式是在店裡結帳時登記的，可以在下方「資料」記下你選了哪一種。', 'fb.dep.jprCash': 'JPrefund 的現金退款要先選「Cash at Airport」，過海關前記得選。', 'fb.dep.flight': '離境航班還沒填。', 'fb.dep.noReceipts': '還沒有記錄任何收據。',
+    'fb.dep.allTitle': '資料都齊了', 'fb.dep.allBody': '出境當天照上面三步走：託運前先到退稅機台或用 Visit Japan Web 確認、看綠燈紅燈、再去託運。到機場時按下方「離境當天」。'
   },
   'zh-CN': {
      "fb.item.lazy": "超级懒人包",

@@ -1,5 +1,5 @@
 // 首頁情境 02：收據不知道去哪個平台申報（購物中）
-import { scenarioHtml } from '../shared/scenario.js?v=tfc-test-2026-12-15-3';
+import { scenarioHtml } from '../shared/scenario.js?v=tfc-test-2026-12-15-4';
 
 // 要暫時不顯示這一段，把 true 改成 false。
 const ENABLED = true;
@@ -22,9 +22,29 @@ const i18n = {
     's02.point1': 'QR 코드를 스캔해 영수증 기록', 's02.point2': '알아낸 플랫폼은 자동 표시, 모르는 것은 따로 표시', 's02.point3': '그 플랫폼을 열고 정보를 한 번에 붙여넣기' }
 };
 
+// 這一區自己的樣式：第一次顯示時放進頁面，只作用在這一區，不用改外框 index.html。
+function addStyle(id, css) {
+  if (document.getElementById(id)) return;
+  const el = document.createElement('style');
+  el.id = id;
+  el.textContent = css;
+  document.head.appendChild(el);
+}
+
+const CSS = `
+/* 首頁情境 02：步驟編號（只作用在 #scenario-02 裡面） */
+#scenario-02 .b-s02__step { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--pine); color: #fff; font-size: 12.5px; font-weight: 800; line-height: 1; }
+#scenario-02 .c-scn__points li { grid-template-columns: 24px 1fr; align-items: center; }
+`;
+
 export default {
   id: 'home-scenario-02',
   enabled: ENABLED,
   i18n,
-  render: () => scenarioHtml('02', 's02')
+  render: () => {
+    addStyle('b-s02-style', CSS);
+    // 這一關是操作流程：把共用版型裡的綠色打勾換成步驟編號 1、2、3。
+    let step = 0;
+    return scenarioHtml('02', 's02').replace(/<li><svg[\s\S]*?<\/svg>/g, () => `<li><span class="b-s02__step" aria-hidden="true">${++step}</span>`);
+  }
 };

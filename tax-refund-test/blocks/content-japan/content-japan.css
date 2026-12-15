@@ -40,3 +40,18 @@
 .b-japan__row { display: flex; gap: 8px; margin-top: 10px; }
 .b-japan__again { display: flex; justify-content: center; gap: 5px; align-items: center; width: 100%; border: 0; background: transparent; color: var(--pine); font-size: 13px; font-weight: 700; padding: 10px 0 2px; }
 .b-japan__again svg { width: 14px; height: 14px; }
+
+/* ---- 第二批：說明頁版型（左右撐滿、不要卡片框線） ---- */
+.b-japan--guide { margin: 0 -16px; }
+.b-japan__g-head { padding: 8px 16px 12px; }
+.b-japan__g-head h2 { font-family: var(--serif); font-size: 24px; line-height: 1.35; margin: 0 0 6px; color: var(--pine); }
+.b-japan__g-head p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--muted); }
+.b-japan--guide .b-japan__tiles { padding: 0 16px 14px; }
+.b-japan__gsteps { list-style: none; margin: 0; padding: 0; background: var(--card); border-top: 1px solid var(--line); }
+.b-japan__gsteps li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.b-japan__gsteps li span { width: 28px; height: 28px; border-radius: 50%; background: var(--pine); color: #fff; font-weight: 800; font-size: 14px; display: grid; place-items: center; }
+.b-japan__gsteps li p { margin: 3px 0 0; font-size: 15.5px; line-height: 1.7; }
+.b-japan__gcaution { padding: 16px 16px 20px; background: #fdf1e0; border-bottom: 1px solid var(--line); }
+.b-japan__gcaution h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 6px; font-size: 16px; color: #8a5a12; }
+.b-japan__gcaution h3 svg { width: 18px; height: 18px; }
+.b-japan__gcaution ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14.5px; line-height: 1.65; }

@@ -1,5 +1,5 @@
 // 資料面板的文字（五種語言）。
-export default {
+const bundle = {
   'zh-TW': { 'data.title': '資料', 'data.close': '關閉', 'data.passport': '護照資料', 'data.done': '已完成', 'data.todo': '未完成', 'data.name': '英文姓名', 'data.passportNo': '護照號碼', 'data.email': '退稅 Email', 'data.passportEmpty': '還沒存護照資料。', 'data.edit': '查看或修改', 'data.fill': '去填寫',
     'data.goods': '已購買商品', 'data.goodsCount': '{n} 張收據・{m} 件', 'data.goodsEmpty': '還沒有收據。', 'data.allReceipts': '看全部收據', 'data.noPlatform': '還沒認出平台',
     'data.accounts': '退稅平台帳號', 'data.accCount': '{n} / {total} 已註冊', 'data.register': '去註冊', 'data.notRegistered': '尚未註冊，註冊好後把帳號存到這裡', 'data.account': '帳號', 'data.pwSaved': '密碼已存（不顯示）', 'data.manageAccounts': '管理帳號',
@@ -21,3 +21,40 @@ export default {
     'data.accounts': '환급 플랫폼 계정', 'data.accCount': '{n} / {total} 가입', 'data.register': '가입하기', 'data.notRegistered': '미가입. 가입하면 여기에 계정을 저장하세요', 'data.account': '계정', 'data.pwSaved': '비밀번호 저장됨(숨김)', 'data.manageAccounts': '계정 관리',
     'data.other': '기타', 'data.flight': '출국 항공편', 'data.notFilled': '미입력', 'data.privacy': '데이터는 이 휴대폰에만 있고 업로드되지 않습니다.' }
 };
+
+// 第三批新文字：先只寫繁體中文（網站目前只顯示繁中），其他語言先沿用繁中。
+const NEW_ZH = {
+  "data.lead": "護照、Visit Japan Web 和四個退稅平台的帳號密碼都存在這裡。已完成的項目點一下，就能看當初登記了什麼。",
+  "data.doneOpen": "已完成・點開看",
+  "data.nationality": "國籍",
+  "data.expiry": "有效期限",
+  "data.addressEn": "英文地址",
+  "data.edit": "修改護照資料",
+  "data.fill": "去填寫護照資料",
+  "data.f.login": "帳號（ID 或 Email）",
+  "data.f.password": "密碼",
+  "data.f.note": "備註",
+  "data.f.save": "儲存",
+  "data.vjwLead": "入境日本要用。日本海關公布：在成田、羽田、關西、中部、福岡、新千歲、那霸機場，出境退稅也可以用它在手機上辦。",
+  "data.vjwGo": "去登記",
+  "data.vjwMark": "我登記好了",
+  "data.vjwSaveAcc": "把 Visit Japan Web 帳號密碼存進來",
+  "data.vjwMarked": "已登記",
+  "data.vjwNoAcc": "還沒存帳號密碼。可以在下面「修改帳號密碼」存進來。",
+  "data.vjwUnmark": "改成還沒登記",
+  "data.openSite": "打開官網",
+  "data.editAcc": "修改帳號密碼",
+  "data.saveAcc": "註冊好了？把帳號密碼存進來",
+  "data.register": "去註冊",
+  "data.triplaboNote": "「去註冊」會打開 Triplabo 旅客退稅服務的登入頁，用 Google 或 Email 登入就能開帳號。結帳時店家會給一張附 QR Code 的退稅通知單，要拍照留著。",
+  "data.method": "退款方式（備忘）",
+  "data.methodLead": "退款方式是在店裡結帳時登記的。在這裡記下你登記了哪一種，出境前比較好確認。",
+  "data.m.cash": "現金",
+  "data.m.card": "信用卡",
+  "data.m.wallet": "電子錢包",
+  "data.saved": "已存好",
+  "data.privacy": "資料只存在這支手機裡，不會上傳。密碼會直接顯示，借別人看手機時請留意。"
+};
+for (const lang of Object.keys(bundle)) bundle[lang] = { ...bundle[lang], ...(lang === 'zh-TW' ? NEW_ZH : Object.fromEntries(Object.entries(NEW_ZH).filter(([k]) => !(k in bundle[lang])))) };
+
+export default bundle;

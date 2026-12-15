@@ -742,5 +742,11 @@
   "backup.done": "備份檔已下載到這台手機。",
   "backup.imported": "備份已匯入這台手機。",
   "backup.bad": "這個檔案不是退稅總管的備份。",
-  "backup.confirm": "匯入會用檔案裡的資料取代這台手機上現在的退稅資料。確定嗎？"
+  "backup.confirm": "匯入會用檔案裡的資料取代這台手機上現在的退稅資料。確定嗎？",
+  "airport.modeTitle": "離境當天模式",
+  "airport.modeLead": "到了機場、託運行李之前打開這一頁。看完要回「我要出境」的說明，按上面的「返回」。",
+  "airport.officialInline": "日本海關公布的做法（2026-12-07 核對）：\n1. 成田、羽田、關西、中部、福岡、新千歲、那霸這 7 座機場，可以用 Visit Japan Web 在手機上辦出境退稅確認。\n2. 要在國際線出發大廳、安檢前，連上上面這個海關專用 Wi-Fi 才辦得了。\n3. 連不上、不在這 7 座機場，或同行的人沒有 Visit Japan Web，就改用安檢前的免稅終端機掃護照。",
+  "scan.listTitle": "已掃描收據（{n} 張）",
+  "scan.listEmpty": "還沒有收據。掃描或手動記下第一張後，會列在這裡。",
+  "scan.listAll": "看全部收據"
 }

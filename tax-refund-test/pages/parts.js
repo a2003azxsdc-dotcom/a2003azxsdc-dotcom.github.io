@@ -1,10 +1,10 @@
 // 子頁面共用的小零件（表單欄位、狀態標籤、快速貼上面板…）。
-import { icons } from '../js/icons.js?v=tfc-test-2026-12-15-3';
-import { getLang, t } from '../js/i18n.js?v=tfc-test-2026-12-15-3';
-import { state } from '../js/state.js?v=tfc-test-2026-12-15-3';
-import { getVault } from '../js/store.js?v=tfc-test-2026-12-15-3';
-import { esc } from '../js/util.js?v=tfc-test-2026-12-15-3';
-import { profileGaps } from '../js/domain.js?v=tfc-test-2026-12-15-3';
+import { icons } from '../js/icons.js?v=tfc-test-2026-12-15-4';
+import { getLang, t } from '../js/i18n.js?v=tfc-test-2026-12-15-4';
+import { state } from '../js/state.js?v=tfc-test-2026-12-15-4';
+import { getVault } from '../js/store.js?v=tfc-test-2026-12-15-4';
+import { esc } from '../js/util.js?v=tfc-test-2026-12-15-4';
+import { profileGaps } from '../js/domain.js?v=tfc-test-2026-12-15-4';
 
 export function tx(key, vars) {
   const safe = {};

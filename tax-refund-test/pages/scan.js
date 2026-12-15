@@ -1,10 +1,22 @@
 // 子頁面：掃描收據 QR、記下一張收據
-import { STATUS_TABS, estimateYen, hasRealReceipt, receiptStatus, tabOf } from '../js/domain.js?v=tfc-test-2026-12-15-3';
-import { icons } from '../js/icons.js?v=tfc-test-2026-12-15-3';
-import { getLang, t } from '../js/i18n.js?v=tfc-test-2026-12-15-3';
-import { state } from '../js/state.js?v=tfc-test-2026-12-15-3';
-import { esc, formatDate, formatYen, todayISO } from '../js/util.js?v=tfc-test-2026-12-15-3';
-import { backupCard, badge, englishName, field, gapBox, tx, vault } from './parts.js?v=tfc-test-2026-12-15-3';
+import { STATUS_TABS, estimateYen, hasRealReceipt, receiptStatus, tabOf } from '../js/domain.js?v=tfc-test-2026-12-15-4';
+import { icons } from '../js/icons.js?v=tfc-test-2026-12-15-4';
+import { getLang, t } from '../js/i18n.js?v=tfc-test-2026-12-15-4';
+import { state } from '../js/state.js?v=tfc-test-2026-12-15-4';
+import { esc, formatDate, formatYen, todayISO } from '../js/util.js?v=tfc-test-2026-12-15-4';
+import { backupCard, badge, englishName, field, gapBox, tx, vault } from './parts.js?v=tfc-test-2026-12-15-4';
+
+// 第三批：已掃描收據清單（最新的在上面，最多列 10 張，其餘到「看全部收據」）
+function scannedList(data) {
+  const live = (data.receipts || []).filter((receipt) => !receipt.voided)
+    .slice().sort((a, b) => String(b.createdAt || b.purchasedOn || '').localeCompare(String(a.createdAt || a.purchasedOn || '')));
+  const rows = live.slice(0, 10).map((receipt) => `<li><a href="#/receipt/${esc(receipt.id)}"><span><strong>${esc(receipt.merchant || t('receipts.unnamed'))}</strong><small>${esc(formatDate(receipt.purchasedOn, getLang()) || '')}</small></span><span class="scan-list__yen">${receipt.totalExcl ? esc(formatYen(receipt.totalExcl)) : ''} ›</span></a></li>`).join('');
+  return `<section class="card scan-list" id="scanned">
+    <h2>${tx('scan.listTitle', { n: live.length })}</h2>
+    ${live.length ? `<ul class="check scan-list__ul">${rows}</ul>` : `<p class="muted">${tx('scan.listEmpty')}</p>`}
+    ${live.length ? `<a class="btn-ghost btn-block" href="#/receipts">${tx('scan.listAll')}</a>` : ''}
+  </section>`;
+}
 
 export function render() {
   const data = vault();
@@ -32,5 +44,6 @@ export function render() {
       <button class="btn btn-block" type="submit" data-action="save-draft">${tx('scan.save')}</button>
     </form>
     <p class="muted">${tx('scan.threshold')}</p>
-  </section>`;
+  </section>
+  ${scannedList(data)}`;
 }

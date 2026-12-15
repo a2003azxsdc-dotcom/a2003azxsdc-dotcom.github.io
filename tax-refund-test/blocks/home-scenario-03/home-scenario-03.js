@@ -1,5 +1,5 @@
 // 首頁情境 03：不了解出境退稅程序（出境時）
-import { scenarioHtml } from '../shared/scenario.js?v=tfc-test-2026-12-15-3';
+import { scenarioHtml } from '../shared/scenario.js?v=tfc-test-2026-12-15-4';
 
 // 要暫時不顯示這一段，把 true 改成 false。
 const ENABLED = true;
@@ -22,9 +22,29 @@ const i18n = {
     's03.point1': '첫 줄부터 안내: 세관 기기 먼저, 짐은 나중에', 's03.point2': '공항을 고르면 기기와 Wi-Fi 절차 안내', 's03.point3': '초록·빨강마다 다음 할 일이 분명' }
 };
 
+// 這一區自己的樣式：第一次顯示時放進頁面，只作用在這一區，不用改外框 index.html。
+function addStyle(id, css) {
+  if (document.getElementById(id)) return;
+  const el = document.createElement('style');
+  el.id = id;
+  el.textContent = css;
+  document.head.appendChild(el);
+}
+
+const CSS = `
+/* 首頁情境 03：步驟編號（只作用在 #scenario-03 裡面） */
+#scenario-03 .b-s03__step { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--pine); color: #fff; font-size: 12.5px; font-weight: 800; line-height: 1; }
+#scenario-03 .c-scn__points li { grid-template-columns: 24px 1fr; align-items: center; }
+`;
+
 export default {
   id: 'home-scenario-03',
   enabled: ENABLED,
   i18n,
-  render: () => scenarioHtml('03', 's03')
+  render: () => {
+    addStyle('b-s03-style', CSS);
+    // 這一關是操作流程：把共用版型裡的綠色打勾換成步驟編號 1、2、3。
+    let step = 0;
+    return scenarioHtml('03', 's03').replace(/<li><svg[\s\S]*?<\/svg>/g, () => `<li><span class="b-s03__step" aria-hidden="true">${++step}</span>`);
+  }
 };

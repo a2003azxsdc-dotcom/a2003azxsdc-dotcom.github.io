@@ -1,11 +1,11 @@
 // 內容區｜人在日本 的文字（五種語言）。
-export default {
+const bundle = {
   'zh-TW': {
     'jp.firstTag': '第一次來：先看這份說明', 'jp.guideTitle': '在日本購物，要收好這兩樣',
     'jp.tileReceipt': '收據', 'jp.tileReceiptHint': '每次結帳都留著', 'jp.tileQr': 'QR Code', 'jp.tileQrHint': '印在收據上，登錄退款要用',
     'jp.step1': '結帳時出示<b>本人護照</b>，付含稅價。', 'jp.step2': '收好<b>收據</b>，不要弄丟上面的 <b>QR Code</b>。', 'jp.step3': '用下方「掃描」記下來，網站會試著從 QR Code 認出是哪個退稅平台。',
     'jp.cautionTitle': '要注意',
-    'jp.caution1': '同一間店、同一天，未稅滿 ¥5,000 才能退（以店家說明為準）。', 'jp.caution2': '食品、化妝品等消耗品，出境前不要拆封使用。', 'jp.caution3': '買的東西要自己全部帶出境；一張收據少一件，整張都退不到。', 'jp.caution4': '要在買完 90 天內出境，並完成海關確認。',
+    'jp.caution1': '同一間店、同一天，未稅滿 ¥5,000 才能退（以店家說明為準）。', 'jp.caution2': '食品、化妝品等消耗品，出境前不要吃掉或用掉；已經用掉的，要跟海關人員說明。', 'jp.caution3': '買的東西要自己全部帶出境；一張收據少一件，整張都退不到。', 'jp.caution4': '要在買完 90 天內出境，並完成海關確認。',
     'jp.guideDone': '知道了，開始記錄',
     'jp.listTitle': '收據整理', 'jp.total': '共 {n} 張', 'jp.sumRecorded': '已記下的收據', 'jp.sumMatched': '已認出平台',
     'jp.noPlatform': '還沒認出平台', 'jp.autoTag': '從 QR Code 自動認出', 'jp.empty': '還沒有收據。結帳後，用下方「掃描」記下第一張。',
@@ -56,3 +56,13 @@ export default {
     'jp.scanNew': '영수증 스캔', 'jp.all': '전체 영수증', 'jp.again': '쇼핑 요점 다시 보기'
   }
 };
+
+// 第二批新版說明頁的文字：先只寫繁體中文，其他語言先沿用繁中，之後再翻。
+const GUIDE_ZH = {
+  "jp.g.lead": "結帳前後做好這幾件事，退稅才領得到。",
+  "jp.g.step2": "結帳時，店員會說明<b>退款方式</b>（依店家而定，例如機場領現金、信用卡或轉帳），照他說的登記。",
+  "jp.g.caution5": "日本已取消「另外寄送」的做法，商品要自己帶出境。"
+};
+for (const lang of Object.keys(bundle)) bundle[lang] = { ...GUIDE_ZH, ...bundle[lang] };
+
+export default bundle;

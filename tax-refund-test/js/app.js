@@ -1,19 +1,21 @@
 // 外框：讀資料、判斷現在是哪個畫面，再把各區塊放進自己的插槽。
 // 這裡不寫任何畫面內容；畫面內容都在 blocks/ 和 pages/。
-import { bind, hideOverlay, hydrate, stopCamera } from './actions.js?v=tfc-test-2026-12-15-3';
-import { setPinyinMap } from './address.js?v=tfc-test-2026-12-15-3';
-import { setRedraw } from './bus.js?v=tfc-test-2026-12-15-3';
-import { initialLang, setLang, t } from './i18n.js?v=tfc-test-2026-12-15-3';
-import { parseHash, state } from './state.js?v=tfc-test-2026-12-15-3';
-import { getStoreError, getVault, initStore, mutateVault } from './store.js?v=tfc-test-2026-12-15-3';
-import { loadJson } from './util.js?v=tfc-test-2026-12-15-3';
-import { getFlag, setFlag } from './ui-flags.js?v=tfc-test-2026-12-15-3';
-import { BLOCKS, CONTENT, HOME, TABS } from './layout.js?v=tfc-test-2026-12-15-3';
-import { pageHtml, storeBanner } from '../pages/pages.js?v=tfc-test-2026-12-15-3';
-import { mountCompares } from '../blocks/shared/compare.js?v=tfc-test-2026-12-15-3';
+import { bind, hideOverlay, hydrate, stopCamera } from './actions.js?v=tfc-test-2026-12-15-4';
+import { setPinyinMap } from './address.js?v=tfc-test-2026-12-15-4';
+import { setRedraw } from './bus.js?v=tfc-test-2026-12-15-4';
+import { initialLang, setLang, t } from './i18n.js?v=tfc-test-2026-12-15-4';
+import { parseHash, state } from './state.js?v=tfc-test-2026-12-15-4';
+import { getStoreError, getVault, initStore, mutateVault } from './store.js?v=tfc-test-2026-12-15-4';
+import { loadJson } from './util.js?v=tfc-test-2026-12-15-4';
+import { getFlag, setFlag } from './ui-flags.js?v=tfc-test-2026-12-15-4';
+import { BLOCKS, CONTENT, HOME, TABS } from './layout.js?v=tfc-test-2026-12-15-4';
+import { pageHtml, storeBanner } from '../pages/pages.js?v=tfc-test-2026-12-15-4';
+import { mountCompares } from '../blocks/shared/compare.js?v=tfc-test-2026-12-15-4';
 
 // 子頁面屬於哪一個分頁（上方分頁會亮哪一個）。
-const PAGE_TAB = { profile: 'prepare', accounts: 'prepare', guide: 'prepare', scan: 'japan', receipts: 'japan', receipt: 'japan', trip: 'depart', airport: 'depart' };
+// 第四批：離境當天模式（airport）是獨立的流程，不再掛在「我要出境」分頁下；「這趟行程」（trip）頁已拿掉。
+const PAGE_TAB = { profile: 'prepare', accounts: 'prepare', guide: 'prepare', scan: 'japan', receipts: 'japan', receipt: 'japan' };
+let lastDepth = 0;
 
 function viewOf(route) {
   if (route.page === 'intro') return 'intro';
@@ -45,6 +47,9 @@ async function redraw() {
     history.replaceState(null, '', target);
     state.route = parseHash();
   }
+  // 第四批：每一筆瀏覽紀錄記下它是網站裡的第幾頁，「返回」按鈕靠這個判斷能不能退回上一頁。
+  if (history.state && typeof history.state.tfcDepth === 'number') lastDepth = history.state.tfcDepth;
+  else { lastDepth += 1; history.replaceState({ tfcDepth: lastDepth }, ''); }
   const next = `${state.route.page}/${state.route.arg || ''}`;
   if (previous !== next) hideOverlay();
   if (state.route.page !== 'scan') stopCamera();
@@ -57,7 +62,7 @@ async function redraw() {
   document.body.dataset.tab = tab;
 
   fill('slot-header', wrap(BLOCKS.header, BLOCKS.header.render(ctx)));
-  fill('slot-tabs', view === 'intro' ? '' : wrap(BLOCKS.tabs, BLOCKS.tabs.render(ctx)));
+  fill('slot-tabs', view === 'intro' || state.route.page === 'airport' ? '' : wrap(BLOCKS.tabs, BLOCKS.tabs.render(ctx)));
   const blocked = storeBanner();
   if (getStoreError()) {
     fill('slot-home', '');
@@ -116,7 +121,8 @@ async function boot() {
     state.data.triggers = triggers.triggers;
     await initStore();
     const storedLang = getVault()?.settings?.lang;
-    state.lang = await setLang(storedLang || initialLang());
+    // 第四批：目前只做繁體中文，一律用繁中顯示（其他語言檔保留，之後要開再改回來）。
+    state.lang = await setLang('zh-TW');
     if (!getStoreError() && storedLang !== state.lang) {
       await mutateVault((vault) => {
         vault.settings = { ...(vault.settings || {}), lang: state.lang };

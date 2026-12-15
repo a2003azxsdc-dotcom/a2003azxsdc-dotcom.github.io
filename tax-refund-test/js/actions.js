@@ -1,15 +1,15 @@
-import { parseTaiwanAddress } from './address.js?v=tfc-test-2026-12-15-3';
-import { redraw } from './bus.js?v=tfc-test-2026-12-15-3';
-import { detectPlatform } from './detect.js?v=tfc-test-2026-12-15-3';
-import { hasRealReceipt, newReceipt, profileGaps, receiptStatus, validateProfile, validateTrip } from './domain.js?v=tfc-test-2026-12-15-3';
-import { t } from './i18n.js?v=tfc-test-2026-12-15-3';
-import { parseMrz } from './mrz.js?v=tfc-test-2026-12-15-3';
-import { readPassportImage } from './ocr.js?v=tfc-test-2026-12-15-3';
-import { state } from './state.js?v=tfc-test-2026-12-15-3';
-import { deleteFile, getFileUrl, getStoreError, getVault, mutateVault, putFile, saveVault } from './store.js?v=tfc-test-2026-12-15-3';
-import { copyText, looksLikeCardNumber, openExternal, todayISO, uid } from './util.js?v=tfc-test-2026-12-15-3';
-import { gapBox, pasteSheet } from '../pages/parts.js?v=tfc-test-2026-12-15-3';
-import { blockAction } from './blocks.js?v=tfc-test-2026-12-15-3';
+import { parseTaiwanAddress } from './address.js?v=tfc-test-2026-12-15-4';
+import { redraw } from './bus.js?v=tfc-test-2026-12-15-4';
+import { detectPlatform } from './detect.js?v=tfc-test-2026-12-15-4';
+import { hasRealReceipt, newReceipt, profileGaps, receiptStatus, validateProfile, validateTrip } from './domain.js?v=tfc-test-2026-12-15-4';
+import { t } from './i18n.js?v=tfc-test-2026-12-15-4';
+import { parseMrz } from './mrz.js?v=tfc-test-2026-12-15-4';
+import { readPassportImage } from './ocr.js?v=tfc-test-2026-12-15-4';
+import { state } from './state.js?v=tfc-test-2026-12-15-4';
+import { deleteFile, getFileUrl, getStoreError, getVault, mutateVault, putFile, saveVault } from './store.js?v=tfc-test-2026-12-15-4';
+import { copyText, looksLikeCardNumber, openExternal, todayISO, uid } from './util.js?v=tfc-test-2026-12-15-4';
+import { gapBox, pasteSheet } from '../pages/parts.js?v=tfc-test-2026-12-15-4';
+import { blockAction } from './blocks.js?v=tfc-test-2026-12-15-4';
 
 let stream = null;
 let scanTimer = 0;
@@ -18,6 +18,13 @@ let touchX = 0;
 
 const SPECIMEN = 'L898902C3';
 const BACK = { passport: '#/profile', register: '#/accounts', scan: '#/scan', refund: '#/depart', kiosk: '#/airport' };
+
+// 在網站裡走過的頁數記在瀏覽紀錄（js/app.js 寫入 tfcDepth）。大於 1 才代表有「網站裡的上一頁」。
+export function goBack(fallback) {
+  const depth = history.state && typeof history.state.tfcDepth === 'number' ? history.state.tfcDepth : 0;
+  if (depth > 1) history.back();
+  else location.hash = fallback;
+}
 
 export function toast(message) {
   const el = document.getElementById('toast');
@@ -366,7 +373,7 @@ async function run(action, el) {
   }
   if (action === 'set-lang') {
     state.ui.profileDraft = document.getElementById('profile-form') ? readProfileForm() : state.ui.profileDraft;
-    const { setLang } = await import('./i18n.js?v=tfc-test-2026-12-15-3');
+    const { setLang } = await import('./i18n.js?v=tfc-test-2026-12-15-4');
     state.lang = await setLang(el.dataset.lang);
     state.ui.langOpen = false;
     await mutateVault((vault) => {
@@ -385,15 +392,18 @@ async function run(action, el) {
     toast(ok ? t('paste.copied') : t('paste.copyFail'));
     return;
   }
-  if (action === 'open-paste') {
-    showOverlay(pasteSheet());
+  // 第四批：「快速貼上」整個拿掉。舊按鈕若還在某處，按了也不做事。
+  if (action === 'open-paste') return;
+  // 統一的「返回」：在網站裡有上一頁就退回上一頁，沒有（例如直接打開網址）才去指定的頁面。
+  if (action === 'go-back') {
+    goBack(el.dataset.fallback || el.getAttribute('href') || '#/home');
     return;
   }
   if (action === 'open-site') {
     const url = el.dataset.url;
     if (!url) return toast(t('paste.noUrl'));
+    // 第四批：打開外部網站後不再跳出「快速貼上」；回來時畫面維持在原本那一頁。
     if (!openExternal(url)) toast(t('paste.offline'));
-    showOverlay(pasteSheet());
     return;
   }
   if (action === 'slide-go') {
@@ -405,7 +415,7 @@ async function run(action, el) {
     const id = el.dataset.id;
     const index = state.ui.slide?.id === id ? state.ui.slide.index : 0;
     if (index >= 2) {
-      location.hash = BACK[id] || '#/home';
+      goBack(BACK[id] || '#/home');
       return;
     }
     state.ui.slide = { id, index: index + 1 };

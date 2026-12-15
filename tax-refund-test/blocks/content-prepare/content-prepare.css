@@ -38,3 +38,21 @@ img.b-prep__logo.is-img { width: 24px; height: 24px; object-fit: contain; backgr
 .b-prep__lazy-row { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 12px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: inherit; font-size: 15px; font-weight: 650; text-align: left; margin-bottom: 8px; }
 .b-prep__lazy-row svg { width: 16px; height: 16px; color: var(--pine); }
 .b-prep__lazy-ok { width: 100%; justify-content: center; margin-top: 4px; padding: 11px; }
+
+/* ---- 第二批：說明頁版型（左右撐滿、不要卡片框線） ---- */
+.b-prep--guide { margin: 0 -16px; }
+.b-prep--guide .b-prep__intro { padding: 8px 16px 14px; }
+.b-prep--guide .b-prep__intro h2 { font-family: var(--serif); font-size: 24px; line-height: 1.35; margin: 0 0 6px; color: var(--pine); }
+.b-prep--guide .b-prep__intro p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--muted); }
+.b-prep__step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 16px 16px 18px; border-top: 1px solid var(--line); background: var(--card); }
+.b-prep__no { width: 30px; height: 30px; border-radius: 50%; background: var(--pine); color: #fff; font-weight: 800; font-size: 15px; display: grid; place-items: center; }
+.b-prep__step h3 { margin: 3px 0 6px; font-size: 18px; line-height: 1.4; color: var(--pine); }
+.b-prep__step p { margin: 0; font-size: 15px; line-height: 1.75; }
+.b-prep__plats { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.b-prep__plats li { display: flex; align-items: center; gap: 8px; min-width: 0; background: var(--paper); border-radius: 12px; padding: 9px 10px; font-size: 14.5px; font-weight: 800; color: var(--pine); }
+.b-prep__plogo { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--paper-deep); color: var(--pine); font-size: 13px; font-weight: 800; flex: none; }
+img.b-prep__plogo.is-img { object-fit: contain; background: transparent; }
+.b-prep__step .b-prep__note { margin-top: 10px; font-size: 13.5px; color: var(--seal); font-weight: 700; line-height: 1.6; }
+.b-prep__tips2 { padding: 16px 16px 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #faf6ec; }
+.b-prep__tips2 h3 { margin: 0 0 6px; font-size: 15px; color: var(--gold); }
+.b-prep__tips2 p { margin: 0 0 6px; font-size: 14px; line-height: 1.65; color: var(--muted); }

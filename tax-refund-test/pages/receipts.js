@@ -1,10 +1,10 @@
 // 子頁面：全部收據清單
-import { STATUS_TABS, estimateYen, hasRealReceipt, receiptStatus, tabOf } from '../js/domain.js?v=tfc-test-2026-12-15-3';
-import { icons } from '../js/icons.js?v=tfc-test-2026-12-15-3';
-import { getLang, t } from '../js/i18n.js?v=tfc-test-2026-12-15-3';
-import { state } from '../js/state.js?v=tfc-test-2026-12-15-3';
-import { esc, formatDate, formatYen, todayISO } from '../js/util.js?v=tfc-test-2026-12-15-3';
-import { backupCard, badge, englishName, field, gapBox, tx, vault } from './parts.js?v=tfc-test-2026-12-15-3';
+import { STATUS_TABS, estimateYen, hasRealReceipt, receiptStatus, tabOf } from '../js/domain.js?v=tfc-test-2026-12-15-4';
+import { icons } from '../js/icons.js?v=tfc-test-2026-12-15-4';
+import { getLang, t } from '../js/i18n.js?v=tfc-test-2026-12-15-4';
+import { state } from '../js/state.js?v=tfc-test-2026-12-15-4';
+import { esc, formatDate, formatYen, todayISO } from '../js/util.js?v=tfc-test-2026-12-15-4';
+import { backupCard, badge, englishName, field, gapBox, tx, vault } from './parts.js?v=tfc-test-2026-12-15-4';
 
 export function render() {
   const data = vault();

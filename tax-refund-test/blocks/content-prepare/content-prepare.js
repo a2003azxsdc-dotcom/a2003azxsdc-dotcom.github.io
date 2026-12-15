@@ -1,15 +1,15 @@
 // 內容區｜準備出發：開頭說明＋「出發前必辦清單」。
-import { mutateVault } from '../../js/store.js?v=tfc-test-2026-12-15-3';
-import { showOverlay, hideOverlay } from '../../js/actions.js?v=tfc-test-2026-12-15-3';
-import { setFlag } from '../../js/ui-flags.js?v=tfc-test-2026-12-15-3';
-import { logoHtml } from '../shared/logos.js?v=tfc-test-2026-12-15-3';
-import { redraw } from '../../js/bus.js?v=tfc-test-2026-12-15-3';
-import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-3';
-import { t } from '../../js/i18n.js?v=tfc-test-2026-12-15-3';
-import { esc } from '../../js/util.js?v=tfc-test-2026-12-15-3';
-import { prepareChecks, VJW_URL } from '../shared/checks.js?v=tfc-test-2026-12-15-3';
-import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-3';
-import i18n from './i18n.js?v=tfc-test-2026-12-15-3';
+import { mutateVault } from '../../js/store.js?v=tfc-test-2026-12-15-4';
+import { showOverlay, hideOverlay } from '../../js/actions.js?v=tfc-test-2026-12-15-4';
+import { setFlag } from '../../js/ui-flags.js?v=tfc-test-2026-12-15-4';
+import { logoHtml } from '../shared/logos.js?v=tfc-test-2026-12-15-4';
+import { redraw } from '../../js/bus.js?v=tfc-test-2026-12-15-4';
+import { tx } from '../../js/blocks.js?v=tfc-test-2026-12-15-4';
+import { t } from '../../js/i18n.js?v=tfc-test-2026-12-15-4';
+import { esc } from '../../js/util.js?v=tfc-test-2026-12-15-4';
+import { prepareChecks, VJW_URL } from '../shared/checks.js?v=tfc-test-2026-12-15-4';
+import { ic } from '../shared/icons.js?v=tfc-test-2026-12-15-4';
+import i18n from './i18n.js?v=tfc-test-2026-12-15-4';
 
 function status(done, action = '') {
   const tag = action ? 'button type="button" data-action="' + action + '"' : 'span';
@@ -44,7 +44,7 @@ function lazySheet() {
   </div>`;
 }
 
-function render(ctx) {
+function renderChecklist(ctx) {
   const platforms = ctx.state.data.platforms || [];
   const checks = prepareChecks(ctx.vault, platforms);
   const doneCount = checks.filter((item) => item.done).length;
@@ -88,6 +88,27 @@ function render(ctx) {
       ${lazyRow(byId.lazy)}
     </section>
     <details class="b-prep__tips"><summary>${tx('home.tipsTitle')}</summary><p>${tx('home.tipRoaming')}</p><p>${tx('home.tipEsim')}</p></details>
+  </div>`;
+}
+
+
+// ---- 新版（第二批）：只有文字和圖片的說明頁。沒有表單、沒有外部連結、沒有按鈕。 ----
+// 舊版「出發前必辦清單」（填護照、去註冊、打勾、超級懶人包）的程式碼還留在上面的 renderChecklist 和下面的 actions，
+// 第三批會搬到工具列的「資料」面板；這裡只是不再把它畫在這一頁。
+const PLATS = [['j-taxrefund', 'J-TaxRefund', 'J'], ['jprefund', 'JPrefund', 'P'], ['triplabo', 'Triplabo', 'T'], ['pie-vat', 'PIE VAT', 'V']];
+
+function guideStep(no, title, body, extra = '') {
+  return `<section class="b-prep__step"><span class="b-prep__no">${no}</span><div><h3>${title}</h3><p>${body}</p>${extra}</div></section>`;
+}
+
+function render() {
+  const plats = PLATS.map(([id, name, letter]) => `<li>${logoHtml(id, letter, 'b-prep__plogo')}<span>${name}</span></li>`).join('');
+  return `<div class="b-prep b-prep--guide">
+    <div class="b-prep__intro"><h2>${tx('prep.g.title')}</h2><p>${tx('prep.g.lead')}</p></div>
+    ${guideStep(1, tx('prep.g.s1.t'), tx('prep.g.s1.p'))}
+    ${guideStep(2, tx('prep.g.s2.t'), tx('prep.g.s2.p'))}
+    ${guideStep(3, tx('prep.g.s3.t'), tx('prep.g.s3.p'), `<ul class="b-prep__plats">${plats}</ul><p class="b-prep__note">${tx('prep.g.s3.note')}</p>`)}
+    <section class="b-prep__tips2"><h3>${tx('home.tipsTitle')}</h3><p>${tx('home.tipRoaming')}</p><p>${tx('home.tipEsim')}</p></section>
   </div>`;
 }
 

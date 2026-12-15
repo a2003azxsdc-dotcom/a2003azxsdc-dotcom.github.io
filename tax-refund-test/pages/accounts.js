@@ -1,10 +1,10 @@
 // 子頁面：退稅平台帳號（打開官網、存帳號）
-import { STATUS_TABS, estimateYen, hasRealReceipt, receiptStatus, tabOf } from '../js/domain.js?v=tfc-test-2026-12-15-3';
-import { icons } from '../js/icons.js?v=tfc-test-2026-12-15-3';
-import { getLang, t } from '../js/i18n.js?v=tfc-test-2026-12-15-3';
-import { state } from '../js/state.js?v=tfc-test-2026-12-15-3';
-import { esc, formatDate, formatYen, todayISO } from '../js/util.js?v=tfc-test-2026-12-15-3';
-import { backupCard, badge, englishName, field, gapBox, tx, vault } from './parts.js?v=tfc-test-2026-12-15-3';
+import { STATUS_TABS, estimateYen, hasRealReceipt, receiptStatus, tabOf } from '../js/domain.js?v=tfc-test-2026-12-15-4';
+import { icons } from '../js/icons.js?v=tfc-test-2026-12-15-4';
+import { getLang, t } from '../js/i18n.js?v=tfc-test-2026-12-15-4';
+import { state } from '../js/state.js?v=tfc-test-2026-12-15-4';
+import { esc, formatDate, formatYen, todayISO } from '../js/util.js?v=tfc-test-2026-12-15-4';
+import { backupCard, badge, englishName, field, gapBox, tx, vault } from './parts.js?v=tfc-test-2026-12-15-4';
 
 export function render() {
   const data = vault();
@@ -23,6 +23,5 @@ export function render() {
       <button type="button" class="btn-ghost" data-action="save-account" data-platform="${item.id}">${tx('accounts.save')}</button>
     </article>`;
   }).join('');
-  return `<section class="card"><p class="eyebrow">${tx('stage.1')}</p><h2>${tx('accounts.title')}</h2><p class="prose">${tx('accounts.lead')}</p>
-    <button type="button" class="btn" data-action="open-paste">${tx('paste.open')}</button></section>${cards}`;
+  return `<section class="card"><p class="eyebrow">${tx('stage.1')}</p><h2>${tx('accounts.title')}</h2><p class="prose">${tx('accounts.lead')}</p></section>${cards}`;
 }

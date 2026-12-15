@@ -1,22 +1,22 @@
 // 排版設定：每一種畫面要放哪些區塊、放在哪個插槽。
 // 想調整首頁段落順序、或分頁要顯示哪些區塊，只改這個檔。
-import header from '../blocks/header/header.js?v=tfc-test-2026-12-15-3';
-import tabs from '../blocks/tabs/tabs.js?v=tfc-test-2026-12-15-3';
-import media from '../blocks/media/media.js?v=tfc-test-2026-12-15-3';
-import contentPrepare from '../blocks/content-prepare/content-prepare.js?v=tfc-test-2026-12-15-3';
-import contentJapan from '../blocks/content-japan/content-japan.js?v=tfc-test-2026-12-15-3';
-import contentDepart from '../blocks/content-depart/content-depart.js?v=tfc-test-2026-12-15-3';
-import feedback from '../blocks/feedback/feedback.js?v=tfc-test-2026-12-15-3';
-import toolbar from '../blocks/toolbar/toolbar.js?v=tfc-test-2026-12-15-3';
-import dataPanel from '../blocks/data-panel/data-panel.js?v=tfc-test-2026-12-15-3';
-import homeHero from '../blocks/home-hero/home-hero.js?v=tfc-test-2026-12-15-3';
-import homeScenario01 from '../blocks/home-scenario-01/home-scenario-01.js?v=tfc-test-2026-12-15-3';
-import homeScenario02 from '../blocks/home-scenario-02/home-scenario-02.js?v=tfc-test-2026-12-15-3';
-import homeScenario03 from '../blocks/home-scenario-03/home-scenario-03.js?v=tfc-test-2026-12-15-3';
-import homeScenario04 from '../blocks/home-scenario-04/home-scenario-04.js?v=tfc-test-2026-12-15-3';
-import homeCta from '../blocks/home-cta/home-cta.js?v=tfc-test-2026-12-15-3';
-import compare from '../blocks/shared/compare.js?v=tfc-test-2026-12-15-3';
-import { registerBlock } from './blocks.js?v=tfc-test-2026-12-15-3';
+import header from '../blocks/header/header.js?v=tfc-test-2026-12-15-4';
+import tabs from '../blocks/tabs/tabs.js?v=tfc-test-2026-12-15-4';
+import media from '../blocks/media/media.js?v=tfc-test-2026-12-15-4';
+import contentPrepare from '../blocks/content-prepare/content-prepare.js?v=tfc-test-2026-12-15-4';
+import contentJapan from '../blocks/content-japan/content-japan.js?v=tfc-test-2026-12-15-4';
+import contentDepart from '../blocks/content-depart/content-depart.js?v=tfc-test-2026-12-15-4';
+import feedback from '../blocks/feedback/feedback.js?v=tfc-test-2026-12-15-4';
+import toolbar from '../blocks/toolbar/toolbar.js?v=tfc-test-2026-12-15-4';
+import dataPanel from '../blocks/data-panel/data-panel.js?v=tfc-test-2026-12-15-4';
+import homeHero from '../blocks/home-hero/home-hero.js?v=tfc-test-2026-12-15-4';
+import homeScenario01 from '../blocks/home-scenario-01/home-scenario-01.js?v=tfc-test-2026-12-15-4';
+import homeScenario02 from '../blocks/home-scenario-02/home-scenario-02.js?v=tfc-test-2026-12-15-4';
+import homeScenario03 from '../blocks/home-scenario-03/home-scenario-03.js?v=tfc-test-2026-12-15-4';
+import homeScenario04 from '../blocks/home-scenario-04/home-scenario-04.js?v=tfc-test-2026-12-15-4';
+import homeCta from '../blocks/home-cta/home-cta.js?v=tfc-test-2026-12-15-4';
+import compare from '../blocks/shared/compare.js?v=tfc-test-2026-12-15-4';
+import { registerBlock } from './blocks.js?v=tfc-test-2026-12-15-4';
 
 // 首頁：一頁滑到底，由上到下。
 export const HOME = [homeHero, homeScenario01, homeScenario02, homeScenario03, homeScenario04, homeCta];

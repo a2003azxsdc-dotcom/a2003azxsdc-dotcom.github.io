@@ -1,4 +1,4 @@
-const VERSION = "tfc-test-2026-12-15-3";
+const VERSION = "tfc-test-2026-12-15-4";
 const CACHE_PREFIX = "tfc-test-";
 const RUNTIME = "tfc-test-ocr";
 const FILES = [
@@ -84,6 +84,13 @@ const FILES = [
   "./locales/zh-CN.json",
   "./locales/zh-TW.json",
   "./manifest.webmanifest",
+  "./media/depart/cash-refund-sign.webp.b64",
+  "./media/depart/depart-lobby.webp.b64",
+  "./media/depart/kiosk-area.webp.b64",
+  "./media/depart/result-green.webp.b64",
+  "./media/depart/result-red.webp.b64",
+  "./media/depart/taxrefund-sign.webp.b64",
+  "./media/depart/vjw-wifi.webp.b64",
   "./media/logos/j-taxrefund.svg",
   "./media/logos/jprefund.png.b64",
   "./media/logos/pie-vat.svg",
