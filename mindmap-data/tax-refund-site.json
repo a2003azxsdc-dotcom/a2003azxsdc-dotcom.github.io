@@ -1,0 +1,1001 @@
+[... earlier output omitted: 4799 lines, 115374 characters dropped from the start ...]
+          "id": "tr0683",
+          "text": "今天還沒有記錄收據",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0684",
+          "text": "結帳後，用下方「掃描」把收據記下來。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0685",
+          "text": "🔗 今天有收據還沒綁定",
+          "note": "前往：收據清單頁（#/receipts）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0686",
+          "text": "🔗 多張收據待海關確認",
+          "note": "前往：收據清單頁（#/receipts）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0687",
+          "text": "🔗 同張收據少 1 件整筆不退，建議集中裝在同一袋。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0688",
+          "text": "今天已記錄 {n} 張收據，{m} 張還沒認出平台",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0689",
+          "text": "有 {n} 張收據暫時認不出平台。請把收據上的 QR Code 再掃一次，或照收據上的說明去登錄。",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0699",
+        "text": "我要出境的提醒",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0691",
+          "text": "🔗 今天有收據還沒綁定",
+          "note": "前往：收據清單頁（#/receipts）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0692",
+          "text": "🔗 多張收據待海關確認",
+          "note": "前往：收據清單頁（#/receipts）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0693",
+          "text": "🔗 同張收據少 1 件整筆不退，建議集中裝在同一袋。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0694",
+          "text": "依你的資料，還要注意",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0695",
+          "text": "還沒記下退款方式。退款方式是在店裡結帳時登記的，可以在下方「資料」記下你選了哪一種。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0696",
+          "text": "還沒有記錄任何收據。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0697",
+          "text": "JPrefund 的現金退款要先選「Cash at Airport」，過海關前記得選。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0698",
+          "text": "自動提醒",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0790",
+        "text": "〔其他狀態才會出現的文字（這次沒有自動走到的畫面）〕",
+        "note": "這些字在程式裡有，要在特定狀態才會看到（例如出錯、完成某一步之後）。",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0743",
+          "text": "超級懶人包",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0744",
+          "text": "護照資料",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0745",
+          "text": "小提醒・只差最後一步",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0746",
+          "text": "等 {n} 項",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0747",
+          "text": "自動提醒・只出現一次",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0748",
+          "text": "關閉",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0749",
+          "text": "已記下第一筆消費！",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0750",
+          "text": "收據上的 QR Code 請留著，登錄退款時要用。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0751",
+          "text": "{name} 這筆是 {bought} 買的，要在 {date} 前出境並完成海關確認。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0752",
+          "text": "食品、化妝品等消耗品，出境前不要吃掉或用掉；已經用掉的，要跟海關人員說明。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0753",
+          "text": "「{name}」這張收據還沒認出退稅平台，登錄後才能退。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0754",
+          "text": "另外還有 {n} 張收據也還沒認出平台。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0755",
+          "text": "資料都齊了",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0756",
+          "text": "出境當天照上面三步走：託運前先到退稅機台或用 Visit Japan Web 確認、看綠燈紅燈、再去託運。到機場時按下方「離境當天」。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0757",
+          "text": "購物時出示護照。結帳後把收據上的 QR 掃進這個工具，看是哪一家退稅公司。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0758",
+          "text": "今天抵達日本",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0759",
+          "text": "剛入境日本嗎？趁現在拍一下護照入境貼紙，回國在機場才能免排隊喔！",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0760",
+          "text": "剛入境日本嗎？",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0761",
+          "text": "國稅廳的算法是購買日的次日起算 90 日。逾期還沒 Completed，這張就不能退。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0762",
+          "text": "有收據快到 90 天",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0763",
+          "text": "現在就去離境模式。安檢前、託運前，用 Visit Japan Web 或免稅終端機刷護照。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0764",
+          "text": "起飛前四小時",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0765",
+          "text": "先辦海關確認，再辦託運。行李交出去之後，通常不能再拉回來給稅關看。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0766",
+          "text": "今天要離開日本",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0767",
+          "text": "到機場千萬別先託運行李！請先點此開啟機場離境模式。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0768",
+          "text": "到機場千萬別先託運行李",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0769",
+          "text": "平台還沒綁定，或店名、品項還沒寫。離境前補完，海關確認才對得起來。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0770",
+          "text": "還有收據沒設定完",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0771",
+          "text": "紅燈代表還要到稅關櫃台把物品拿出來。沒變成 Completed，這張就不退稅。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0772",
+          "text": "有收據是 Not Completed",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0773",
+          "text": "資料庫、收據、步驟都還在。官方網站要等網路回來才能開。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0774",
+          "text": "現在沒有網路",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0775",
+          "text": "離境已滿 2 週，請對照信用卡帳單確認退稅入帳了嗎？",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0776",
+          "text": "離境已滿兩週",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0777",
+          "text": "距離出發剩 3 天，檢核 3 大行前準備，到日本退稅零塞車！",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0778",
+          "text": "距離出發剩 3 天",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0779",
+          "text": "護照號碼、英文姓名、國籍、Email、英文地址要先能複製，才好去官方網站註冊。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0780",
+          "text": "基本資料還沒齊",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0781",
+          "text": "今天在{shop}有 {n} 筆免稅收據還沒完成官方綁定，花 1 分鐘完成吧！",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0782",
+          "text": "解鎖之後才會檢查行前準備、收據和提醒。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0783",
+          "text": "資料庫鎖著",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0784",
+          "text": "先設一組只存在這台裝置的解鎖密碼，才能保存護照與收據。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0785",
+          "text": "還沒有本地資料庫",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0786",
+          "text": "同一張購買紀錄裡少帶一件，整張都不能退。請確認是不是真的不帶，或把作廢改回來。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0787",
+          "text": "有收據少了一件",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0788",
+          "text": "無法判斷的平台",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0789",
+          "text": "未命名的店",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tr0718",
+      "text": "提示視窗",
+      "note": "檔案：blocks/toolbar/、pages/receipt.js、js/actions.js",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0706",
+        "text": "離境當天鎖住時按下去的視窗",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0701",
+          "text": "離境模式尚未開放",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0702",
+          "text": "記下第一張收據後才會開放",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0703",
+          "text": "離境當天模式會依你的收據，一步步帶你過海關退稅機台。現在可以先看「我要出境」的三個步驟。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0704",
+          "text": "🔗 先看出境流程",
+          "note": "前往：我要出境分頁（#/depart）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0705",
+          "text": "🔘 知道了",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0712",
+        "text": "準備出發時按「掃描」的視窗",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0707",
+          "text": "掃描在日本使用",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0708",
+          "text": "到了日本、開始購物，再用掃描",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0709",
+          "text": "現在先把出發前的準備做好。到日本買東西、拿到收據後，切到「人在日本」就可以掃描收據。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0710",
+          "text": "🔗 我已經在日本了",
+          "note": "前往：人在日本分頁（#/japan）",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0711",
+          "text": "🔘 知道了",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "tr0717",
+        "text": "按「整張作廢」的確認視窗",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0713",
+          "text": "整張作廢",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0714",
+          "text": "同一張購買紀錄少帶一件，整張都不能退。確定要作廢嗎？",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0715",
+          "text": "🔘 整張作廢",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0716",
+          "text": "🔘 取消",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tr0726",
+      "text": "小提示（按完按鈕後短暫出現在畫面上）",
+      "note": "檔案：js/actions.js 等程式檔",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0719",
+        "text": "帳號已存在這台手機。",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0720",
+        "text": "已改成等待入帳。可以去託運。",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0721",
+        "text": "airport.redLead",
+        "note": "⚠ 畫面上顯示的是程式代號，還沒有對應的文字。請在這裡填入你想顯示的文字。",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0722",
+        "text": "已加密存在這台手機。",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0723",
+        "text": "讀到 {name}。請補上金額再存檔。",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0724",
+        "text": "QR 讀到了，但規則沒有把握。請自己填店名。",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0725",
+        "text": "第一張收據已存檔。之後可以選擇退稅平台。",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0840",
+        "text": "〔其他狀態才會出現的文字（這次沒有自動走到的畫面）〕",
+        "note": "這些字在程式裡有，要在特定狀態才會看到（例如出錯、完成某一步之後）。",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0823",
+          "text": "行程已存。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0824",
+          "text": "已複製",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0825",
+          "text": "這個瀏覽器沒有複製成功，請長按自己選取。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0826",
+          "text": "沒有可打開的網址。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0827",
+          "text": "現在沒有網路，官方網站打不開。複製的內容仍可用。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0828",
+          "text": "有一部分沒對上縣市、區名或拼音，請看英文那格再改。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0829",
+          "text": "已寫入英文地址，請再讀一遍。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0830",
+          "text": "這是範例護照，不能存成你的資料。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0831",
+          "text": "照片已加密儲存。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0832",
+          "text": "這張已作廢。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0833",
+          "text": "這張圖裡沒有讀到 QR。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0834",
+          "text": "這張沒有 QR。照片已加密，請補上店名和金額。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0835",
+          "text": "收據已加密存檔。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0836",
+          "text": "備份檔已下載到這台手機。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0837",
+          "text": "備份已匯入這台手機。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0838",
+          "text": "這個檔案不是退稅總管的備份。",
+          "collapsed": false,
+          "children": []
+         },
+         {
+          "id": "tr0839",
+          "text": "匯入會用檔案裡的資料取代這台手機上現在的退稅資料。確定嗎？",
+          "collapsed": false,
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tr0673",
+      "text": "「點圖放大」面板",
+      "note": "檔案：blocks/media/、blocks/shared/compare.js",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0661",
+        "text": "到了退稅才發現帳號還沒註冊",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0662",
+        "text": "先過海關機台，再託運行李",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0663",
+        "text": "掃收據 QR，試著認出是哪一家",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0664",
+        "text": "🔘 關閉",
+        "note": "圖示按鈕（畫面上只看到圖示；這段字是替代文字）",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0665",
+        "text": "🖼 對照圖：「沒有它」那張",
+        "note": "圖檔：media/s01-before.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0666",
+        "text": "🖼 對照圖：「有了它」那張",
+        "note": "圖檔：media/s01-after.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0667",
+        "text": "🖼 對照圖：「沒有它」那張",
+        "note": "圖檔：media/s03-before.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0668",
+        "text": "🖼 對照圖：「有了它」那張",
+        "note": "圖檔：media/s03-after.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0669",
+        "text": "🖼 對照圖：「沒有它」那張",
+        "note": "圖檔：media/s02-before.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0670",
+        "text": "🖼 對照圖：「有了它」那張",
+        "note": "圖檔：media/s02-after.webp.b64（圖裡面的字燒在圖上，這裡改不了字）",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0671",
+        "text": "🔘 沒有它",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0672",
+        "text": "🔘 有了它",
+        "collapsed": false,
+        "children": []
+       }
+      ]
+     },
+     {
+      "id": "tr0736",
+      "text": "載入中／載入失敗畫面",
+      "note": "檔案：index.html、js/app.js（只有出問題時才看到）",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0728",
+        "text": "日本退稅管理總管 ↵ Tax-Free Copilot",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0729",
+        "text": "載入失敗",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0730",
+        "text": "畫面沒有順利打開。可以重新載入，或清掉離線暫存後再開。護照資料會留在這台手機。",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0731",
+        "text": "重新載入",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0732",
+        "text": "清除離線暫存並重新載入",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0733",
+        "text": "請先關掉這個 App 的其他分頁",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0734",
+        "text": "資料庫正在升級。請關掉其他已開啟的退稅總管分頁，再重新打開。護照資料還在這台手機。",
+        "collapsed": false,
+        "children": []
+       },
+       {
+        "id": "tr0735",
+        "text": "無法讀取介面資料",
+        "collapsed": false,
+        "children": []
+       }
+      ]
+     },
+     {
+      "id": "tr0873",
+      "text": "其他程式產生的訊息（錯誤、掃描、備份、地址轉換等）",
+      "note": "檔案：js/ 資料夾裡各檔",
+      "collapsed": true,
+      "children": [
+       {
+        "id": "tr0894",
+        "text": "檔案：shared:parts",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0893",
+          "text": "〔其他狀態才會出現的文字（這次沒有自動走到的畫面）〕",
+          "note": "這些字在程式裡有，要在特定狀態才會看到（例如出錯、完成某一步之後）。",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0874",
+            "text": "密碼不對，解不開。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0875",
+            "text": "日期格式不對。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0876",
+            "text": "有欄位還沒填對，已標出紅框。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0877",
+            "text": "這一步沒有完成，請再試一次。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0878",
+            "text": "請寫店名。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0879",
+            "text": "行程日期的順序不對。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0880",
+            "text": "兩次密碼不一致。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0881",
+            "text": "解鎖密碼至少 10 個字。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0882",
+            "text": "這是國際民航組織的範例護照，請改成你自己的。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0883",
+            "text": "還沒有可複製的資料。先儲存個人資料或平台帳號。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0884",
+            "text": "點一列就複製。再到官方網站的欄位貼上。這個網頁不能替你打進別的網站。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0885",
+            "text": "{name} 的登入",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0886",
+            "text": "{name} 的密碼",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0887",
+            "text": "快速貼上",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0888",
+            "text": "英文姓",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0889",
+            "text": "英文名",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0890",
+            "text": "護照號碼",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0891",
+            "text": "Email",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0892",
+            "text": "英文地址",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tr0901",
+        "text": "檔案：shared:store",
+        "collapsed": true,
+        "children": [
+         {
+          "id": "tr0900",
+          "text": "〔其他狀態才會出現的文字（這次沒有自動走到的畫面）〕",
+          "note": "這些字在程式裡有，要在特定狀態才會看到（例如出錯、完成某一步之後）。",
+          "collapsed": true,
+          "children": [
+           {
+            "id": "tr0895",
+            "text": "加密的內容還在，但對不上這把金鑰。程式沒有把它蓋掉，也沒有另存一份空白資料。不要清除網站資料，否則這份才會真的消失。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0896",
+            "text": "加密的內容還在，但金鑰不在了。程式不會另造一把新金鑰蓋上去。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0897",
+            "text": "這台手機上的資料解不開",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0898",
+            "text": "這台手機上還有上一版用解鎖密碼鎖住的副本。這一版不會刪除它，也讀不到那份內容。",
+            "collapsed": false,
+            "children": []
+           },
+           {
+            "id": "tr0899",
+            "text": "上一版的資料還在",
+            "collapsed": false,
+            "children": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -14,13 +14,13 @@ svg{width:100%;height:100%;cursor:grab}
 .node rect{stroke:#555;stroke-width:1}.node.sel rect{stroke:#e33;stroke-width:3}.node text{font-size:14px;user-select:none}
 #ed{position:fixed;display:none;z-index:9;font-size:14px;padding:3px}
 </style></head><body>
-<div id="top"><button id="bSave">💾 儲存</button><span id="st"></span><span style="flex:1"></span>
+<div id="top"><button id="bSave">💾 儲存</button><span id="st"></span><input id="q" placeholder="搜尋文字…" style="padding:4px 6px;font-size:13px;width:150px"><button id="bQ">搜尋</button><button id="bExpAll">全部展開</button><button id="bColl">收合到前兩層</button><span style="flex:1"></span>
 <button id="bAdd">新增子節點</button><button id="bSib">新增同層</button><button id="bDel">刪除節點</button>
 <button id="bExp1">匯出 JSON（本圖）</button><button id="bExpA">匯出 JSON（全部圖）</button><button id="bImp">匯入 JSON</button>
 <button id="bPng">匯出 PNG</button><button id="bSvg">匯出 SVG</button><button id="bReset">重設 drama-skills 為預設內容</button>
 <input type="file" id="file" accept=".json,application/json" style="display:none"></div>
 <div id="side"><h3>圖的清單</h3><div id="list"></div>
-<div class="ops"><button id="mNew">＋ 新增空白圖</button><button id="mRen">改名</button><button id="mDel">刪除此圖</button></div>
+<div class="ops"><button id="mNew">＋ 新增空白圖</button><button id="mPre" style="display:none" title="把這張圖換回網站原稿（你改過的地方會被蓋掉）">↺ 重設為網站原稿</button><button id="mRen">改名</button><button id="mDel">刪除此圖</button></div>
 <div id="help"><b>操作說明</b><br>點選節點選取｜雙擊或 F2 改文字<br>Tab 新增子節點｜Enter 新增同層<br>Delete 刪除｜空白鍵或點 ± 收合/展開<br>拖曳空白處移動畫布｜滾輪縮放<br>改動自動暫存於瀏覽器；按 💾 儲存 或 Ctrl+S 把全部圖寫回 HTML 檔<br>匯入 JSON：單張圖會新增成一張圖；全部圖會取代整份清單（會先確認）</div></div>
 <div id="wrap"><svg id="svg" xmlns="http://www.w3.org/2000/svg"><g id="vp"></g></svg></div><input id="ed">
 <script id="data" type="application/json">{"savedAt":0,"store":null}</script>
@@ -46,22 +46,35 @@ function find(id,n=data,p=null){if(n.id===id)return{n,p};for(const c of n.childr
 const svg=document.getElementById('svg'),vp=document.getElementById('vp'),NS='http://www.w3.org/2000/svg';
 const mc=document.createElement('canvas').getContext('2d');
 function tw(t,b){mc.font=(b?'bold ':'')+'14px "Noto Sans CJK TC",sans-serif';return mc.measureText(t).width}
-function layout(n,d,x){n._w=tw(n.text,d<2)+24;n._x=x;n._d=d;const k=n.collapsed?[]:n.children;
- if(!k.length){n._sh=40;return}let s=0;for(const c of k){layout(c,d+1,x+n._w+50);s+=c._sh}n._sh=Math.max(s,40)}
+const MAXW=380;
+ function wrapText(t,b,font,max){const out=[];let line='',w=0;
+ for(const ch of Array.from(t)){const cw=measure(ch,b,font);
+ if(w+cw>max&&line){const sp=line.lastIndexOf(' ');
+ if(/[A-Za-z0-9]/.test(ch)&&sp>0&&sp>line.length-20){out.push(line.slice(0,sp));line=line.slice(sp+1)}else{out.push(line);line=''}
+ w=measure(line,b,font)}
+ line+=ch;w+=cw}
+ if(line||!out.length)out.push(line);return out}
+ function measure(t,b,font){mc.font=(b?'bold ':'')+font+' "Noto Sans CJK TC",sans-serif';return mc.measureText(t).width}
+ function layout(n,d,x){const b=d<2;n._lines=wrapText(n.text,b,'14px',MAXW);
+ n._nl=n.note?wrapText(String(n.note),false,'11px',MAXW):[];
+ let w=0;for(const l of n._lines)w=Math.max(w,measure(l,b,'14px'));for(const l of n._nl)w=Math.max(w,measure(l,false,'11px'));
+ n._w=w+24;n._h=n._lines.length*18+12+(n._nl.length?n._nl.length*14+4:0);n._x=x;n._d=d;const k=n.collapsed?[]:n.children;
+ if(!k.length){n._sh=Math.max(40,n._h+10);return}let s=0;for(const c of k){layout(c,d+1,x+n._w+50);s+=c._sh}n._sh=Math.max(s,40,n._h+10)}
 function place(n,top){n._y=top+n._sh/2;let t=top;if(!n.collapsed)for(const c of n.children){place(c,t);t+=c._sh}}
 function el(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
-function render(){vp.innerHTML='';layout(data,0,0);place(data,0);if(!ty)ty=Math.max(20,svg.clientHeight/2-data._sh/2);
+function render(){vp.innerHTML='';layout(data,0,0);place(data,0);if(!ty)ty=data._sh>svg.clientHeight?svg.clientHeight/2-data._y:Math.max(20,svg.clientHeight/2-data._sh/2);
  vp.setAttribute('transform',`translate(${tx},${ty}) scale(${sc})`);draw(data,0);renderList()}
 function draw(n,ci){const col=n._d===0?'#3b5bdb':COLORS[ci%COLORS.length];
  if(!n.collapsed)n.children.forEach((c,i)=>{const k=n._d===0?i:ci;const x1=n._x+n._w,y1=n._y,x2=c._x,y2=c._y;
   el('path',{d:`M${x1},${y1} C${x1+25},${y1} ${x2-25},${y2} ${x2},${y2}`,fill:'none',stroke:'#999','stroke-width':1.5},vp);draw(c,k)});
  const g=el('g',{class:'node'+(n.id===sel?' sel':''),'data-id':n.id},vp);
- el('rect',{x:n._x,y:n._y-15,width:n._w,height:30,fill:col,rx:6},g);
- const t=el('text',{x:n._x+12,y:n._y+5,fill:n._d===0?'#fff':'#222','font-weight':n._d<2?'bold':'normal','font-family':'Noto Sans CJK TC, Microsoft JhengHei, sans-serif'},g);t.textContent=n.text;
+ const top=n._y-n._h/2;el('rect',{x:n._x,y:top,width:n._w,height:n._h,fill:col,rx:6},g);
+ n._lines.forEach((ln,i)=>{const t=el('text',{x:n._x+12,y:top+20+i*18,fill:n._d===0?'#fff':'#222','font-weight':n._d<2?'bold':'normal','font-family':'Noto Sans CJK TC, Microsoft JhengHei, sans-serif'},g);t.textContent=ln});
+ n._nl.forEach((ln,j)=>{const t=el('text',{x:n._x+12,y:top+6+n._lines.length*18+13+j*14,fill:n._d===0?'#dde':'#6b7280',style:'font-size:11px','font-family':'Noto Sans CJK TC, Microsoft JhengHei, sans-serif'},g);t.textContent=ln});
  if(n.children.length){const b=el('g',{class:'tog','data-id':n.id,style:'cursor:pointer'},vp);el('circle',{cx:n._x+n._w+8,cy:n._y,r:7,fill:'#fff',stroke:'#666'},b);
   const s=el('text',{x:n._x+n._w+8,y:n._y+4,'text-anchor':'middle','font-size':12},b);s.textContent=n.collapsed?'+':'−'}}
 function renderList(){const L=document.getElementById('list');L.innerHTML='';for(const m of store.maps){const d=document.createElement('div');
- d.textContent=m.name;d.dataset.id=m.id;if(m.id===store.active)d.className='on';d.onclick=()=>switchMap(m.id);L.appendChild(d)}}
+ d.textContent=m.name;d.dataset.id=m.id;if(m.id===store.active)d.className='on';d.onclick=()=>switchMap(m.id);L.appendChild(d)}const pb=document.getElementById('mPre');if(pb)pb.style.display=cur().preset?'':'none'}
 function switchMap(id){endEdit(true);store.active=id;data=cur().root;sel=data.id;tx=40;ty=0;sc=1;save();render()}
 function commit(){save();render()}
 const newNode=t=>({id:uid(),text:t,children:[],collapsed:false});
@@ -94,8 +107,8 @@ svg.addEventListener('wheel',e=>{e.preventDefault();const R=svg.getBoundingClien
 document.addEventListener('keydown',e=>{if(isSave(e)){e.preventDefault();saveFile();return}if(e.target===ed&&ed.style.display==='block')return;if(e.target.tagName==='INPUT'&&e.target!==ed)return;
  if(e.key==='Tab'){e.preventDefault();addChild()}else if(e.key==='Enter'){e.preventDefault();addSib()}else if(e.key==='F2'){e.preventDefault();edit()}
  else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();del()}else if(e.key===' '){e.preventDefault();toggle(sel)}});
-function strip(n){return{id:n.id,text:n.text,collapsed:!!n.collapsed,children:n.children.map(strip)}}
-function stripStore(){return{active:store.active,maps:store.maps.map(m=>({id:m.id,name:m.name,root:strip(m.root)}))}}
+function strip(n){const o={id:n.id,text:n.text,collapsed:!!n.collapsed,children:n.children.map(strip)};if(n.note)o.note=n.note;return o}
+function stripStore(){return{active:store.active,maps:store.maps.map(m=>{const o={id:m.id,name:m.name,root:strip(m.root)};if(m.preset)o.preset=m.preset;return o})}}
 function dl(name,url){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
 const safe=s=>s.replace(/[\\/:*?"<>|]/g,'_');
 function buildHTML(){const d=document.documentElement.cloneNode(true);d.querySelector('#vp').innerHTML='';d.querySelector('#list').innerHTML='';
@@ -112,7 +125,7 @@ function reid(n){n.id=uid();n.collapsed=!!n.collapsed;n.children.forEach(reid);r
 function importJSON(t){let o;try{o=JSON.parse(t)}catch(x){alert('JSON 格式不正確');return}
  if(o&&o.type==='mindmap-studio-all'&&Array.isArray(o.maps)){if(!o.maps.every(m=>m.name&&nodeOK(m.root))){alert('JSON 格式不正確');return}
   if(!confirm(`要用匯入的 ${o.maps.length} 張圖取代目前全部的圖嗎？`))return;
-  store={active:o.maps[0].id||'',maps:o.maps.map(m=>({id:m.id||uid('m'),name:m.name,root:m.root}))};store.active=store.maps[0].id;switchMap(store.active);return}
+  store={active:o.maps[0].id||'',maps:o.maps.map(m=>({id:m.id||uid('m'),name:m.name,root:m.root,preset:m.preset}))};store.active=store.maps[0].id;switchMap(store.active);return}
  let name,root;if(o&&o.type==='mindmap-studio-map'){name=o.name;root=o.root}else if(nodeOK(o)){name=o.text;root=o}
  if(!nodeOK(root)){alert('JSON 格式不正確');return}
  const m={id:uid('m'),name:name||root.text,root:reid(root)};store.maps.push(m);switchMap(m.id)}
@@ -124,8 +137,8 @@ function svgString(){layout(data,0,0);place(data,0);let W=0;(function m(n){W=Mat
 const $=id=>document.getElementById(id);
 $('bSave').onclick=saveFile;$('bAdd').onclick=addChild;$('bSib').onclick=addSib;$('bDel').onclick=del;
 $('mNew').onclick=newMap;$('mRen').onclick=renMap;$('mDel').onclick=delMap;
-$('bExp1').onclick=()=>{const m=cur();dl(safe(m.name)+'.json',URL.createObjectURL(new Blob([JSON.stringify({type:'mindmap-studio-map',name:m.name,root:strip(m.root)},null,2)],{type:'application/json'})))};
-$('bExpA').onclick=()=>dl('心智圖工作室_全部圖.json',URL.createObjectURL(new Blob([JSON.stringify({type:'mindmap-studio-all',...stripStore()},null,2)],{type:'application/json'})));
+$('bExp1').onclick=()=>{fileSavedAt=savedAt;status();const m=cur();dl(safe(m.name)+'.json',URL.createObjectURL(new Blob([JSON.stringify({type:'mindmap-studio-map',name:m.name,root:strip(m.root)},null,2)],{type:'application/json'})))};
+$('bExpA').onclick=()=>(fileSavedAt=savedAt,status(),dl('心智圖工作室_全部圖.json',URL.createObjectURL(new Blob([JSON.stringify({type:'mindmap-studio-all',...stripStore()},null,2)],{type:'application/json'}))));
 $('bImp').onclick=()=>$('file').click();
 $('file').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(importJSON);e.target.value=''};
 $('bSvg').onclick=()=>{const {s}=svgString();dl(safe(cur().name)+'.svg',URL.createObjectURL(new Blob([s],{type:'image/svg+xml'})));render()};
@@ -136,4 +149,34 @@ function fitTop(){const h=$('top').offsetHeight;$('side').style.top=h+'px';$('wr
 window.addEventListener('pagehide',()=>endEdit(true));
 window.addEventListener('beforeunload',e=>{endEdit(true);if(savedAt>fileSavedAt){e.preventDefault();e.returnValue=''}});
 window.addEventListener('resize',()=>{fitTop();render()});fitTop();render();status();
+
+/* 搜尋與展開／收合（大張的圖用） */
+function allNodes(n,p,out){out.push({n,p});n.children.forEach(c=>allNodes(c,p.concat([n]),out));return out}
+let qi=-1,ql='';
+function doSearch(){const raw=$('q').value.trim();if(!raw)return;const q=raw.toLowerCase();if(q!==ql){ql=q;qi=-1}
+ const L=allNodes(data,[],[]);
+ for(let k=1;k<=L.length;k++){const i=(qi+k)%L.length,{n,p}=L[i];
+  if((n.text+' '+(n.note||'')).toLowerCase().includes(q)){qi=i;p.forEach(a=>{a.collapsed=false});sel=n.id;save();render();
+   const g=vp.querySelector('.node[data-id="'+n.id+'"] rect');
+   if(g){const R=svg.getBoundingClientRect(),b=g.getBoundingClientRect();tx+=R.left+R.width/2-(b.left+b.width/2);ty+=R.top+R.height/2-(b.top+b.height/2);vp.setAttribute('transform','translate('+tx+','+ty+') scale('+sc+')')}
+   return}}
+ alert('找不到：'+raw)}
+$('bQ').onclick=doSearch;$('q').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+$('bExpAll').onclick=()=>{(function f(n){n.collapsed=false;n.children.forEach(f)})(data);commit()};
+$('bColl').onclick=()=>{(function f(n,d){n.collapsed=d>=2&&n.children.length>0;n.children.forEach(c=>f(c,d+1))})(data,0);commit()};
+/* 用網址打開網站附的預設圖：mindmap.html?map=名稱 會讀 mindmap-data/名稱.json。
+   已經有同一張圖（你改過的）就直接打開它，不會蓋掉；加上 &reset=1 或按「重設為網站原稿」才會換回原稿。 */
+function loadPreset(name,replace){
+ return fetch('mindmap-data/'+name+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(o=>{
+  if(!(o&&o.type==='mindmap-studio-map'&&nodeOK(o.root)))throw new Error('format');
+  const id='m-'+name;let m=store.maps.find(x=>x.id===id);
+  if(!m){m={id,name:o.name||name,root:o.root,preset:name};store.maps.push(m)}
+  else if(replace){m.root=o.root;m.preset=name}
+  fileSavedAt=savedAt;switchMap(id);fileSavedAt=savedAt;status()})}
+(function(){const q=new URLSearchParams(location.search),name=q.get('map');
+ if(name&&/^[A-Za-z0-9_\-]+$/.test(name)){const id='m-'+name,had=!!store.maps.find(x=>x.id===id);
+  if(had&&q.get('reset')==='1'&&!confirm('要把這張圖換回網站原稿嗎？你改過的地方會被蓋掉。')){switchMap(id)}
+  else loadPreset(name,q.get('reset')==='1').catch(()=>alert('找不到這張圖：'+name))}
+ $('mPre').onclick=()=>{const m=cur();if(!m.preset)return;if(!confirm('要把這張圖換回網站原稿嗎？你改過的地方會被蓋掉。'))return;loadPreset(m.preset,true).catch(()=>alert('讀不到網站原稿'))}})();
+
 </script></body></html>
