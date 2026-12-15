@@ -2,7 +2,7 @@ const VERSION = "tfc-test-2026-12-15-5";
 const CACHE_PREFIX = "tfc-test-";
 const RUNTIME = "tfc-test-ocr";
 // 編輯台每次送出把這個數字加 1，讓手機上的離線快取更新（見 編輯台/格式說明.md）。
-const CONTENT_REV = 0;
+const CONTENT_REV = 1;
 const CONTENT_CACHE = "tfc-test-content";
 const FILES = [
   "./blocks/content-depart/content-depart.css",
