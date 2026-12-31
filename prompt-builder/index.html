@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人物建構提示詞填空</title>
+<meta name="description" content="填空組出人物建構圖片／影片生成提示詞：誰＋材料＋結尾，其餘用預設規則補齊，全部正面描述。">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: #f4f2ec; color: #26241f; line-height: 1.6;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; width: 100%; }
+  header h1 { font-size: 1.55rem; margin: 8px 0 4px; }
+  header p { margin: 4px 0; color: #5c574c; }
+  .quick {
+    background: #fff8e6; border: 1px solid #e8d9a8; border-radius: 12px;
+    padding: 12px 14px; margin: 14px 0;
+  }
+  .quick strong { color: #8a6d1a; }
+  section {
+    background: #fff; border: 1px solid #e3ded2; border-radius: 14px;
+    padding: 16px; margin: 16px 0; width: 100%;
+  }
+  section h2 { font-size: 1.1rem; margin: 0 0 12px; }
+  label.field { display: block; margin: 0 0 14px; width: 100%; }
+  label.field .name { display: block; font-weight: 700; margin-bottom: 2px; }
+  label.field .hint { display: block; font-size: .85rem; color: #7a7466; margin-bottom: 5px; }
+  input[type="text"], select, textarea {
+    width: 100%; max-width: 100%; padding: 10px 12px; font-size: 1rem;
+    border: 1px solid #c9c2b2; border-radius: 9px; background: #fdfcf9; color: inherit;
+    font-family: inherit;
+  }
+  textarea { min-height: 300px; resize: vertical; line-height: 1.7; }
+  .note { font-size: .9rem; color: #5c574c; background: #f4f2ec; border-radius: 9px; padding: 9px 12px; margin: 0 0 14px; }
+  .rule { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid #efece3; width: 100%; }
+  .rule:last-child { border-bottom: none; }
+  .rule input { width: 20px; height: 20px; flex: 0 0 20px; margin-top: 3px; }
+  .rule span { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 4px; }
+  button {
+    flex: 1 1 150px; padding: 13px 14px; font-size: 1rem; font-weight: 700;
+    border-radius: 10px; border: 1px solid #b98a1c; background: #f2b705; color: #2b2100;
+    cursor: pointer; font-family: inherit;
+  }
+  button.secondary { background: #fff; color: #6b5510; }
+  button:active { transform: translateY(1px); }
+  .status { min-height: 1.6em; color: #2e6b2e; font-weight: 700; margin: 8px 0 0; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%; }
+  .preset-row input { flex: 1 1 160px; width: auto; }
+  .preset-row button { flex: 0 1 auto; padding: 10px 14px; }
+  ul.presets { list-style: none; margin: 12px 0 0; padding: 0; }
+  ul.presets li {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding: 9px 0; border-bottom: 1px solid #efece3; width: 100%;
+  }
+  ul.presets .pname { flex: 1 1 120px; min-width: 0; overflow-wrap: break-word; font-weight: 700; }
+  ul.presets button { flex: 0 1 auto; padding: 7px 12px; font-size: .9rem; }
+  ol.rules8 { margin: 0; padding-left: 1.4em; }
+  ol.rules8 li { margin: 4px 0; overflow-wrap: break-word; }
+  footer { color: #7a7466; font-size: .9rem; margin-top: 20px; }
+  @media (max-width: 480px) {
+    .wrap { padding: 14px 12px 40px; }
+    header h1 { font-size: 1.35rem; }
+    section { padding: 14px 12px; }
+    button { flex-basis: 100%; }
+    .preset-row button, ul.presets button { flex-basis: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>人物建構提示詞填空</h1>
+    <p>填空組出完整的圖片／影片生成提示詞，複製後貼到任何 AI 生成，記得連同角色參考圖一起送出。</p>
+    <div class="quick">
+      <strong>精簡用法：誰 ＋ 材料 ＋ 結尾。</strong>
+      例如「女生，冰晶，結尾 2027」。只改這三格，其餘欄位用預設規則自動補齊。
+      提示詞全部用正面描述寫成想看到的畫面，讓模型專注生成你要的狀態。
+    </div>
+  </header>
+
+  <section>
+    <h2>一、填空</h2>
+    <label class="field"><span class="name">角色（誰）</span>
+      <span class="hint">參考圖人物的一句話描述。例：深棕色齊瀏海鮑伯頭女生，米白帽 T、黑色羽絨背心</span>
+      <input type="text" id="f-character" value="銀髮白山羊鬍男生，橄欖綠連帽外套、黑色內搭、斜背帶">
+    </label>
+    <label class="field"><span class="name">下半身</span>
+      <span class="hint">參考圖沒拍到的部分怎麼補。例：藍色牛仔褲、白鞋</span>
+      <input type="text" id="f-lower" value="深藍牛仔褲、深灰運動鞋">
+    </label>
+    <label class="field"><span class="name">材料</span>
+      <span class="hint">建構材料，選了自動帶入動詞、質感詞與注意事項</span>
+      <select id="f-material">
+        <option value="顏料" selected>顏料</option>
+        <option value="金色粒子">金色粒子</option>
+        <option value="積木">積木</option>
+        <option value="冰晶">冰晶</option>
+        <option value="花瓣">花瓣</option>
+        <option value="金屬碎片">金屬碎片</option>
+      </select>
+    </label>
+    <p class="note" id="material-note"></p>
+    <label class="field"><span class="name">材料動詞</span>
+      <span class="hint">材料怎麼堆積，選材料時自動填入，也可以自己改</span>
+      <input type="text" id="f-verb" value="湧動、包裹、逐層沉積">
+    </label>
+    <label class="field"><span class="name">方向</span>
+      <span class="hint">建構推進方向。例：從頭頂向下、由中心向外</span>
+      <input type="text" id="f-direction" value="從雙腳向上">
+    </label>
+    <label class="field"><span class="name">空間</span>
+      <span class="hint">場景。例：純黑虛空、淺灰無限空間</span>
+      <input type="text" id="f-space" value="淺灰無限三維空間">
+    </label>
+    <label class="field"><span class="name">全程線索</span>
+      <span class="hint">全程存在、結尾回收的視覺元素，留空則整段省略</span>
+      <input type="text" id="f-thread" value="畫面中心不斷匯聚的金色粒子">
+    </label>
+    <label class="field"><span class="name">結尾字體（結尾）</span>
+      <span class="hint">最後幾秒完成的文字，留空則整段省略。例：2027 金色立體字體</span>
+      <input type="text" id="f-ending-text" value="2027 金色立體字體">
+    </label>
+    <label class="field"><span class="name">結尾秒數</span>
+      <span class="hint">字體完成佔影片最後幾秒</span>
+      <input type="text" id="f-ending-seconds" value="3 秒">
+    </label>
+    <label class="field"><span class="name">臉髮順序</span>
+      <span class="hint">臉與頭髮的形成方式</span>
+      <input type="text" id="f-face-hair" value="完整臉部與完整頭髮同一階段一起形成，頭髮完整覆蓋頭部">
+    </label>
+    <label class="field"><span class="name">節奏</span>
+      <span class="hint">整體速度感</span>
+      <input type="text" id="f-rhythm" value="極快、垂直推進、催眠感，動作連續加速">
+    </label>
+    <label class="field"><span class="name">收尾動作（結尾）</span>
+      <span class="hint">完成角色的最後姿勢。例：牽手微笑、張開雙臂迎向鏡頭</span>
+      <input type="text" id="f-finale" value="握拳跨步的動態姿勢">
+    </label>
+  </section>
+
+  <section>
+    <h2>二、保證狀態（勾選後附加進提示詞）</h2>
+    <p class="note">每一條都寫成想看到的畫面狀態。看完成品有哪個狀態沒達成，就把對應那條勾起來重做，規則累積保留。</p>
+    <div id="rules"></div>
+  </section>
+
+  <section>
+    <h2>三、完整提示詞（即時組字）</h2>
+    <textarea id="preview" readonly></textarea>
+    <div class="btns">
+      <button type="button" id="copy-video">複製影片提示詞</button>
+      <button type="button" id="copy-image" class="secondary">複製圖片提示詞</button>
+    </div>
+    <p class="status" id="copy-status"></p>
+    <p class="note">公開版：複製提示詞後，連同角色參考圖貼到任何 AI 生成圖片或影片。Muse 版可直接生成。圖片版是建構到一半的單張瞬間畫面，影片版是完整建構過程。</p>
+  </section>
+
+  <section>
+    <h2>四、存版本</h2>
+    <p class="note">填空內容自動存在這台裝置的瀏覽器裡；也可以命名存成多組版本，隨時載入或刪除。</p>
+    <div class="preset-row">
+      <input type="text" id="preset-name" placeholder="版本名稱，例：2027版">
+      <button type="button" id="preset-save" class="secondary">儲存版本</button>
+    </div>
+    <ul class="presets" id="preset-list"></ul>
+  </section>
+
+  <section>
+    <h2>八類規則速查</h2>
+    <ol class="rules8">
+      <li>身份鎖定：角色與參考圖完全一致，開頭結尾各寫一次。</li>
+      <li>場景淨空：純色無限空間，畫面中只有角色與建構材料。</li>
+      <li>順序連續：核心規則，逐段相連成形，重複強調。</li>
+      <li>材質邏輯：材料是建構材料，完成區域呈現乾淨最終材質。</li>
+      <li>邊長邊動：邊成形邊活動，動作強度有曲線。</li>
+      <li>鏡頭追蹤：鏡頭緊貼建構前沿，運鏡詞彙給足。</li>
+      <li>節奏收尾：全程加速，結尾爆發，定時完成字體與姿勢。</li>
+      <li>保證狀態：每一條都寫成想看到的畫面，累積保留。</li>
+    </ol>
+  </section>
+
+  <footer>人物建構提示詞模板・公開版。身份一致需要角色參考圖；結尾文字要正確可讀時，建議生成後再用粒子合成後製保證字元正確。</footer>
+</div>
+
+<script>
+"use strict";
+var MATERIALS = {
+  "顏料":     { phrase: "層層堆疊的顏料", verb: "湧動、包裹、逐層沉積", texture: "厚塗筆觸、濕潤轉堅實", note: "完成區域呈現乾淨最終材質，顏料效果只留在建構邊緣" },
+  "金色粒子": { phrase: "匯聚的金色粒子", verb: "飛入、吸附、凝聚", texture: "星塵、光點、閃爍", note: "粒子環繞身體與畫面中心，臉部清晰完整呈現" },
+  "積木":     { phrase: "逐塊飛入的積木", verb: "逐塊飛入、扣合、堆疊", texture: "塑膠光澤、卡榫扣合感", note: "塊體大小層次分明，由大塊輪廓到小塊細節精修" },
+  "冰晶":     { phrase: "凝結生長的冰晶", verb: "凝結、蔓延、結晶生長", texture: "透明折射、霜白邊緣", note: "完成區域轉化為角色正常材質，冰晶光澤只留在建構邊緣" },
+  "花瓣":     { phrase: "層層覆蓋的花瓣", verb: "飄入、貼附、層層覆蓋", texture: "柔軟、半透明邊緣", note: "花瓣作為建構材料層層覆蓋，完成區域呈現服裝與皮膚材質" },
+  "金屬碎片": { phrase: "飛入拼合的金屬碎片", verb: "飛入、拼合、熔接", texture: "反光、火花、硬邊", note: "碎片沿解剖輪廓精準拼合，輪廓線條完整流暢" }
+};
+var GUARANTEES = [
+  "完整頭髮與臉部同時形成，頭髮完整覆蓋頭部",
+  "每個部位與下方已完成部位相連，身體逐段連續成形",
+  "材料是建構材料，完成區域呈現乾淨最終材質，材料效果只留在建構邊緣",
+  "角色邊成形邊活動，動作強度逐步提升，全程充滿生機",
+  "臉部特徵與參考圖完全一致，眼睛、鼻子、笑容、鬍鬚逐項對應",
+  "鏡頭緊貼建構前沿，永遠追著正在成形的邊緣",
+  "結尾以最高動量的動態姿勢揭幕",
+  "結尾字體每個字元清楚可讀、完整正確",
+  "雙臂雙腿各一對，手指數量正確，解剖結構完整",
+  "純色無限空間，畫面中只有角色與建構材料"
+];
+function matOf(v) { return MATERIALS[v.material] || MATERIALS["顏料"]; }
+function guaranteeText(rules) {
+  var picked = (rules || []).filter(function (r) { return r; });
+  if (!picked.length) return "";
+  return "保證狀態：" + picked.join("；") + "。";
+}
+function buildVideoPrompt(v, rules) {
+  var m = matOf(v);
+  var parts = [];
+  parts.push("以 @[ref image] 作為角色外觀的唯一且精確參考。" + v.character + "的臉部、髮型、身體比例、服裝、配件、材質、色彩及整體視覺風格與參考圖完全一致。下半身補齊為" + v.lower + "，風格與參考圖一致。");
+  parts.push("在" + v.space + "中，創造一段快速而令人目眩神迷的電影式序列，讓角色透過" + m.phrase + "建構而成。畫面中只有角色與建構材料，空間純淨無限，角色由材料直接成形。");
+  parts.push("建構" + v.direction + "推進，以連續不斷、彼此相連的方式進行。身體逐段連續成形，每一個新形成的部位都直接從相鄰已完成的部位生長出來，整體始終連成一體。");
+  parts.push(m.phrase + "本身就是建構材料，材料一層層轉化為角色的身體與服裝。" + m.phrase + "不斷" + v.verb + "。第一層形成粗略的體積，後續層次逐步精修解剖結構、衣物的體積與輪廓，再往後的層次完善摺痕、接縫、臉部結構與表面細節。某個區域完成後，該處呈現乾淨的最終材質；材料效果只存在於正在建構的邊緣，也就是下一個部位仍在成形的位置。質感呈現" + m.texture + "。" + m.note + "。");
+  parts.push("角色在建構過程中全程自然活動。隨著每個新的身體部位成形，就開始活動：雙腳落地調整姿勢，雙腿轉移重心，臀部旋轉，軀幹扭轉，雙肩展開，雙臂流暢擺動，雙手靈活活動，頸部轉動，頭部抬起。逐漸成形的身體在完成前就充滿生機，動作與形體一同誕生。頭髮與服裝隨著動作及材料流動的動量產生動態反應。動作強度隨建構逐步提升，到軀幹與雙臂成形時已在進行流暢有活力的動作。");
+  parts.push("建構順序：鞋子與鞋底 → 腳踝與小腿 → 膝蓋與大腿 → 臀部與軀幹 → 肩膀與雙臂 → 雙手與手指 → 頸部 → 頭部。服裝與配件從正確的連接位置出現，作為同一建構過程的一部分。" + v.faceHair + "，臉部特徵與參考圖中的確切身分一致。");
+  parts.push("不同材質使用不同的材料表現：厚重堆積建構衣物主要體積與輪廓；寬幅塗抹界定解剖與體積；較窄的痕跡勾勒接縫、摺痕與配件輪廓；柔和融合完善皮膚與有機表面；密集光澤的部分壓縮成金屬或硬質元素。所有顏色直接取自參考圖的色盤。");
+  if (v.thread && v.endingText) {
+    parts.push(v.thread + "，全程持續存在，伴隨建構不斷匯聚。在影片最後" + v.endingSeconds + "，" + v.thread + "完成集合，凝聚成形為「" + v.endingText + "」，每個字元清楚可讀、完整正確，與完整角色同框呈現；集合過程連續可見，逐步拼出輪廓再定型發光。");
+  } else if (v.thread) {
+    parts.push(v.thread + "，全程持續存在，伴隨建構不斷匯聚，結尾與完整角色同框呈現，持續閃爍。");
+  } else if (v.endingText) {
+    parts.push("在影片最後" + v.endingSeconds + "，材料匯聚凝聚成形為「" + v.endingText + "」，每個字元清楚可讀、完整正確，與完整角色同框呈現；集合過程連續可見，逐步拼出輪廓再定型發光。");
+  }
+  parts.push("鏡頭極具動態與電影感，始終跟隨建構過程，緊貼正在建構的前沿移動。運用大幅垂直上升、快速推進、大弧線環繞、緊密螺旋、鞭子般的方向變換與微距掠過；掠過材料轉化為堅實表面的過程，繞著成形中的結構飛行，再隨下一個相連部位成形繼續推進。頻繁變換尺度：極近特寫呈現紋理如何轉化為布料織紋、皮膚細節或配件邊緣，較廣畫面展現成形中的身體在空間中活動。");
+  parts.push("整段序列保持" + v.rhythm + "。解剖結構連續完整，雙臂雙腿各一對，手指數量正確；角色身上只有參考圖中的服裝與配件；完成表面呈現乾淨的最終材質。");
+  var g = guaranteeText(rules);
+  if (g) parts.push(g);
+  parts.push("最後以最高動量收尾：最後的材料快速掠過剩餘成形中的區域，轉化為最終材質，只留下參考圖中完全完成的角色，以" + v.finale + "在鏡頭最後一次充滿活力的揭幕中結束，臉部髮型服裝與參考圖完全一致。");
+  return "【影片生成提示詞】\n" + parts.join("\n\n");
+}
+function buildImagePrompt(v, rules) {
+  var m = matOf(v);
+  var parts = [];
+  parts.push("以 @[ref image] 作為角色外觀的唯一且精確參考。" + v.character + "的臉部、髮型、身體比例、服裝、配件、材質、色彩及整體視覺風格與參考圖完全一致。下半身補齊為" + v.lower + "，風格與參考圖一致。");
+  parts.push("單張畫面，捕捉角色建構到一半的瞬間：在" + v.space + "中，角色下半身與軀幹已完整成形並呈現乾淨最終材質，上半身正在由" + m.phrase + v.verb + "而成，建構邊緣清晰可見，材料正轉化為肩膀、手臂與頭部。每個部位與下方已完成部位相連，整體連成一體。質感呈現" + m.texture + "。" + m.note + "。");
+  parts.push(v.faceHair + "，臉部特徵與參考圖完全一致。角色姿態充滿動感，身體扭轉、雙臂展開，頭髮與服裝帶有流動感，彷彿動作與形體一同誕生。");
+  if (v.thread && v.endingText) {
+    parts.push(v.thread + "，在畫面中心匯聚成形為「" + v.endingText + "」，每個字元清楚可讀、完整正確，與角色同框，周圍金色星塵閃爍。");
+  } else if (v.thread) {
+    parts.push(v.thread + "，在畫面中心匯聚盤旋，與角色同框，持續閃爍。");
+  } else if (v.endingText) {
+    parts.push("材料在畫面中心匯聚成形為「" + v.endingText + "」，每個字元清楚可讀、完整正確，與角色同框。");
+  }
+  parts.push("電影感構圖，鏡頭貼近建構邊緣，前景材料紋理清晰，背景純淨無限，畫面中只有角色與建構材料。雙臂雙腿各一對，手指數量正確，解剖結構完整；完成區域呈現乾淨最終材質。");
+  var g = guaranteeText(rules);
+  if (g) parts.push(g);
+  return "【圖片生成提示詞】\n" + parts.join("\n\n");
+}
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { MATERIALS: MATERIALS, GUARANTEES: GUARANTEES, buildVideoPrompt: buildVideoPrompt, buildImagePrompt: buildImagePrompt };
+}
+if (typeof document !== "undefined") {
+  var FIELDS = [
+    ["character", "f-character"], ["lower", "f-lower"], ["material", "f-material"],
+    ["verb", "f-verb"], ["direction", "f-direction"], ["space", "f-space"],
+    ["thread", "f-thread"], ["endingText", "f-ending-text"], ["endingSeconds", "f-ending-seconds"],
+    ["faceHair", "f-face-hair"], ["rhythm", "f-rhythm"], ["finale", "f-finale"]
+  ];
+  var DRAFT_KEY = "prompt-builder-draft-v1";
+  var PRESETS_KEY = "prompt-builder-presets-v1";
+  function el(id) { return document.getElementById(id); }
+  function readValues() {
+    var v = {};
+    FIELDS.forEach(function (f) { v[f[0]] = el(f[1]).value.trim(); });
+    return v;
+  }
+  function writeValues(v) {
+    FIELDS.forEach(function (f) { if (v && typeof v[f[0]] === "string") el(f[1]).value = v[f[0]]; });
+  }
+  function readRules() {
+    var out = [];
+    GUARANTEES.forEach(function (g, i) { if (el("rule-" + i).checked) out.push(g); });
+    return out;
+  }
+  function writeRules(list) {
+    GUARANTEES.forEach(function (g, i) { el("rule-" + i).checked = !list || list.indexOf(g) >= 0; });
+  }
+  function refresh(save) {
+    var v = readValues();
+    var m = matOf(v);
+    el("material-note").textContent = "質感詞：" + m.texture + "。注意事項：" + m.note + "。";
+    el("preview").value = buildVideoPrompt(v, readRules());
+    if (save !== false) {
+      try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ values: v, rules: readRules() })); } catch (e) {}
+    }
+  }
+  function copyText(text, label) {
+    var status = el("copy-status");
+    function done() { status.textContent = label + "已複製，連同角色參考圖貼到 AI 即可生成。"; }
+    function fallback() {
+      var ta = el("preview");
+      var old = ta.value;
+      ta.value = text; ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      if (ok) { done(); } else { status.textContent = "已全選提示詞，請手動複製。"; }
+      setTimeout(function () { ta.value = old; }, 50);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+  function loadPresets() {
+    try { return JSON.parse(localStorage.getItem(PRESETS_KEY) || "[]"); } catch (e) { return []; }
+  }
+  function savePresets(list) {
+    try { localStorage.setItem(PRESETS_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function renderPresets() {
+    var list = loadPresets();
+    var ul = el("preset-list");
+    ul.innerHTML = "";
+    list.forEach(function (p, idx) {
+      var li = document.createElement("li");
+      var name = document.createElement("span");
+      name.className = "pname"; name.textContent = p.name;
+      var load = document.createElement("button");
+      load.type = "button"; load.className = "secondary"; load.textContent = "載入";
+      load.addEventListener("click", function () {
+        writeValues(p.values); writeRules(p.rules); refresh();
+        el("copy-status").textContent = "已載入版本「" + p.name + "」。";
+      });
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "secondary"; del.textContent = "刪除";
+      del.addEventListener("click", function () {
+        var cur = loadPresets(); cur.splice(idx, 1); savePresets(cur); renderPresets();
+      });
+      li.appendChild(name); li.appendChild(load); li.appendChild(del);
+      ul.appendChild(li);
+    });
+  }
+  // build guarantee checkboxes (all checked by default)
+  var rulesBox = el("rules");
+  GUARANTEES.forEach(function (g, i) {
+    var lab = document.createElement("label");
+    lab.className = "rule";
+    var cb = document.createElement("input");
+    cb.type = "checkbox"; cb.id = "rule-" + i; cb.checked = true;
+    cb.addEventListener("change", function () { refresh(); });
+    var span = document.createElement("span");
+    span.textContent = g;
+    lab.appendChild(cb); lab.appendChild(span);
+    rulesBox.appendChild(lab);
+  });
+  FIELDS.forEach(function (f) {
+    el(f[1]).addEventListener("input", function () { refresh(); });
+    el(f[1]).addEventListener("change", function () { refresh(); });
+  });
+  el("f-material").addEventListener("change", function () {
+    var m = MATERIALS[el("f-material").value];
+    if (m) el("f-verb").value = m.verb;
+    refresh();
+  });
+  el("copy-video").addEventListener("click", function () {
+    copyText(buildVideoPrompt(readValues(), readRules()), "影片提示詞");
+  });
+  el("copy-image").addEventListener("click", function () {
+    copyText(buildImagePrompt(readValues(), readRules()), "圖片提示詞");
+  });
+  el("preset-save").addEventListener("click", function () {
+    var name = el("preset-name").value.trim();
+    if (!name) { el("copy-status").textContent = "先輸入版本名稱再儲存。"; return; }
+    var list = loadPresets().filter(function (p) { return p.name !== name; });
+    list.push({ name: name, values: readValues(), rules: readRules() });
+    savePresets(list); renderPresets();
+    el("preset-name").value = "";
+    el("copy-status").textContent = "已儲存版本「" + name + "」。";
+  });
+  // restore draft if present, else keep the verified example defaults in the form
+  try {
+    var draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+    if (draft && draft.values) { writeValues(draft.values); writeRules(draft.rules); }
+  } catch (e) {}
+  renderPresets();
+  refresh(false);
+}
+</script>
+</body>
+</html>
